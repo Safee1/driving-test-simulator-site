@@ -109,25 +109,19 @@ change.
 
 ---
 
-## Held-back change: privacy policy sign-in section
+## Map tiles (`t/`, `t2/`)
 
-There is an **uncommitted, deliberately withheld** edit to `privacy.html`
-sitting in the git stash:
+The app downloads its in-car/phone map tiles from this site (`t2/` is the
+current set, `t/` the previous one). Together they are ~360 MB on disk and
+`.git` is ~200 MB. GitHub Pages has a soft 1 GB site limit and a soft
+100 GB/month bandwidth limit, so check both before adding a third tile set,
+and delete `t/` once no shipped build reads it.
 
-```
-stash@{0}  On main: vc13-privacy-hold
-```
+## iOS
 
-It adds three list items covering Google/Apple sign-in and a hashed
-licence/PRN lock. **That functionality is not live yet, so the text must not go
-public.** Leave the stash alone. When the corresponding app release ships:
-
-```bash
-git stash pop            # resolve against the current privacy.html
-```
-
-Note that `privacy.html` has been restyled since the stash was made, so expect
-to reapply those three `<li>` items by hand rather than getting a clean pop.
+The iPhone build is on TestFlight only. `support.html` carries a comment
+marking the line to flip when the App Store release is live; the home-page
+FAQ "Can I get it on iPhone?" is the other place.
 
 ---
 
