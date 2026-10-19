@@ -96,7 +96,7 @@ def render_page(centre, all_centres):
     )
 
     body = f"""<h1>Practise for your test at {html.escape(name)}</h1>
-<p>Driving Test Simulator covers {html.escape(name)} driving test centre in {html.escape(town)} ({html.escape(postcode)}). Pick it in the app and it builds a provisional practice loop starting there, from map data — not the DVSA's own test routes. Drive it with a supervising, licensed driver, following turn-by-turn directions, and log faults on a DL25-style sheet.</p>
+<p>Driving Test Simulator covers {html.escape(name)} driving test centre in {html.escape(town)} ({html.escape(postcode)}). Pick it in the app, then build a provisional practice loop from wherever you are, from map data — not the DVSA&#x27;s own test routes. No loop is road-verified. Drive it with a supervising, licensed driver, following turn-by-turn directions, and log faults on a DL25-style sheet.</p>
 
 <h2>What you can practise here</h2>
 <ul>
@@ -148,7 +148,7 @@ def update_index(featured_entries, generated_centres):
 
     by_area: dict[str, list[tuple[str, str, str]]] = {}
     for area, slug, label, count in featured_entries:
-        by_area.setdefault(area, []).append((slug, label, f"{count} route{'s' if count != 1 else ''}"))
+        by_area.setdefault(area, []).append((slug, label, "hand-picked loops"))
     for c in generated_centres:
         by_area.setdefault(c["county"], []).append((c["id"], c["name"], "provisional loop"))
 
@@ -165,9 +165,9 @@ def update_index(featured_entries, generated_centres):
 
     new_h1_p = (
         "<h1>Driving test centres — practice routes</h1>\n"
-        f"<p>Driving Test Simulator covers every open GB car driving-test centre — {total_centres} in all. "
-        "Pick one and the app builds a provisional practice loop starting there; featured centres below "
-        "have hand-picked loops with named routes.</p>"
+        "<p>The test-centre list covers Great Britain. "
+        "Pick yours in the app and build a provisional practice loop from wherever you are; the featured centres below "
+        "have hand-picked loops. No loop is road-verified.</p>"
     )
 
     # Replace the old <h1>...</h1><p>...</p> intro
