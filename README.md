@@ -46,6 +46,7 @@ delete-account.html     Account deletion instructions (Play Store requirement)
 404.html                Styled not-found page, noindex
 assets/site.css         All styling. Design tokens live at the top.
 assets/site.js          Consent banner, consent-gated analytics, reveal motion
+assets/fonts/           Self-hosted Bricolage Grotesque + Manrope (OFL), loaded by site.css
 assets/img/             Generated images — do not hand-edit
 tools/make-assets.py    Regenerates everything under assets/img/ and the favicons
 robots.txt, sitemap.xml, CNAME, .nojekyll
