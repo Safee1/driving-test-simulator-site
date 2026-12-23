@@ -13,7 +13,7 @@ document.documentElement.classList.remove('no-js');
 </script>
 
 <title>Driving Test Simulator – Free Mock Driving Test App (UK)</title>
-<meta name="description" content="Rehearse your UK driving test: drive practice routes around real test centres with sat-nav and a voice coach, get marked on a DL25-style sheet. Free on Android.">
+<meta name="description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
 <link rel="canonical" href="https://driving-test-simulator.co.uk/">
 
 <meta property="og:type" content="website">
@@ -21,14 +21,14 @@ document.documentElement.classList.remove('no-js');
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://driving-test-simulator.co.uk/">
 <meta property="og:title" content="Driving Test Simulator – Free Mock Driving Test App (UK)">
-<meta property="og:description" content="Rehearse your UK driving test: drive practice routes around real test centres with sat-nav and a voice coach, get marked on a DL25-style sheet. Free on Android.">
+<meta property="og:description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
 <meta property="og:image" content="https://driving-test-simulator.co.uk/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Your driving test, rehearsed. Free mock driving tests on Android, shown next to the app guiding a practice drive at a roundabout.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Driving Test Simulator – Free Mock Driving Test App (UK)">
-<meta name="twitter:description" content="Rehearse your UK driving test: drive practice routes around real test centres with sat-nav and a voice coach, get marked on a DL25-style sheet. Free on Android.">
+<meta name="twitter:description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
 <meta name="twitter:image" content="https://driving-test-simulator.co.uk/assets/img/og-image.png">
 <meta name="twitter:image:alt" content="Your driving test, rehearsed. Free mock driving tests on Android.">
 
@@ -36,11 +36,10 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#0B2E59">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 
 <script type="application/ld+json">
@@ -53,13 +52,13 @@ document.documentElement.classList.remove('no-js');
       "name": "Driving Test Simulator",
       "operatingSystem": "Android",
       "applicationCategory": "EducationalApplication",
-      "description": "Rehearse your UK driving test: drive practice routes around real test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet.",
+      "description": "Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.",
       "url": "https://driving-test-simulator.co.uk/",
       "installUrl": "https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack",
       "isAccessibleForFree": true,
       "screenshot": [
         "https://driving-test-simulator.co.uk/assets/img/shots/practice-nav-960.webp",
-        "https://driving-test-simulator.co.uk/assets/img/shots/result-960.webp"
+        "https://driving-test-simulator.co.uk/assets/img/shots/fault-marking-960.webp"
       ],
       "offers": {
         "@type": "Offer",
@@ -89,23 +88,6 @@ document.documentElement.classList.remove('no-js');
 </script>
 </head>
 <body>
-<!--
-  THESIS: A rehearsal, not a brochure. This page proves the app by showing the
-  screens a learner actually drives with, and refuses the app-landing default of
-  claim-stacked feature cards over an empty device silhouette.
-  OWN-WORLD: Bright learner brand on the app's own #1D70B8 blue — paper, cream
-  and sky-50 grounds alternating into a navy instructor band; sun-yellow only as
-  highlight; Bricolage Grotesque display over Manrope body; 12px cards, 999px
-  chips, 44px phone frames carrying real captures.
-  STORY: A learner sees the real route guidance and the real DL25 sheet, believes
-  this rehearses the actual test, and installs it free from Google Play.
-  FIRST VIEWPORT: Left, the H1 "Your driving test, rehearsed." with sub, Play
-  badge and the free/not-DVSA trust line. Right, two floating phones — the
-  roundabout practice-nav shot in front, the result screen rotated behind — over
-  a soft sun blob.
-  FORM: Brief-pinned direction (owner-approved); no concept roll.
-  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
--->
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -142,15 +124,9 @@ document.documentElement.classList.remove('no-js');
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
-          <p class="hero-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="9.8" x2="12" y2="3"/><line x1="10.1" y1="13.1" x2="4.21" y2="16.5"/><line x1="13.9" y1="13.1" x2="19.79" y2="16.5"/></svg>
-            Free mock driving tests · Android
-          </p>
-
+        <div class="hero-copy">
           <h1 id="hero-h">Your driving test, rehearsed.</h1>
-
-          <p class="hero-sub">Drive practice routes around real test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet — the same fault categories examiners use. Know exactly what to work on before your real test.</p>
+          <p class="hero-sub">Drive provisional practice loops around test centres with spoken sat-nav, then get marked on a sheet with <span class="nb">DL25-style</span> fault categories. See what to work on next, while there’s still time to practise it.</p>
 
           <div class="cta-row">
             <a class="btn-play" data-cta="hero" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
@@ -158,425 +134,282 @@ document.documentElement.classList.remove('no-js');
             </a>
             <a class="btn btn--ghost" href="#how">See how it works</a>
           </div>
-
-          <p class="hero-trust">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>
-            Free · No ads · No subscription · Not affiliated with the DVSA
-          </p>
+          <p class="hero-trust">Free on Android. iPhone coming soon.</p>
         </div>
 
         <div class="hero-phones">
+          <svg class="hero-map" viewBox="0 0 1000 860" aria-hidden="true" focusable="false">
+            <g class="road">
+              <path d="M-1500 820H-40C120 800 275 682 219 561A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
+              <circle cx="500" cy="430" r="310"/>
+              <path d="M500 740v420"/>
+              <path class="north" d="M500 120V-300M219 299C120 210 60 180-60 170H-1500"/>
+            </g>
+            <g class="lane">
+              <path d="M500 772v400M812 420C880 428 940 425 1040 425H1700M-1500 820H-40C80 806 190 730 212 640"/>
+              <path class="north" d="M500 88V-300M190 280C110 210 50 180-60 170H-1500"/>
+            </g>
+            <path class="route" pathLength="1" d="M-1500 820H-40C120 800 275 682 219 561A310 310 0 0 1 500 120A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
+          </svg>
           <div class="phone phone--front">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 900px) 280px, 60vw">
-              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" fetchpriority="high" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;Now — at the roundabout, take the 4th exit onto Winston Way&quot; with the spoken coaching prompt &quot;Give way now.&quot; below it, over a live map of the roundabout and a 30 mph speed limit.">
+              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 900px) 21vw, 56vw">
+              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" fetchpriority="high" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
             </picture>
           </div>
           <div class="phone phone--back" aria-hidden="true">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/result-480.webp 480w, /assets/img/shots/result-960.webp 960w" sizes="(min-width: 900px) 246px, 53vw">
-              <img src="/assets/img/shots/result-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">
+              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 900px) 18vw, 49vw">
+              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" decoding="async" alt="">
             </picture>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= Proof rail ================= -->
-  <section class="proof" aria-labelledby="proof-h">
-    <div class="wrap">
-      <h2 id="proof-h" class="visually-hidden">What you get</h2>
-      <ul>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V9a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/><circle cx="6" cy="21" r="1.6"/><circle cx="18" cy="3" r="1.6"/></svg>
-          <div>60+ hand-picked routes<span>At featured centres across the West Midlands, Staffordshire, Warwickshire and East London</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div>Every GB car test centre<span>Pick one and the app builds a provisional practice loop starting there</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7.5A1.5 1.5 0 0 0 6 5.5v14A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 16.5 4H15"/><rect x="9" y="2.6" width="6" height="3.2" rx="1"/><path d="m9.6 13 1.9 1.9 3.6-3.9"/></svg>
-          <div>DL25-style marking<span>Driving, serious and dangerous faults</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13 21a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1-.5-1.3V5a2 2 0 0 1 2-2h7.7c.5 0 1 .2 1.3.5l6.7 6.7a1.9 1.9 0 0 1 0 2.7Z"/><circle cx="8" cy="8" r="1.4"/></svg>
-          <div>Free, no ads<span>No subscription, no in-app purchases</span></div>
-        </li>
-      </ul>
     </div>
   </section>
 
   <!-- ================= How it works ================= -->
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="head reveal">
-        <h2 id="how-h">Three steps, the way the test runs</h2>
-        <p>Pick a route, drive it, see the sheet. Nothing to set up beyond an account.</p>
+      <div class="head">
+        <h2 id="how-h">Pick a loop, <span class="nb">drive it,</span> see the sheet</h2>
+        <p>You drive with your supervising driver or instructor. The app handles directions and the record.</p>
       </div>
 
-      <div class="steps">
-        <div class="step reveal">
-          <div class="phone">
+      <ol class="steps">
+        <li class="step">
+          <div class="crop" style="--y:43.2%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/routes-480.webp 480w, /assets/img/shots/routes-960.webp 960w" sizes="(min-width: 900px) 218px, 44vw">
-              <img src="/assets/img/shots/routes-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Test routes screen listing test centres with their route counts — Wednesbury with 9 routes, Birmingham Garretts Green with 1, Goodmayes with 6 and Hornchurch with 5.">
+              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
+              <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice loop drawn in blue on a map, running south from Wednesbury towards West Bromwich.">
             </picture>
           </div>
           <div class="step-body">
             <span class="step-n" aria-hidden="true">1</span>
-            <div>
-              <h3>Pick a route</h3>
-              <p>Choose a test centre near you and open one of its routes. Every route tells you where it came from and how it was checked before you drive a metre of it.</p>
-            </div>
+            <h3>Pick a loop</h3>
+            <p>Choose a test centre and open a practice loop, or build one from wherever you are. Every loop is marked provisional in the app.</p>
           </div>
-        </div>
+        </li>
 
-        <div class="step reveal">
-          <div class="phone">
+        <li class="step">
+          <div class="crop" style="--y:7%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 900px) 218px, 44vw">
-              <img src="/assets/img/shots/satnav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Turn-by-turn guidance mid-drive: a card reads &quot;450 yards — turn left onto Percy Road&quot; above a heading-up map, with the current 30 mph limit shown.">
+              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
+              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice drive on screen: an instruction card says 680 yards, at the roundabout turn left, 1st exit onto Westminster Road, traffic lights ahead, above a map of the junction.">
             </picture>
           </div>
           <div class="step-body">
             <span class="step-n" aria-hidden="true">2</span>
-            <div>
-              <h3>Drive it with sat-nav and coaching</h3>
-              <p>Spoken, heading-up directions the whole way round. On a practice drive a voice coach talks you through each approach; mock tests stay uncoached, because an examiner wouldn't prompt you.</p>
-            </div>
+            <h3>Drive with spoken directions</h3>
+            <p>Sat-nav guides you turn by turn. On a practice drive the voice coach helps too. On a mock test it stays quiet.</p>
           </div>
-        </div>
+        </li>
 
-        <div class="step reveal">
-          <div class="phone">
+        <li class="step">
+          <div class="crop" style="--y:57%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 900px) 218px, 44vw">
-              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The examiner marking sheet mid-test: a DL25-style grid of fault categories such as eyesight, angle start and normal stop, each with driving, serious and dangerous columns, above a running fault tally and timer.">
+              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
+              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Rows from the DL25-style practice sheet: angle start, normal stop, hill start and manoeuvres, each with driving, serious and dangerous fault buttons.">
             </picture>
           </div>
           <div class="step-body">
             <span class="step-n" aria-hidden="true">3</span>
-            <div>
-              <h3>Get marked, see what to fix</h3>
-              <p>Faults go on a DL25-style sheet as they happen and are pinned to the spot on the map. You finish with a result, a fault breakdown and a PDF report you can keep.</p>
-            </div>
+            <h3>Get marked, see what to fix</h3>
+            <p>Your instructor or supervisor marks faults on the DL25-style sheet. You finish with a practice result, a fault breakdown and a PDF.</p>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ================= For learners ================= -->
-  <section class="section section--sky" id="learners" aria-labelledby="learners-h">
+  <!-- ================= Voice coach ================= -->
+  <section class="approach on-navy" id="coach" aria-labelledby="coach-h">
     <div class="wrap">
-      <div class="head reveal">
-        <h2 id="learners-h">Everything a mock test should be</h2>
-        <p>Modelled on the real test — practice routes from the test centre, the same fault categories, the same silence when it counts.</p>
+      <div class="head">
+        <h2 id="coach-h">Hear the roundabout before you reach it</h2>
+        <p>On practice drives, the voice coach talks you through each approach in four short prompts.</p>
       </div>
-
-      <div class="features">
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2.4v13.2L9 17.2l6 2.4 6-2.4V4l-6 2.4Z"/><path d="M9 4v13.2M15 6.4v13.2"/></svg></span>
-          <h3>Practice routes around real test centres</h3>
-          <p>Provisional loops at every GB car test centre, with turn-by-turn sat-nav — not a generic drive around the block.</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5Z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span>
-          <h3>A voice coach on practice drives</h3>
-          <p>Heads-up, get ready, position, then “give way now” at the junction. Switch to a mock test and the coaching stops.</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="M4 9.4h16M9.6 9.4V20"/><path d="m13 13.6 1.6 1.6 2.6-2.9"/></svg></span>
-          <h3>DL25-style fault marking</h3>
-          <p>Driving, serious and dangerous — the same three categories an examiner uses, marked as they happen with a note on each.</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><path d="M12 7v3.6M12 13.4h.01"/></svg></span>
-          <h3>Every fault pinned on the map</h3>
-          <p>Tap a fault in the report and see exactly where it happened, so the debrief is about a place rather than a memory.</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></svg></span>
-          <h3>Your result, and a PDF to keep</h3>
-          <p>A clear outcome, the faults that got you there and a report you can save or send on to whoever is teaching you.</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4a4.5 4.5 0 0 1-9 0Z"/><path d="M16.5 5.4h2.6a2.4 2.4 0 0 1 0 4.8h-.7M7.5 5.4H4.9a2.4 2.4 0 0 0 0 4.8h.7"/><path d="M12 12.5V16m-3 4h6l-.6-4h-4.8Z"/></svg></span>
-          <h3>A friends leaderboard, if you want one</h3>
-          <p>Off by default. Turn it on and friends you've accepted see a summary only — route, date, outcome and score. Never the full report.</p>
-        </article>
-      </div>
+      <ol class="cues">
+        <li class="cue"><b>Heads-up</b><q>In 380 yards, take the 2nd exit onto Dudley Street.</q></li>
+        <li class="cue"><b>Get ready</b><q>In 200 yards, take the 2nd exit. Mirrors, then no signal yet.</q></li>
+        <li class="cue"><b>Position</b><q>Left lane, no signal yet. Signal left after the exit before.</q></li>
+        <li class="cue"><b>At the junction</b><q>Give way now.</q></li>
+      </ol>
+      <p class="approach-note">Example prompts from the app’s Coaching screen, for a roundabout at 30 mph. Always follow the road, signs and signals in front of you over anything the app says.</p>
     </div>
   </section>
 
   <!-- ================= Gallery ================= -->
   <section class="section" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
-      <div class="head reveal">
-        <h2 id="gallery-h">A look at the real screens</h2>
-        <p>No mock-ups. These are captures from the app as it ships today.</p>
-        <p class="gallery-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8 3.6 11.4a.8.8 0 0 0 0 1.2L7 16M17 8l3.4 3.4a.8.8 0 0 1 0 1.2L17 16M4.4 12h15.2"/></svg>
-          Scroll sideways for more
-        </p>
+      <div class="head">
+        <h2 id="gallery-h">The screens you’ll use</h2>
+        <p>Captured from the app itself.</p>
       </div>
     </div>
-
-    <div class="wrap">
-      <div class="gallery">
-        <figure class="reveal">
-          <div class="phone">
+    <div class="gallery" role="region" aria-label="App screenshots" tabindex="0">
+      <figure>
+        <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 720px) 258px, 68vw">
-              <img src="/assets/img/shots/coaching-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Coaching settings screen, with sliders for prompt timing and slow-down reminders, and a &quot;What you'll hear&quot; panel showing the heads-up, get ready, position and at-the-junction lines for a roundabout.">
+              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
+              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
             </picture>
-          </div>
-          <figcaption><b>Coaching</b>How strongly the voice coach prompts you, and exactly what you'll hear on the approach. Mock tests stay uncoached.</figcaption>
-        </figure>
-
-        <figure class="reveal">
-          <div class="phone">
+        </div>
+        <figcaption><b>Practice drive</b>Directions, warnings ahead and speed limits from map data.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 720px) 258px, 68vw">
-              <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Route 8 at Goodmayes, showing the full route drawn on a map and a banner reading &quot;Desk-checked, not road-driven — checked against map data and a simulated drive, but no one has driven it on the road&quot;, above buttons for a practice drive or a marked mock test.">
+              <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
+              <img src="/assets/img/shots/satnav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Turn-by-turn guidance at a roundabout: a card reads &quot;Now — At the roundabout, turn right, 3rd exit onto Westminster Road&quot; above a map showing the route through the roundabout, with a 30 mph speed pill and a red Finish mock button.">
             </picture>
-          </div>
-          <figcaption><b>Route detail</b>Every route says how it was checked, in the app, before you drive it.</figcaption>
-        </figure>
-
-        <figure class="reveal">
-          <div class="phone">
+        </div>
+        <figcaption><b>Mock test drive</b>The same directions, with the coaching left out.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 720px) 258px, 68vw">
-              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The DL25-style examiner marking sheet with a live timer, a running fault tally, a fault search box and rows of driving, serious and dangerous buttons for each category.">
+              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
+              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The DL25-style practice marking sheet with a live timer, a running fault tally, a fault search box and rows of driving, serious and dangerous buttons for eyesight, starts and stops, and manoeuvres.">
             </picture>
-          </div>
-          <figcaption><b>Fault marking</b>Driving, serious and dangerous, marked live with a note on each.</figcaption>
-        </figure>
-
-        <figure class="reveal">
-          <div class="phone">
+        </div>
+        <figcaption><b>Fault marking</b>Driving, serious and dangerous faults on a DL25-style sheet.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/result-480.webp 480w, /assets/img/shots/result-960.webp 960w" sizes="(min-width: 720px) 258px, 68vw">
-              <img src="/assets/img/shots/result-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A finished mock test result: an amber banner reading &quot;Practice test — not an official DVSA result&quot;, an outcome of Passed, and a list of the two driving faults recorded.">
+              <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
+              <img src="/assets/img/shots/coaching-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Coaching settings screen, with sliders for prompt timing and slow-down reminders, a &quot;What you'll hear&quot; panel showing the heads-up, get ready, position and at-the-junction lines for a roundabout, and a switch to explain distances in football pitches.">
             </picture>
-          </div>
-          <figcaption><b>Result</b>The outcome, the faults behind it, and a report you can keep.</figcaption>
-        </figure>
-
-        <figure class="reveal">
-          <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/routes-480.webp 480w, /assets/img/shots/routes-960.webp 960w" sizes="(min-width: 720px) 258px, 68vw">
-              <img src="/assets/img/shots/routes-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Test routes browser, listing test centres by region with the number of routes available at each.">
-            </picture>
-          </div>
-          <figcaption><b>Test routes</b>Browse by test centre and see how many routes each one has.</figcaption>
-        </figure>
-      </div>
+        </div>
+        <figcaption><b>Coaching</b>Set how early the voice coach prompts you, and read what you’ll hear.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ================= Instructors ================= -->
-  <section class="section section--navy on-navy" id="instructors" aria-labelledby="instructors-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 id="instructors-h">For instructors and trainers</h2>
-        <p>Add a student, run the drive, share the report. No tech skills, no setup, no cost.</p>
-      </div>
-
-      <div class="band-grid">
-        <ul class="ticks reveal">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>An ADI/PDI badge check — send your PRN and a photo of your badge, and a person looks at it.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>Link a student in one step, and their reports and lesson history follow them.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>Mark a mock test on the DL25-style sheet as it happens, with every fault pinned to the map.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>ADI Part 3 marking for trainer development, alongside learner mock tests.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>Marking works without signal — everything syncs when you're back on.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg>
-            <span>Hand the student a result and a PDF report the moment the drive ends.</span>
-          </li>
-        </ul>
-
-        <div class="band-cta reveal">
-          <h3>Sign up as an instructor inside the app</h3>
-          <p>Install it, choose an instructor account, and send your PRN and badge photo for the check. There's nothing to buy and no separate portal to log into.</p>
-          <div class="cta-row">
-            <a class="btn-play" data-cta="instructors" data-instructor-cta="instructors" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+  <!-- ================= Learners / instructors ================= -->
+  <div class="split">
+    <section class="side side--learn" id="learners" aria-labelledby="learners-h">
+      <h2 id="learners-h">For learners</h2>
+      <p>DL25-style practice on provisional loops around test centres.</p>
+      <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5Z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><div><b>Coached or quiet, your choice</b>Practise with the voice coach, then switch to a mock test and drive without it.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Faults pinned to the map</b>Open a fault in your report to see where on the drive it happened.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></svg><div><b>A PDF to keep</b>Save your practice report, or send it to whoever is teaching you.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4a4.5 4.5 0 0 1-9 0Z"/><path d="M16.5 5.4h2.6a2.4 2.4 0 0 1 0 4.8h-.7M7.5 5.4H4.9a2.4 2.4 0 0 0 0 4.8h.7"/><path d="M12 12.5V16m-3 4h6l-.6-4h-4.8Z"/></svg><div><b>A friends leaderboard, if you want one</b>Off by default. Friends you accept see a summary only: route, date, outcome and score.</div></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn-play" data-cta="learners" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
               <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
             </a>
-          </div>
-          <p class="band-cta-note">Questions first? Email <a href="mailto:info@rds-hub-ltd.co.uk?subject=Instructor%20enquiry" data-instructor-cta="instructor-email">info@rds-hub-ltd.co.uk</a>.</p>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="side side--teach on-navy" id="instructors" aria-labelledby="instructors-h">
+      <h2 id="instructors-h">For instructors</h2>
+      <p>Add a student, run the drive, share the report.</p>
+      <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7.5A1.5 1.5 0 0 0 6 5.5v14A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 16.5 4H15"/><rect x="9" y="2.6" width="6" height="3.2" rx="1"/><path d="m9.6 13 1.9 1.9 3.6-3.9"/></svg><div><b>Mark mock tests as they happen</b>Record faults on the DL25-style sheet. Marking works without signal and syncs when you’re back on.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M2.8 19.5c.5-3.3 2.8-5.2 5.7-5.2s5.2 1.9 5.7 5.2"/><path d="M18 8v6M15 11h6"/></svg><div><b>Link your students</b>Their reports and lesson history stay with them.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 2.5 9 12 13.5 21.5 9Z"/><path d="M6.5 11.2v4.6c1.4 1.4 3.3 2.1 5.5 2.1s4.1-.7 5.5-2.1v-4.6M21.5 9v5.4"/></svg><div><b>ADI Part 3 practice marking</b>For trainer development, alongside learner mock tests.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></svg><div><b>Sign up inside the app</b>Choose an instructor account and enter your PRN. A person reviews each instructor account.</div></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn-play" data-cta="instructors" data-instructor-cta="instructors" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+            </a>
+        <span>Questions? <a href="mailto:info@rds-hub-ltd.co.uk?subject=Instructor%20enquiry" data-instructor-cta="instructor-email">Email us</a></span>
+      </div>
+    </section>
+  </div>
 
   <!-- ================= Coverage ================= -->
-  <section class="section section--cream" id="coverage" aria-labelledby="coverage-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 id="coverage-h">Where the routes are</h2>
-        <p>Every open GB car test centre — pick one and the app builds a provisional practice loop starting there. These featured centres in the West Midlands, Staffordshire, Warwickshire and Greater London have hand-picked loops.</p>
+  <section class="section coverage" id="coverage" aria-labelledby="coverage-h">
+    <div class="wrap coverage-grid">
+      <div>
+        <div class="head">
+          <h2 id="coverage-h">Find your test centre</h2>
+          <p>The list covers Great Britain, and you can build a provisional loop from wherever you are. These centres also have hand-picked loops.</p>
+        </div>
+        <div class="region">
+          <h3>West Midlands</h3>
+          <ul class="centres">
+            <li><a href="/test-centres/wednesbury.html">Wednesbury</a></li>
+            <li><a href="/test-centres/featherstone.html">Featherstone</a></li>
+            <li><a href="/test-centres/wolverhampton.html">Wolverhampton</a></li>
+            <li><a href="/test-centres/coventry.html">Coventry</a></li>
+            <li><a href="/test-centres/sutton-coldfield.html">Sutton Coldfield</a></li>
+            <li><a href="/test-centres/shirley.html">Shirley</a></li>
+            <li><a href="/test-centres/south-yardley.html">South Yardley</a></li>
+            <li><a href="/test-centres/kings-heath.html">Kings Heath</a></li>
+            <li><a href="/test-centres/kingstanding.html">Kingstanding</a></li>
+            <li><a href="/test-centres/garretts-green.html">Garretts Green</a></li>
+          </ul>
+        </div>
+        <div class="region">
+          <h3>Staffordshire, Warwickshire and Worcestershire</h3>
+          <ul class="centres">
+            <li><a href="/test-centres/lichfield.html">Lichfield</a></li>
+            <li><a href="/test-centres/warwick.html">Warwick</a></li>
+            <li><a href="/test-centres/redditch.html">Redditch</a></li>
+          </ul>
+        </div>
+        <div class="region">
+          <h3>Greater London and Essex</h3>
+          <ul class="centres">
+            <li><a href="/test-centres/goodmayes.html">Goodmayes</a></li>
+            <li><a href="/test-centres/hornchurch.html">Hornchurch</a></li>
+            <li><a href="/test-centres/barking.html">Barking</a></li>
+            <li><a href="/test-centres/erith.html">Erith</a></li>
+            <li><a href="/test-centres/wanstead.html">Wanstead</a></li>
+            <li><a href="/test-centres/chingford.html">Chingford</a></li>
+            <li><a href="/test-centres/belvedere.html">Belvedere</a></li>
+            <li><a href="/test-centres/loughton.html">Loughton</a></li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="/test-centres/">See all test centres</a>
+          <a href="mailto:info@rds-hub-ltd.co.uk?subject=Test%20centre%20request">Ask for loops at your centre</a>
+        </div>
       </div>
 
-      <ul class="centres reveal">
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Wednesbury</b><span>West Midlands</span></div>
-          <span class="count">6 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Lichfield</b><span>Staffordshire</span></div>
-          <span class="count">5 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Featherstone</b><span>West Midlands</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Wolverhampton</b><span>West Midlands</span></div>
-          <span class="count">3 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Birmingham (South Yardley)</b><span>West Midlands</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Shirley</b><span>West Midlands</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Redditch</b><span>Worcestershire</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Warwick</b><span>Warwickshire</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Coventry</b><span>West Midlands</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Sutton Coldfield</b><span>West Midlands</span></div>
-          <span class="count">3 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Birmingham (Kings Heath)</b><span>West Midlands</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Birmingham (Kingstanding)</b><span>West Midlands</span></div>
-          <span class="count">3 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Birmingham (Garretts Green)</b><span>West Midlands</span></div>
-          <span class="count">1 route</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Goodmayes</b><span>Greater London</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Hornchurch</b><span>Greater London</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Barking</b><span>Greater London</span></div>
-          <span class="count">5 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Erith</b><span>Greater London</span></div>
-          <span class="count">4 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Wanstead</b><span>Greater London</span></div>
-          <span class="count">3 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Chingford</b><span>Greater London</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Belvedere</b><span>Greater London</span></div>
-          <span class="count">2 routes</span>
-        </li>
-        <li class="centre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <div><b>Loughton</b><span>Greater London</span></div>
-          <span class="count">1 route</span>
-        </li>
-      </ul>
-
-      <div class="coverage-note reveal">
-        <p>Routes are desk-checked, not road-driven: they're built from community-reported route sheets and cross-referenced against map data, but nobody from us has driven them on the road. The app says so on every route. On the day, the examiner picks the route — treat these as rehearsal ground, and always drive the road in front of you rather than the screen.</p>
-        <p><a href="mailto:info@rds-hub-ltd.co.uk?subject=Test%20centre%20request">Want your test centre next? Tell us →</a></p>
-      </div>
+      <aside class="honest" id="honest" aria-labelledby="honest-h">
+        <div class="honest-shot">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 960px) 450px, 92vw">
+            <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The notice at the top of a practice loop in the app: &quot;Desk-reviewed, not road-driven — compared with map data and a simulated drive, but no one has driven it on the road. Follow the directions with care and obey the road.&quot;">
+          </picture>
+        </div>
+        <div class="honest-text">
+        <h2 id="honest-h">The honest bit</h2>
+        <p>Loops are desk-checked, not road-driven. They’re built from community-reported route sheets and map data, and nobody from us has driven them on the road. The app says so on every one.</p>
+        <p>On the day, the examiner picks the route. Treat these as rehearsal ground, and always drive the road in front of you rather than the screen.</p>
+        <p>The app doesn’t replace lessons and never supervises you. You still need a legal supervising driver and a properly insured car. Practice results don’t predict or guarantee anything about your real test.</p>
+        </div>
+      </aside>
     </div>
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section" id="faq" aria-labelledby="faq-h">
+  <section class="section section--cream" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-layout">
-      <div class="head reveal">
+      <div class="head">
         <h2 id="faq-h">Questions, answered straight</h2>
-        <p>Everything learners ask us before they install it.</p>
+        <p>What to know before you install it.</p>
       </div>
 
-      <div class="faq reveal">
+      <div class="faq">
         <details>
           <summary>Is it free?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
           <div class="answer">
-            <p>Yes — completely, and for everyone. No ads, no subscription, no in-app purchases and no paid tier waiting behind a feature. Learners and instructors get the same app.</p>
+            <p>Yes, it’s free on Android, for learners and instructors.</p>
           </div>
         </details>
 
         <details>
-          <summary>Is this an official DVSA test?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Is this a DVSA app?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
           <div class="answer">
-            <p>No. Driving Test Simulator is a training aid made by RDS HUB LTD. It is not affiliated with or endorsed by the DVSA, the marking sheet is a DL25-style sheet rather than the DVSA's own, and a pass or fail in the app is a practice result — it has no bearing on your real test.</p>
+            <p>No. Driving Test Simulator is a training aid made by RDS HUB LTD. It is not affiliated with or endorsed by the DVSA, the marking sheet is a DL25-style sheet rather than the DVSA's own, and a "Passed" or "Did not pass" in the app is a practice result — it has no bearing on your real test.</p>
           </div>
         </details>
 
@@ -591,7 +424,7 @@ document.documentElement.classList.remove('no-js');
         <details>
           <summary>Can I get it on iPhone?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
           <div class="answer">
-            <p>Android only right now.</p>
+            <p>Not yet. It’s on Android now, with iPhone coming soon.</p>
           </div>
         </details>
 
@@ -606,7 +439,7 @@ document.documentElement.classList.remove('no-js');
           <summary>Are these the actual routes I'll be tested on?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
           <div class="answer">
             <p>No. Some are built from community-reported route sheets and others are designed around the test centre from map data. All are desk-checked and driven in simulation, not driven on the road by us, and the app marks every route as provisional until it has been.</p>
-            <p>On test day the examiner chooses the route, so treat these as realistic rehearsal ground rather than a script. Roads and layouts change too, so drive what's actually in front of you.</p>
+            <p>On test day the examiner chooses the route, so treat these as rehearsal ground rather than a script. Roads and layouts change too, so drive what's actually in front of you.</p>
           </div>
         </details>
 
@@ -620,31 +453,28 @@ document.documentElement.classList.remove('no-js');
     </div>
   </section>
 
-  <!-- ================= The honest bit ================= -->
-  <section class="section section--sky" id="honest" aria-labelledby="honest-h">
+  <!-- ================= Final CTA ================= -->
+  <section class="final on-navy" aria-labelledby="final-h">
     <div class="wrap">
-      <div class="honest reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.6 6v6c0 4.3 3.1 7.6 7.4 9 4.3-1.4 7.4-4.7 7.4-9V6Z"/><path d="m9.2 12.2 2 2 3.6-4"/></svg></span>
-        <div>
-          <h2 id="honest-h">The honest bit</h2>
-          <p>Driving Test Simulator is a training aid, not a driving test. Results in the app are practice records marked to a DL25-style sheet — they are not official driving test results, they don't predict or guarantee anything about your real test, and we are not affiliated with or endorsed by the DVSA.</p>
-          <p>Routes are desk-checked rather than road-driven, and the examiner picks the route on the day. The app never supervises you: you still need a legal supervising driver, a properly insured car, and your own eyes on the road ahead of anything on the screen.</p>
+      <div class="final-art" aria-hidden="true">
+        <svg viewBox="0 0 900 460" focusable="false">
+          <path class="road" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
+          <path class="lane" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
+          <path class="route" d="M-1500 535H60C255 535 265 315 430 315H640C815 315 805 105 940 105H2400"/>
+        </svg>
+        <div class="phone">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="300px">
+            <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">
+          </picture>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= Final CTA ================= -->
-  <section class="section section--cream" aria-labelledby="final-h">
-    <div class="wrap">
-      <div class="final reveal">
-        <h2 id="final-h">Ready for your next drive?</h2>
-        <p>Free on Android. Takes a minute to set up.</p>
-        <div class="cta-row">
-          <a class="btn-play" data-cta="final" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
-            <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-          </a>
-        </div>
+      <h2 id="final-h">Ready for your next practice drive?</h2>
+      <p>Free on Android. iPhone coming soon.</p>
+      <div class="cta-row">
+            <a class="btn-play" data-cta="final" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+            </a>
       </div>
     </div>
   </section>
@@ -661,7 +491,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>

@@ -1,54 +1,99 @@
 /* ==========================================================================
    Driving Test Simulator — site.css
-   Bright, friendly learner brand. Light theme only.
+   The app's own palette (navy header zone, one interactive blue) on the web.
    Tokens below are the single source of truth for colour; nothing in the
-   markup should carry a hard-coded hex.
+   markup should carry a hard-coded hex. Dark mode re-points the same tokens.
    ========================================================================== */
 
+/* Self-hosted variable fonts (latin), so no page needs a third-party font CDN.
+   Licences: assets/fonts/OFL-*.txt */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Manrope;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+}
+
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* Brand */
+  /* Fixed brand colours — same in light and dark (app_theme.dart) */
+  --navy: #0B2E59;
+  --navy-deep: #08213F;
   --brand: #1D70B8;
-  --brand-700: #155A94;
-  --brand-100: #E3F0FB;
-  --sky: #4DA3FF;
-  --navy: #0B2E4F;
+  --brand-deep: #155A94;
   --sun: #FFC940;
-  --sun-100: #FFF3CC;
-  --coral: #FF6B4A;
-  --mint-700: #0E7A54;
 
-  /* Ink + surfaces */
-  --ink: #101828;
+  /* Roles */
+  --heading: #0B2E59;
+  --ink: #14202E;
   --ink-2: #475467;
   --ink-3: #98A2B3;
+  --link: #155A94;
   --paper: #fff;
-  --cream: #FFF9F0;
-  --sky-50: #EEF6FF;
-  --line: #E4E7EC;
+  --card: #fff;
+  --cream: #F4F7FB;
+  --sky-50: #EAF3FC;
+  --brand-100: #E3F0FB;
+  --sun-100: #FFF3CC;
+  --sun-line: #F2DFA6;
+  --line: #DDE4EC;
+  --header-bg: rgba(255, 255, 255, .92);
 
   /* Secondary ink for navy surfaces — tinted from the hue, never grey */
   --on-navy: #E8F1F9;
-  --on-navy-2: #AFCBE4;
+  --on-navy-2: #B4CDE6;
+
+  /* Type scale */
+  --t-hero: clamp(2.7rem, 5.1vw, 4.7rem);
+  --t-h2: clamp(1.95rem, 3.8vw, 3rem);
+  --t-h3: 1.3rem;
+  --t-lead: clamp(1.09rem, 1.5vw, 1.25rem);
+  --t-small: .925rem;
 
   /* Radii */
-  --r-card: 12px;
+  --r-card: 14px;
   --r-chip: 999px;
-  --r-phone: 44px;
-  --r-phone-inner: 34px;
+  /* Proportional, so status icons and the map credit are never clipped */
+  --r-phone: 9.6% / 4.43%;
+  --r-phone-inner: 7.4% / 3.42%;
 
   /* Depth — every shadow carries an offset and a soft blur */
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 6px rgba(16, 24, 40, .04);
   --shadow-md: 0 2px 4px rgba(16, 24, 40, .05), 0 10px 22px rgba(16, 24, 40, .07);
-  --shadow-lg: 0 6px 12px rgba(11, 46, 79, .08), 0 26px 54px rgba(11, 46, 79, .16);
+  --shadow-lg: 0 6px 12px rgba(8, 33, 63, .10), 0 26px 54px rgba(8, 33, 63, .20);
 
   /* Rhythm */
   --pad: clamp(20px, 5vw, 32px);
-  --section-y: clamp(60px, 8vw, 104px);
-  --wrap: 1120px;
+  --section-y: clamp(64px, 8.5vw, 116px);
+  --wrap: 1180px;
 
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --heading: #F2F6FB;
+    --ink: #ECEEF2;
+    --ink-2: #A7B1BE;
+    --ink-3: #6B7686;
+    --link: #7DB9EE;
+    --paper: #10141A;
+    --card: #1A212C;
+    --cream: #151B24;
+    --sky-50: #16202D;
+    --brand-100: #1B3048;
+    --sun-100: #3A3116;
+    --sun-line: #5A4B1E;
+    --line: #2D3543;
+    --header-bg: rgba(16, 20, 26, .92);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -59,7 +104,7 @@
 
 * { margin: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; scroll-behavior: smooth; }
 
 body {
   font-family: Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
@@ -83,21 +128,22 @@ h1, h2, h3, h4 {
   line-height: 1.08;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 p { text-wrap: pretty; }
 
-a { color: var(--brand-700); text-underline-offset: 3px; }
-a:hover { color: var(--brand); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid var(--link);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 .on-navy :focus-visible,
+.hero :focus-visible,
 .footer :focus-visible { outline-color: var(--sun); }
 
 ::selection { background: var(--sun-100); color: var(--ink); }
@@ -137,13 +183,14 @@ a:hover { color: var(--brand); }
 .skip:focus { top: 12px; color: #fff; }
 
 /* Section heading block — more space above a heading than below it */
-.head { max-width: 40ch; margin-bottom: clamp(32px, 4vw, 52px); }
-.head h2 { font-size: clamp(1.85rem, 3.6vw, 2.7rem); }
+.head { max-width: 920px; margin-bottom: clamp(32px, 4vw, 52px); }
+.head h2 { font-size: var(--t-h2); }
 .head p {
   margin-top: 16px;
-  font-size: 1.1rem;
+  font-size: var(--t-lead);
+  line-height: 1.55;
   color: var(--ink-2);
-  max-width: 62ch;
+  max-width: 58ch;
 }
 .section--navy .head p { color: var(--on-navy-2); }
 
@@ -173,7 +220,7 @@ a:hover { color: var(--brand); }
               box-shadow .18s var(--ease-out);
 }
 .btn:hover {
-  background: var(--brand-700);
+  background: var(--brand-deep);
   color: #fff;
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
@@ -182,17 +229,24 @@ a:hover { color: var(--brand); }
 
 .btn--ghost {
   background: transparent;
-  color: var(--brand-700);
+  color: var(--link);
   box-shadow: inset 0 0 0 2px var(--line);
 }
 .btn--ghost:hover {
   background: var(--brand-100);
-  color: var(--brand-700);
+  color: var(--link);
   box-shadow: inset 0 0 0 2px var(--brand);
 }
 
-.btn--sun { background: var(--sun); color: var(--navy); }
-.btn--sun:hover { background: #FFD466; color: var(--navy); }
+.on-navy .btn--ghost, .hero .btn--ghost {
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .34);
+}
+.on-navy .btn--ghost:hover, .hero .btn--ghost:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7);
+}
 
 /* Official Google Play badge. Never recoloured, cropped or redrawn. */
 .btn-play {
@@ -201,7 +255,10 @@ a:hover { color: var(--brand); }
   line-height: 0;
   transition: transform .18s var(--ease-out), filter .18s var(--ease-out);
 }
-.btn-play img { height: 58px; width: auto; }
+/* The artwork carries its own clear space (about 6.5% each side); pull it left so the
+   visible badge lines up with the text above it. */
+.btn-play img { height: 76px; width: auto; }
+.cta-row > .btn-play:first-child { margin-left: -13px; }
 .btn-play:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
 .cta-row {
@@ -219,7 +276,7 @@ a:hover { color: var(--brand); }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, .88);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -237,7 +294,7 @@ a:hover { color: var(--brand); }
   align-items: center;
   gap: 11px;
   text-decoration: none;
-  color: var(--navy);
+  color: var(--heading);
   font-family: "Bricolage Grotesque", Manrope, sans-serif;
   font-weight: 800;
   font-size: 1.075rem;
@@ -245,6 +302,7 @@ a:hover { color: var(--brand); }
   line-height: 1.15;
   flex-shrink: 0;
 }
+.brand-lockup:hover { color: var(--heading); }
 .brand-lockup .mark {
   width: 38px;
   height: 38px;
@@ -275,21 +333,24 @@ a:hover { color: var(--brand); }
   color: var(--ink-2);
   font-weight: 700;
   font-size: .95rem;
+  white-space: nowrap;
   text-decoration: none;
   transition: background .16s var(--ease-out), color .16s var(--ease-out);
 }
-.site-nav a:hover { background: var(--brand-100); color: var(--brand-700); }
+.site-nav a:hover { background: var(--brand-100); color: var(--link); }
 
 .header-cta { flex-shrink: 0; }
-.header-cta .btn-play img { height: 42px; }
+.header-cta .btn-play img { height: 58px; }
 .header-cta-text { display: none; }
+
+@media (max-width: 1023px) { .site-nav a { padding: 0 9px; } }
 
 @media (max-width: 899px) {
   .site-nav { display: none; }
   .header-cta .btn-play { display: none; }
+  .header-cta { margin-left: auto; }
   .header-cta-text {
     display: inline-flex;
-    margin-left: auto;
     min-height: 44px;
     padding: 10px 18px;
     font-size: .95rem;
@@ -297,122 +358,81 @@ a:hover { color: var(--brand); }
 }
 
 /* --------------------------------------------------------------------------
-   Hero
+   Hero — the app's navy header zone, with a junction map behind the phones
    -------------------------------------------------------------------------- */
 
 .hero {
   position: relative;
-  padding-block: clamp(44px, 7vw, 88px) clamp(56px, 8vw, 104px);
+  isolation: isolate;
   overflow: hidden;
+  background: var(--navy);
+  color: var(--on-navy);
+  padding-block: clamp(44px, 5vw, 72px) clamp(56px, 6vw, 84px);
 }
 
-/* Decorative sun blob — sits behind the phones, never behind body copy */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: -14%;
-  right: -12%;
-  width: min(760px, 78vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 38%, var(--sun) 0%, var(--sun-100) 46%, rgba(255, 249, 240, 0) 72%);
-  opacity: .5;
-  pointer-events: none;
-}
-
-.hero .wrap { position: relative; }
-
-.hero-grid {
-  display: grid;
-  gap: clamp(40px, 6vw, 72px);
-  align-items: center;
-}
-
+.hero-grid { display: grid; gap: clamp(44px, 5vw, 64px); align-items: center; }
 @media (min-width: 900px) {
-  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+  .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 15px 7px 11px;
-  border-radius: var(--r-chip);
-  background: var(--brand-100);
-  color: var(--brand-700);
-  font-weight: 700;
-  font-size: .875rem;
-  letter-spacing: .005em;
-  margin-bottom: 22px;
-}
-.hero-eyebrow svg { width: 17px; height: 17px; flex: 0 0 17px; }
-
-.hero h1 {
-  font-size: clamp(2.6rem, 6.4vw, 4.35rem);
-  letter-spacing: -0.04em;
-}
-
+.hero-copy { position: relative; z-index: 2; }
+.hero h1 { color: #fff; font-size: var(--t-hero); line-height: 1; letter-spacing: -0.038em; }
 .hero-sub {
   margin-top: 24px;
-  font-size: clamp(1.075rem, 1.6vw, 1.2rem);
-  color: var(--ink-2);
-  max-width: 54ch;
+  max-width: 44ch;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--on-navy);
 }
+.hero .cta-row { margin-top: 30px; }
+.hero-trust { margin-top: 18px; font-size: var(--t-small); font-weight: 700; color: var(--on-navy-2); }
 
-.hero .cta-row { margin-top: 34px; }
-
-.hero-trust {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin-top: 22px;
-  font-size: .935rem;
-  font-weight: 700;
-  color: var(--ink-2);
-  max-width: 46ch;
-}
-.hero-trust svg {
-  width: 18px; height: 18px; flex: 0 0 18px;
-  margin-top: 3px;
-  color: var(--mint-700);
-}
-
-/* Hero phone pair */
-.hero-phones {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 400px;
-}
-.hero-phones .phone { width: min(280px, 62vw); }
-
-.hero-phones .phone--front {
-  position: relative;
-  z-index: 2;
-  animation: float-a 7s ease-in-out infinite;
-}
+.hero-phones { position: relative; display: grid; place-items: center; }
+.hero-phones .phone { width: clamp(190px, 21vw, 286px); }
+.hero-phones .phone--front { z-index: 2; margin-right: 24%; }
 .hero-phones .phone--back {
   position: absolute;
   z-index: 1;
-  top: 6%;
-  right: 2%;
-  width: min(246px, 54vw);   /* 88% of the front phone */
-  transform: rotate(-6deg);
-  animation: float-b 8.5s ease-in-out infinite;
+  right: 3%;
+  top: 9%;
+  width: clamp(166px, 18.4vw, 250px);
+  transform: rotate(5deg);
 }
 
+/* Junction map: decorative, drawn once on load */
+.hero-map {
+  position: absolute;
+  z-index: -1;
+  left: 54%;
+  top: 50%;
+  width: clamp(700px, 72vw, 1040px); /* keeps the ring clear of the headline */
+  max-width: none;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-map .road { fill: none; stroke: #14406F; stroke-width: 62; stroke-linecap: round; }
+.hero-map .lane { fill: none; stroke: #2A5C90; stroke-width: 2.5; stroke-dasharray: 16 20; }
+.hero-map .route {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: drive 2.2s var(--ease-out) .15s backwards;
+}
+@keyframes drive { from { stroke-dashoffset: 1; } }
+
+@media (max-width: 899px) {
+  .hero-map { width: 760px; left: 50%; top: 46%; }
+  .hero-map .north { display: none; } /* would run behind the copy */
+}
+@media (min-width: 600px) and (max-width: 899px) { .hero-phones { width: 420px; margin-inline: auto; } }
 @media (max-width: 599px) {
-  .hero-phones .phone { width: 60vw; }
-  .hero-phones .phone--back { width: 53vw; right: -2%; top: 4%; }
-}
-
-@keyframes float-a {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-12px); }
-}
-@keyframes float-b {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  50%      { transform: rotate(-6deg) translateY(-9px); }
+  .hero-map { width: 195vw; }
+  .hero-phones .phone { width: 56vw; }
+  .hero-phones .phone--back { width: 49vw; right: 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -424,115 +444,138 @@ a:hover { color: var(--brand); }
   aspect-ratio: 1080 / 2340;
   padding: 7px;
   border-radius: var(--r-phone);
-  background: linear-gradient(160deg, #2A3038 0%, #12161C 42%, #1E242C 100%);
-  box-shadow: var(--shadow-lg);
+  background: #0D1117;
+  box-shadow: inset 0 0 0 1.5px #46505E, var(--shadow-lg);
 }
-.phone > picture, .phone > img { display: block; height: 100%; }
+.phone > picture { display: block; height: 100%; }
 .phone img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
   border-radius: var(--r-phone-inner);
-  background: var(--paper);
 }
 
 /* --------------------------------------------------------------------------
-   Proof rail
-   -------------------------------------------------------------------------- */
-
-.proof {
-  border-block: 1px solid var(--line);
-  background: var(--cream);
-  padding-block: clamp(26px, 3.4vw, 38px);
-}
-.proof ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: clamp(18px, 2.6vw, 30px);
-  list-style: none;
-  padding: 0;
-}
-.proof li {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-.proof li svg {
-  width: 26px; height: 26px; flex: 0 0 26px;
-  color: var(--brand);
-}
-.proof li span { color: var(--ink-2); font-weight: 500; display: block; font-size: .9rem; }
-
-/* --------------------------------------------------------------------------
-   How it works
+   How it works — close crops of the real screens
    -------------------------------------------------------------------------- */
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
-  gap: clamp(24px, 3.4vw, 38px);
+  gap: clamp(36px, 4vw, 48px);
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablets: crop beside its text, so one screen never fills the page width */
+@media (min-width: 600px) and (max-width: 799px) {
+  .step { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .step .step-body { margin-top: 0; }
+  .step h3 { line-height: 1.25; padding-top: 4px; }
 }
 
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.crop {
+  aspect-ratio: 1 / .92;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-md);
 }
-.step .phone { width: 100%; max-width: 218px; }
-.step-body { display: flex; gap: 14px; align-items: flex-start; }
+.crop picture { height: 100%; }
+.crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 0%); transform: scale(var(--z, 1)); }
+
+.step-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin-top: 22px; }
 .step-n {
-  flex: 0 0 32px;
-  width: 32px; height: 32px;
+  width: 34px; height: 34px;
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
+  background: var(--sun);
+  color: var(--navy);
   display: grid;
   place-items: center;
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 800;
-  font-size: .95rem;
-  margin-top: 2px;
 }
-.step h3 { font-size: 1.2rem; margin-bottom: 7px; }
-.step p { color: var(--ink-2); font-size: .985rem; }
+.step h3 { font-size: var(--t-h3); line-height: 34px; }
+.step p { grid-column: 2; color: var(--ink-2); font-size: 1rem; }
 
 /* --------------------------------------------------------------------------
-   Feature cards
+   Approach — the voice coach's four lines, laid along the road
    -------------------------------------------------------------------------- */
 
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
-  gap: clamp(18px, 2.4vw, 26px);
+.approach { background: var(--brand-deep); color: #fff; padding-block: clamp(56px, 7vw, 92px); }
+.approach h2 { color: #fff; }
+.approach .head p { color: #DCEBF8; }
+.cues { list-style: none; padding: 0; display: grid; }
+.cue { position: relative; padding: 0 0 34px 44px; }
+.cue:last-child { padding-bottom: 0; }
+/* the road, and the marker on it */
+.cue::before {
+  content: "";
+  position: absolute;
+  left: 9px; top: 6px; bottom: -6px;
+  width: 6px;
+  background: var(--sun);
+}
+.cue:last-child::before { display: none; }
+.cue::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 2px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--brand-deep);
+  border: 6px solid var(--sun);
+}
+.cue:last-child::after { background: var(--sun); }
+.cue b { display: block; font-size: var(--t-small); color: #DCEBF8; }
+.cue q {
+  display: block;
+  margin-top: 6px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.approach-note { margin-top: clamp(30px, 4vw, 44px); font-size: var(--t-small); color: #DCEBF8; max-width: 74ch; }
+@media (min-width: 900px) {
+  .cues { grid-template-columns: 1.25fr 1.15fr 1.15fr .8fr; }
+  .cue { padding: 50px 28px 0 0; }
+  .cue::before { left: 0; right: 0; top: 9px; bottom: auto; width: auto; height: 6px; }
+  .cue::after { top: 0; }
 }
 
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  padding: clamp(24px, 2.6vw, 30px);
-  box-shadow: var(--shadow-sm);
-  transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out);
-}
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+/* --------------------------------------------------------------------------
+   Learners / instructors split
+   -------------------------------------------------------------------------- */
 
-.card .ico {
-  width: 46px; height: 46px;
-  border-radius: 11px;
-  background: var(--brand-100);
-  color: var(--brand-700);
-  display: grid;
-  place-items: center;
-  margin-bottom: 18px;
+.split { display: grid; }
+.side { padding: clamp(56px, 7vw, 100px) var(--pad); }
+.side--learn { background: var(--sky-50); }
+.side--teach { background: var(--navy); color: var(--on-navy); }
+.side h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.side--teach h2 { color: #fff; }
+.side > p { margin-top: 14px; font-size: 1.06rem; color: var(--ink-2); max-width: 46ch; }
+.side--teach > p { color: var(--on-navy-2); }
+.side .cta-row { margin-top: 28px; }
+.side--teach a:not(.btn):not(.btn-play) { color: var(--sun); }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .side { display: flex; flex-direction: column; }
+  .side--learn { padding-left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); padding-right: clamp(32px, 5vw, 72px); }
+  .side--teach { padding-right: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); padding-left: clamp(32px, 5vw, 72px); }
+  .side .ticks { flex: 1; align-content: start; }
 }
-.card .ico svg { width: 25px; height: 25px; }
-.card h3 { font-size: 1.15rem; margin-bottom: 9px; }
-.card p { color: var(--ink-2); font-size: .985rem; }
+
+.ticks { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 20px; }
+.ticks li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; line-height: 1.5; color: var(--ink-2); }
+.ticks b { display: block; color: var(--heading); }
+.ticks svg { width: 24px; height: 24px; color: var(--link); }
+.side--teach .ticks li { color: var(--on-navy-2); }
+.side--teach .ticks b { color: #fff; }
+.side--teach .ticks svg { color: var(--sun); }
 
 /* --------------------------------------------------------------------------
    Gallery — scroll-snap phone row
@@ -540,147 +583,78 @@ a:hover { color: var(--brand); }
 
 .gallery {
   display: flex;
-  gap: clamp(18px, 2.4vw, 28px);
+  gap: clamp(20px, 2.4vw, 30px);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 8px var(--pad) 30px;
-  margin-inline: calc(var(--pad) * -1);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+  padding: 8px max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))) 40px;
   scrollbar-width: thin;
   scrollbar-color: var(--ink-3) transparent;
 }
-.gallery > figure {
-  flex: 0 0 auto;
-  width: min(258px, 68vw);
-  scroll-snap-align: center;
-  margin: 0;
+.gallery:focus-visible { outline-offset: -4px; }
+.gallery > figure { flex: 0 0 auto; width: min(248px, 66vw); scroll-snap-align: start; }
+/* All four fit the content width: no scrolling needed */
+@media (min-width: 1180px) {
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--wrap); margin-inline: auto; padding: 8px var(--pad) 0; overflow: visible; }
+  .gallery > figure { width: auto; }
 }
-.gallery figcaption {
-  margin-top: 16px;
-  font-size: .92rem;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
+.gallery figcaption { margin-top: 18px; font-size: var(--t-small); color: var(--ink-2); line-height: 1.5; }
 .gallery figcaption b {
   display: block;
-  color: var(--navy);
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: -0.015em;
   margin-bottom: 3px;
+  color: var(--heading);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
 }
-.gallery-hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-  font-size: .9rem;
-  color: var(--ink-2);
-}
-.gallery-hint svg { width: 17px; height: 17px; color: var(--ink-3); }
-
-/* --------------------------------------------------------------------------
-   Instructor band (navy)
-   -------------------------------------------------------------------------- */
-
-.band-grid {
-  display: grid;
-  gap: clamp(36px, 5vw, 64px);
-  align-items: start;
-}
-@media (min-width: 900px) {
-  .band-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-
-.ticks { list-style: none; padding: 0; display: grid; gap: 15px; }
-.ticks li {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
-  font-size: 1.02rem;
-  color: var(--on-navy);
-  line-height: 1.55;
-}
-.ticks li svg {
-  width: 22px; height: 22px; flex: 0 0 22px;
-  margin-top: 4px;
-  color: var(--sun);
-}
-
-.band-cta {
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: var(--r-card);
-  padding: clamp(26px, 3vw, 34px);
-}
-.band-cta h3 { font-size: 1.3rem; margin-bottom: 12px; }
-.band-cta p { color: var(--on-navy-2); font-size: .99rem; }
-.band-cta .cta-row { margin-top: 24px; }
-.band-cta-note { margin-top: 22px; font-size: .95rem; }
-.band-cta a:not(.btn):not(.btn-play) { color: var(--sun); }
 
 /* --------------------------------------------------------------------------
    Coverage
    -------------------------------------------------------------------------- */
 
-.centres {
-  /* 190px min lets all five centres sit on one row at full width instead of
-     orphaning the last card onto a row of its own. */
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: clamp(14px, 2vw, 20px);
-  list-style: none;
-  padding: 0;
-}
-.centre {
-  /* Two-row grid: the count sits under the name rather than competing with
-     it for width, so long centre names never squeeze to three lines. */
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  /* Cards stretch to equal height; push the count to the bottom so the row
-     of pills reads as one set however many lines a centre name takes. */
-  align-content: space-between;
-  gap: 2px 13px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-}
-.centre svg { width: 22px; height: 22px; flex: 0 0 22px; color: var(--brand); margin-top: 3px; }
-.centre b {
-  display: block;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-weight: 700;
-  font-size: 1.04rem;
-  letter-spacing: -0.015em;
-  color: var(--navy);
-  line-height: 1.25;
-  text-wrap: balance;
-}
-.centre span { font-size: .9rem; color: var(--ink-2); }
-.centre .count {
-  grid-column: 2;
-  justify-self: start;
-  margin-top: 10px;
-  background: var(--sun-100);
-  color: var(--navy);
+.coverage-grid { display: grid; gap: clamp(36px, 5vw, 72px); align-items: start; }
+@media (min-width: 960px) { .coverage-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.region + .region { margin-top: 26px; }
+.region h3 { font-size: 1.05rem; letter-spacing: -0.01em; margin-bottom: 12px; }
+.centres { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.centres a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 17px;
   border-radius: var(--r-chip);
-  padding: 4px 12px;
-  font-size: .855rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--heading);
+  font-size: .97rem;
   font-weight: 700;
-  white-space: nowrap;
+  text-decoration: none;
+  transition: background .16s var(--ease-out), border-color .16s var(--ease-out);
 }
+.centres a:hover { background: var(--brand-100); border-color: var(--brand); }
+.coverage .cta-row { margin-top: 30px; }
 
-.coverage-note {
-  margin-top: clamp(26px, 3vw, 34px);
-  display: grid;
-  gap: 14px;
-  max-width: 68ch;
-  font-size: .985rem;
-  color: var(--ink-2);
+.honest { background: var(--sun-100); border: 1px solid var(--sun-line); border-radius: 20px; padding: clamp(26px, 3vw, 38px); }
+/* The app's own notice, cropped from a loop's detail screen */
+.honest { overflow: hidden; }
+.honest-shot {
+  margin: calc(-1 * clamp(26px, 3vw, 38px)) calc(-1 * clamp(26px, 3vw, 38px)) clamp(24px, 3vw, 32px);
+  aspect-ratio: 1 / .66;
+  overflow: hidden;
 }
+.honest-shot picture { height: 100%; }
+.honest-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8.6%; }
+/* Tablets: the notice stands beside the text rather than filling the width */
+@media (min-width: 600px) and (max-width: 759px) { .honest-shot { aspect-ratio: 1 / .5; } }
+@media (min-width: 760px) and (max-width: 959px) {
+  .honest { display: grid; grid-template-columns: 290px minmax(0, 1fr); padding: 0; }
+  .honest-shot { margin: 0; aspect-ratio: auto; position: relative; }
+  .honest-shot img { position: absolute; inset: 0; object-position: 50% 14%; }
+  .honest-text { padding: 28px; }
+}
+.honest h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.honest p { color: var(--ink); font-size: 1rem; }
+.honest p + p { margin-top: 12px; }
 
 /* --------------------------------------------------------------------------
    FAQ
@@ -722,16 +696,16 @@ a:hover { color: var(--brand); }
   font-weight: 700;
   font-size: 1.09rem;
   letter-spacing: -0.015em;
-  color: var(--navy);
+  color: var(--heading);
   transition: color .16s var(--ease-out);
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover { color: var(--brand-700); }
+.faq summary:hover { color: var(--link); }
 .faq summary .chev {
   margin-left: auto;
   flex: 0 0 22px;
   width: 22px; height: 22px;
-  color: var(--brand);
+  color: var(--link);
   transition: transform .24s var(--ease-out);
 }
 .faq details[open] summary .chev { transform: rotate(180deg); }
@@ -744,69 +718,31 @@ a:hover { color: var(--brand); }
 }
 
 /* --------------------------------------------------------------------------
-   The honest bit
+   Final CTA — runs straight into the footer
    -------------------------------------------------------------------------- */
 
-.honest {
-  display: grid;
-  gap: clamp(20px, 3vw, 30px);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  padding: clamp(28px, 4vw, 44px);
-  box-shadow: var(--shadow-sm);
+.final { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); padding-block: clamp(60px, 7vw, 100px); }
+.final h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -0.035em; max-width: 14ch; }
+.final p { margin-top: 16px; color: var(--on-navy-2); font-size: var(--t-lead); }
+.final .cta-row { margin-top: 28px; }
+/* The hero's road runs on to the last call to action. Wide screens only. */
+.final-art { display: none; }
+@media (min-width: 900px) {
+  .final-art { display: block; position: absolute; z-index: -1; inset: 0; }
+  .final-art svg { position: absolute; left: 50%; bottom: 0; width: 900px; height: 460px; max-width: none; overflow: visible; margin-left: -230px; }
+  .final-art .phone { position: absolute; top: 72px; left: calc(50% + min(16vw, 230px)); width: 286px; transform: rotate(5deg); }
 }
-@media (min-width: 820px) {
-  .honest { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-}
-.honest .ico {
-  width: 50px; height: 50px;
-  border-radius: 12px;
-  background: var(--sun-100);
-  color: var(--navy);
-  display: grid;
-  place-items: center;
-}
-.honest .ico svg { width: 27px; height: 27px; }
-.honest h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 16px; }
-.honest p { color: var(--ink-2); max-width: 66ch; }
-.honest p + p { margin-top: 12px; }
-
-/* --------------------------------------------------------------------------
-   Final CTA — navy panel on cream
-   -------------------------------------------------------------------------- */
-
-.final {
-  position: relative;
-  overflow: hidden;
-  background: var(--navy);
-  border-radius: clamp(16px, 2.4vw, 24px);
-  padding: clamp(40px, 6vw, 76px) clamp(26px, 5vw, 64px);
-  text-align: center;
-}
-.final::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -58%;
-  width: min(640px, 120%);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 201, 64, .19) 0%, rgba(255, 201, 64, 0) 66%);
-  pointer-events: none;
-}
-.final > * { position: relative; }
-.final h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.9rem); }
-.final p { margin-top: 16px; color: var(--on-navy-2); font-size: 1.09rem; }
-.final .cta-row { margin-top: 32px; justify-content: center; }
+.final-art path { fill: none; }
+.final-art .road { stroke: #14406F; stroke-width: 74; }
+.final-art .lane { stroke: #2A5C90; stroke-width: 2.5; stroke-dasharray: 16 20; }
+.final-art .route { stroke: var(--sun); stroke-width: 9; }
 
 /* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
 
 .footer {
-  background: var(--navy);
+  background: var(--navy-deep);
   color: var(--on-navy-2);
   /* The consent banner is position:fixed across the bottom of the viewport, so
      at full scroll it lands on top of the footer — including the very "Cookie
@@ -879,9 +815,9 @@ a:hover { color: var(--brand); }
   bottom: 18px;
   transform: translateX(-50%);
   width: min(560px, calc(100vw - 24px));
-  background: var(--paper);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: 0 8px 18px rgba(16, 24, 40, .10), 0 28px 60px rgba(11, 46, 79, .22);
   padding: clamp(20px, 3vw, 26px);
 }
@@ -905,6 +841,21 @@ a:hover { color: var(--brand); }
   margin-top: 2px;
 }
 
+/* Laptops and up: sit in the corner over the artwork, clear of the headline and install button */
+@media (min-width: 900px) {
+  #consent { left: auto; right: 24px; transform: none; width: 420px; }
+}
+
+/* On phones the first-visit banner must not bury the hero's install button */
+@media (max-width: 599px) {
+  #consent { bottom: 12px; padding: 16px 18px; }
+  #consent h2 { font-size: 1.05rem; margin-bottom: 4px; }
+  #consent p { font-size: .875rem; line-height: 1.45; }
+  #consent .consent-actions { margin-top: 12px; gap: 8px; }
+  #consent .consent-actions .btn { min-height: 44px; padding: 8px 16px; }
+  #consent .consent-more { font-size: .85rem; }
+}
+
 /* --------------------------------------------------------------------------
    Prose sub-pages
    -------------------------------------------------------------------------- */
@@ -918,6 +869,7 @@ a:hover { color: var(--brand); }
   font-size: clamp(2.1rem, 4.6vw, 3rem);
   letter-spacing: -0.035em;
 }
+.prose > h1 + p { margin-top: 18px; }
 .prose > h2 {
   font-size: clamp(1.25rem, 2.1vw, 1.5rem);
   margin-top: 44px;
@@ -937,29 +889,89 @@ a:hover { color: var(--brand); }
   padding: 6px 15px;
   font-size: .875rem;
   font-weight: 700;
-  color: var(--brand-700);
+  color: var(--link);
   font-style: normal;
 }
 
 .notice {
   background: var(--sun-100);
-  border: 1px solid #F2DFA6;
+  border: 1px solid var(--sun-line);
   border-radius: var(--r-card);
   padding: 18px 22px;
   margin: 26px 0;
   font-size: .96rem;
   color: var(--ink);
 }
-.notice strong { color: var(--navy); }
+.notice strong { color: var(--heading); }
 
 .callout {
   background: var(--sky-50);
-  border: 1px solid #D3E6FA;
+  border: 1px solid var(--line);
   border-radius: var(--r-card);
   padding: clamp(20px, 3vw, 26px);
   margin: 26px 0;
 }
 .callout p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Test-centre pages (test-centres/*.html)
+   Styled from here only: the pages are generated and share the .prose markup,
+   so they are recognised by their own install link. Browsers without :has()
+   simply keep the plain .prose layout.
+   -------------------------------------------------------------------------- */
+
+.prose:has([data-cta^="centre"]) {
+  position: relative;
+  max-width: none;
+  padding-block: 0 clamp(56px, 7vw, 88px);
+}
+.prose:has([data-cta^="centre"]) > h1,
+.prose:has([data-cta^="centre"]) > h1 + p {
+  /* full-bleed navy band behind the title and intro */
+  position: relative;
+  margin: 0;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax -1px);
+  color: var(--on-navy);
+}
+.prose:has([data-cta^="centre"]) > h1 {
+  padding-top: clamp(44px, 6vw, 80px);
+  color: #fff;
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+}
+.prose:has([data-cta^="centre"]) > h1 + p {
+  padding-block: 20px clamp(44px, 6vw, 72px);
+  font-size: var(--t-lead);
+  line-height: 1.6;
+}
+.prose:has([data-cta^="centre"]) > :not(h1, h1 + p) { max-width: 700px; }
+.prose:has([data-cta^="centre"]) .btn-play { margin: 18px 0 4px -13px; }
+.prose:has([data-cta^="centre"]) li::marker { color: var(--link); }
+.prose:has([data-cta^="centre"]) li a { font-weight: 700; }
+
+/* The all-centres index is several hundred links: flow them into columns */
+.prose:has([data-cta="centres-index"]) > :not(h1, h1 + p) { max-width: none; }
+.prose:has([data-cta="centres-index"]) > ul { display: block; columns: 300px; column-gap: 40px; }
+.prose:has([data-cta="centres-index"]) > ul li { break-inside: avoid; margin-bottom: 10px; }
+
+/* Wide screens: a real app screen sits beside the text (decorative) */
+@media (min-width: 1000px) {
+  .prose:has([data-cta="centre"]) > h1,
+  .prose:has([data-cta="centre"]) > h1 + p { padding-right: 380px; }
+  .prose:has([data-cta="centre"])::after {
+    content: "";
+    position: absolute;
+    top: 72px;
+    right: 0;
+    width: 286px;
+    aspect-ratio: 1080 / 2340;
+    border: 7px solid #0D1117;
+    border-radius: var(--r-phone);
+    background: #0D1117 url("/assets/img/shots/practice-nav-960.webp") top center / cover;
+    box-shadow: 0 0 0 1.5px #46505E, var(--shadow-lg);
+  }
+}
 
 /* --------------------------------------------------------------------------
    404
@@ -973,20 +985,20 @@ a:hover { color: var(--brand); }
 }
 .error-page h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
 .error-page p {
-  margin-top: 18px;
+  margin: 18px auto 0;
   color: var(--ink-2);
   font-size: 1.09rem;
   max-width: 48ch;
 }
 .error-page .cta-row { margin-top: 34px; justify-content: center; }
-.error-code {
+.error-page .error-code {
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 800;
   font-size: clamp(4.5rem, 15vw, 8rem);
   line-height: .9;
   letter-spacing: -0.055em;
-  color: var(--brand-100);
-  margin-bottom: 6px;
+  color: var(--brand);
+  margin: 0 auto 18px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1012,12 +1024,11 @@ a:hover { color: var(--brand); }
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .hero-phones .phone--front,
-  .hero-phones .phone--back { animation: none; }
-  .hero-phones .phone--back { transform: rotate(-6deg); }
+  .hero-map .route { animation: none; }
 }
 
 /* Utilities */
+.nb { white-space: nowrap; }
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
