@@ -58,7 +58,7 @@ document.documentElement.classList.remove('no-js');
       "isAccessibleForFree": true,
       "screenshot": [
         "https://driving-test-simulator.co.uk/assets/img/shots/practice-nav-960.webp",
-        "https://driving-test-simulator.co.uk/assets/img/shots/home-960.webp"
+        "https://driving-test-simulator.co.uk/assets/img/shots/fault-marking-960.webp"
       ],
       "offers": {
         "@type": "Offer",
@@ -149,7 +149,7 @@ document.documentElement.classList.remove('no-js');
               <path d="M500 772v400M812 420C880 428 940 425 1040 425H1700M-1500 820H-40C80 806 190 730 212 640"/>
               <path class="north" d="M500 88V-300M190 280C110 210 50 180-60 170H-1500"/>
             </g>
-            <path class="route" pathLength="1" d="M-300 820H-40C120 800 275 682 219 561A310 310 0 0 1 500 120A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
+            <path class="route" pathLength="1" d="M-1500 820H-40C120 800 275 682 219 561A310 310 0 0 1 500 120A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
           </svg>
           <div class="phone phone--front">
             <picture>
@@ -178,9 +178,9 @@ document.documentElement.classList.remove('no-js');
 
       <ol class="steps">
         <li class="step">
-          <div class="crop" style="--y:40%">
+          <div class="crop" style="--y:43.2%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 800px) 360px, 92vw">
+              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
               <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice loop drawn in blue on a map, running south from Wednesbury towards West Bromwich.">
             </picture>
           </div>
@@ -192,9 +192,9 @@ document.documentElement.classList.remove('no-js');
         </li>
 
         <li class="step">
-          <div class="crop" style="--y:8%;--z:1.08">
+          <div class="crop" style="--y:7%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 800px) 390px, 98vw">
+              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
               <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice drive on screen: an instruction card says 680 yards, at the roundabout turn left, 1st exit onto Westminster Road, traffic lights ahead, above a map of the junction.">
             </picture>
           </div>
@@ -208,7 +208,7 @@ document.documentElement.classList.remove('no-js');
         <li class="step">
           <div class="crop" style="--y:57%">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 800px) 360px, 92vw">
+              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
               <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Rows from the DL25-style practice sheet: angle start, normal stop, hill start and manoeuvres, each with driving, serious and dangerous fault buttons.">
             </picture>
           </div>
@@ -244,32 +244,14 @@ document.documentElement.classList.remove('no-js');
     <div class="wrap">
       <div class="head">
         <h2 id="gallery-h">The screens you’ll use</h2>
-        <p>Captured from the app itself. Scroll sideways for more.</p>
+        <p>Captured from the app itself.</p>
       </div>
     </div>
     <div class="gallery" role="region" aria-label="App screenshots" tabindex="0">
       <figure>
         <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/home-480.webp 480w, /assets/img/shots/home-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/home-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The home screen: Create free account and Sign in buttons, then three ways to practise — a Driving Test Mock Test, a Coaching drive and the Driving Test Report (DL25) marking sheet — above the Test routes list.">
-            </picture>
-        </div>
-        <figcaption><b>Home</b>Start a mock test, a coaching drive, or just open the marking sheet.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice route on the route detail screen: a blue banner reads &quot;Desk-reviewed, not road-driven — compared with map data and a simulated drive, but no one has driven it on the road&quot;, above the route drawn on a map and buttons for a practice drive with no marking or a marked mock test.">
-            </picture>
-        </div>
-        <figcaption><b>Loop detail</b>See the loop on the map, and its provisional notice, before you drive it.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
+              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
               <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
             </picture>
         </div>
@@ -278,7 +260,7 @@ document.documentElement.classList.remove('no-js');
       <figure>
         <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
+              <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
               <img src="/assets/img/shots/satnav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Turn-by-turn guidance at a roundabout: a card reads &quot;Now — At the roundabout, turn right, 3rd exit onto Westminster Road&quot; above a map showing the route through the roundabout, with a 30 mph speed pill and a red Finish mock button.">
             </picture>
         </div>
@@ -287,7 +269,7 @@ document.documentElement.classList.remove('no-js');
       <figure>
         <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
+              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
               <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The DL25-style practice marking sheet with a live timer, a running fault tally, a fault search box and rows of driving, serious and dangerous buttons for eyesight, starts and stops, and manoeuvres.">
             </picture>
         </div>
@@ -296,7 +278,7 @@ document.documentElement.classList.remove('no-js');
       <figure>
         <div class="phone">
             <picture>
-              <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 600px) 248px, 66vw">
+              <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
               <img src="/assets/img/shots/coaching-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Coaching settings screen, with sliders for prompt timing and slow-down reminders, a &quot;What you'll hear&quot; panel showing the heads-up, get ready, position and at-the-junction lines for a roundabout, and a switch to explain distances in football pitches.">
             </picture>
         </div>
@@ -392,10 +374,18 @@ document.documentElement.classList.remove('no-js');
       </div>
 
       <aside class="honest" id="honest" aria-labelledby="honest-h">
+        <div class="honest-shot">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 960px) 450px, 92vw">
+            <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The notice at the top of a practice loop in the app: &quot;Desk-reviewed, not road-driven — compared with map data and a simulated drive, but no one has driven it on the road. Follow the directions with care and obey the road.&quot;">
+          </picture>
+        </div>
+        <div class="honest-text">
         <h2 id="honest-h">The honest bit</h2>
         <p>Loops are desk-checked, not road-driven. They’re built from community-reported route sheets and map data, and nobody from us has driven them on the road. The app says so on every one.</p>
         <p>On the day, the examiner picks the route. Treat these as rehearsal ground, and always drive the road in front of you rather than the screen.</p>
         <p>The app doesn’t replace lessons and never supervises you. You still need a legal supervising driver and a properly insured car. Practice results don’t predict or guarantee anything about your real test.</p>
+        </div>
       </aside>
     </div>
   </section>
@@ -466,6 +456,19 @@ document.documentElement.classList.remove('no-js');
   <!-- ================= Final CTA ================= -->
   <section class="final on-navy" aria-labelledby="final-h">
     <div class="wrap">
+      <div class="final-art" aria-hidden="true">
+        <svg viewBox="0 0 900 460" focusable="false">
+          <path class="road" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
+          <path class="lane" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
+          <path class="route" d="M-1500 535H60C255 535 265 315 430 315H640C815 315 805 105 940 105H2400"/>
+        </svg>
+        <div class="phone">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="300px">
+            <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">
+          </picture>
+        </div>
+      </div>
       <h2 id="final-h">Ready for your next practice drive?</h2>
       <p>Free on Android. iPhone coming soon.</p>
       <div class="cta-row">

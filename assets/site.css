@@ -60,8 +60,9 @@
   /* Radii */
   --r-card: 14px;
   --r-chip: 999px;
-  --r-phone: 40px;
-  --r-phone-inner: 33px;
+  /* Proportional, so status icons and the map credit are never clipped */
+  --r-phone: 9.6% / 4.43%;
+  --r-phone-inner: 7.4% / 3.42%;
 
   /* Depth — every shadow carries an offset and a soft blur */
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 6px rgba(16, 24, 40, .04);
@@ -466,6 +467,12 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0;
 }
 @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablets: crop beside its text, so one screen never fills the page width */
+@media (min-width: 600px) and (max-width: 799px) {
+  .step { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .step .step-body { margin-top: 0; }
+  .step h3 { line-height: 1.25; padding-top: 4px; }
+}
 
 .crop {
   aspect-ratio: 1 / .92;
@@ -586,6 +593,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .gallery:focus-visible { outline-offset: -4px; }
 .gallery > figure { flex: 0 0 auto; width: min(248px, 66vw); scroll-snap-align: start; }
+/* All four fit the content width: no scrolling needed */
+@media (min-width: 1180px) {
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--wrap); margin-inline: auto; padding: 8px var(--pad) 0; overflow: visible; }
+  .gallery > figure { width: auto; }
+}
 .gallery figcaption { margin-top: 18px; font-size: var(--t-small); color: var(--ink-2); line-height: 1.5; }
 .gallery figcaption b {
   display: block;
@@ -623,6 +635,23 @@ a:hover { text-decoration-thickness: 2px; }
 .coverage .cta-row { margin-top: 30px; }
 
 .honest { background: var(--sun-100); border: 1px solid var(--sun-line); border-radius: 20px; padding: clamp(26px, 3vw, 38px); }
+/* The app's own notice, cropped from a loop's detail screen */
+.honest { overflow: hidden; }
+.honest-shot {
+  margin: calc(-1 * clamp(26px, 3vw, 38px)) calc(-1 * clamp(26px, 3vw, 38px)) clamp(24px, 3vw, 32px);
+  aspect-ratio: 1 / .66;
+  overflow: hidden;
+}
+.honest-shot picture { height: 100%; }
+.honest-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8.6%; }
+/* Tablets: the notice stands beside the text rather than filling the width */
+@media (min-width: 600px) and (max-width: 759px) { .honest-shot { aspect-ratio: 1 / .5; } }
+@media (min-width: 760px) and (max-width: 959px) {
+  .honest { display: grid; grid-template-columns: 290px minmax(0, 1fr); padding: 0; }
+  .honest-shot { margin: 0; aspect-ratio: auto; position: relative; }
+  .honest-shot img { position: absolute; inset: 0; object-position: 50% 14%; }
+  .honest-text { padding: 28px; }
+}
 .honest h2 { font-size: 1.6rem; margin-bottom: 14px; }
 .honest p { color: var(--ink); font-size: 1rem; }
 .honest p + p { margin-top: 12px; }
@@ -692,10 +721,21 @@ a:hover { text-decoration-thickness: 2px; }
    Final CTA — runs straight into the footer
    -------------------------------------------------------------------------- */
 
-.final { background: var(--navy); padding-block: clamp(60px, 7vw, 100px); }
+.final { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); padding-block: clamp(60px, 7vw, 100px); }
 .final h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -0.035em; max-width: 14ch; }
 .final p { margin-top: 16px; color: var(--on-navy-2); font-size: var(--t-lead); }
 .final .cta-row { margin-top: 28px; }
+/* The hero's road runs on to the last call to action. Wide screens only. */
+.final-art { display: none; }
+@media (min-width: 900px) {
+  .final-art { display: block; position: absolute; z-index: -1; inset: 0; }
+  .final-art svg { position: absolute; left: 50%; bottom: 0; width: 900px; height: 460px; max-width: none; overflow: visible; margin-left: -230px; }
+  .final-art .phone { position: absolute; top: 72px; left: calc(50% + min(16vw, 230px)); width: 286px; transform: rotate(5deg); }
+}
+.final-art path { fill: none; }
+.final-art .road { stroke: #14406F; stroke-width: 74; }
+.final-art .lane { stroke: #2A5C90; stroke-width: 2.5; stroke-dasharray: 16 20; }
+.final-art .route { stroke: var(--sun); stroke-width: 9; }
 
 /* --------------------------------------------------------------------------
    Footer
@@ -801,6 +841,11 @@ a:hover { text-decoration-thickness: 2px; }
   margin-top: 2px;
 }
 
+/* Laptops and up: sit in the corner over the artwork, clear of the headline and install button */
+@media (min-width: 900px) {
+  #consent { left: auto; right: 24px; transform: none; width: 420px; }
+}
+
 /* On phones the first-visit banner must not bury the hero's install button */
 @media (max-width: 599px) {
   #consent { bottom: 12px; padding: 16px 18px; }
@@ -824,6 +869,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: clamp(2.1rem, 4.6vw, 3rem);
   letter-spacing: -0.035em;
 }
+.prose > h1 + p { margin-top: 18px; }
 .prose > h2 {
   font-size: clamp(1.25rem, 2.1vw, 1.5rem);
   margin-top: 44px;
@@ -939,20 +985,20 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .error-page h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
 .error-page p {
-  margin-top: 18px;
+  margin: 18px auto 0;
   color: var(--ink-2);
   font-size: 1.09rem;
   max-width: 48ch;
 }
 .error-page .cta-row { margin-top: 34px; justify-content: center; }
-.error-code {
+.error-page .error-code {
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 800;
   font-size: clamp(4.5rem, 15vw, 8rem);
   line-height: .9;
   letter-spacing: -0.055em;
-  color: var(--brand-100);
-  margin-bottom: 6px;
+  color: var(--brand);
+  margin: 0 auto 18px;
 }
 
 /* --------------------------------------------------------------------------
