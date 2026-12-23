@@ -60,6 +60,15 @@ SHOTS = {
     "coaching": "shot-6-coaching-page.png",
 }
 
+# The driving screens are drawn by the app inside its own dark housing, with a
+# caption that the phone's home bar strikes through. The site puts every shot in
+# its own device frame, so keep only the screen inside that housing.
+# Fractions of the capture: left, top, right, bottom (within 1% of 1080:2340).
+TRIM = {
+    "practice-nav": (31 / 960, 32 / 2080, 929 / 960, 1996 / 2080),
+    "satnav": (31 / 960, 32 / 2080, 929 / 960, 1996 / 2080),
+}
+
 ICON = SRC / "icon-512.png"
 
 # Brand tokens (kept in sync with assets/site.css)
@@ -134,9 +143,13 @@ def build_shots() -> None:
             base = Image.new("RGB", raw.size, PAPER)
             rgba = raw.convert("RGBA")
             base.paste(rgba, mask=rgba.split()[3])
+        if name in TRIM:
+            l, t, r, b = TRIM[name]
+            base = base.crop((round(l * base.width), round(t * base.height),
+                              round(r * base.width), round(b * base.height)))
 
         for w in WIDTHS:
-            h = round(w * base.height / base.width)
+            h = round(w * 2340 / 1080)
             resized = base.resize((w, h), Image.LANCZOS)
 
             # --- WebP, q82 method 6, stepping down only if over budget ---
