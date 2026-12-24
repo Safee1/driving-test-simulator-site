@@ -5,7 +5,7 @@ Only ever edits <head> tags and sitemap <lastmod> values; visible page text is
 never changed. Safe to re-run: a second run changes nothing.
 
   home page      FAQPage JSON-LD rebuilt from the visible FAQ
-  centre pages   short title, short description, breadcrumb JSON-LD
+  centre pages   title and description naming the app, breadcrumb JSON-LD
   sitemap.xml    <lastmod> set to the --date given, for pages changed by the run
                  or named with --touched
 
@@ -17,6 +17,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SITE = "https://driving-test-simulator.co.uk/"
 FAQ_START, FAQ_END = "<!-- seo:faq -->", "<!-- /seo:faq -->"
+APP = "Driving Test Simulator"
+# Longest first; the first that fits is used. The app is always named, so a centre
+# page cannot be taken for the test centre's own page in search results.
+TITLE_TOPICS = ["Mock Driving Test Practice", "Mock Test Practice", "Practice"]
+# Two names are too long for any title under 65 characters, so the title uses a short form.
+TITLE_NAMES = {"Leighton Buzzard (Stanbridge Road)": "Leighton Buzzard",
+               "Stoke on Trent (Newcastle under Lyme)": "Newcastle under Lyme"}
+DESC_TAILS = ["Provisional practice loops and a DL25-style mock test. Free on Android.",
+              "Provisional practice loops and a DL25-style mock test.",
+              "Provisional practice loops, DL25-style marking.",
+              "Provisional practice loops on Android."]
 CRUMB_START, CRUMB_END = "<!-- seo:breadcrumb -->", "<!-- /seo:breadcrumb -->"
 
 
@@ -66,21 +77,26 @@ def home(page):
                        for q, a in items]})
 
 
+def fit(options, limit, hard, slug):
+    text = next((o for o in options if len(o) <= limit), min(options, key=len))
+    if len(text) > hard:
+        raise SystemExit(f"seo_pages: {slug}: {len(text)} characters, over {hard}. Stopped: {text}")
+    return text
+
+
 def centre(page, slug):
     name = plain(one(r"<h1[^>]*>(.*?)</h1>", page, f"h1 in {slug}"))
     lead = "Practise for your test at "
     if not name.startswith(lead):
         raise SystemExit(f"seo_pages: unexpected heading in {slug}. Stopped.")
-    name = name[len(lead):]
+    name = name[len(lead):].replace(" )", ")")
     intro = plain(one(r'<div class="sign board">(.*?)</div>', page, f"board in {slug}"))
     code = re.search(r"\(([A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2})\)", intro)
     where = f" ({code[1]})" if code else ""
-    title = f"{name} Driving Test Centre — Practice Loops & Mock Test"
-    tail = (": provisional practice loops, a DL25-style mock test and turn-by-turn "
-            "directions. Free on Android.")
-    desc = f"{name} driving test centre{where}{tail}"
-    if len(desc) > 160:  # longer than search results show: leave the postcode to the page
-        desc = f"{name} driving test centre{tail}"
+    title = fit([f"{TITLE_NAMES.get(name, name)} {t} | {APP}" for t in TITLE_TOPICS], 60, 65, slug)
+    # Say whose page this is first: the app's, not the test centre's or the DVSA's.
+    desc = fit([f"Practise for {name}{w} in the {APP} app, not the test centre or the DVSA. {t}"
+                for t in DESC_TAILS for w in ([where, ""] if where else [""])], 160, 160, slug)
     one(r"<title>(.*?)</title>", page, "title")
     page = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(title)}</title>", page, flags=re.S)
     page = set_meta(page, "property", "og:title", title)
@@ -102,12 +118,18 @@ def main():
     a = ap.parse_args()
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", a.date):
         raise SystemExit("seo_pages: --date must be YYYY-MM-DD")
-    new = {}
+    new, seen = {}, {}
     for p in [REPO / "index.html", *sorted((REPO / "test-centres").glob("*.html"))]:
         if p.name == "index.html" and p.parent != REPO:
             continue
         old = read(p)
         text = home(old) if p.parent == REPO else centre(old, p.stem)
+        if p.parent != REPO:
+            for tag in (r"<title>(.*?)</title>", r'<meta name="description" content="([^"]*)"'):
+                value = one(tag, text, f"title or description in {p.stem}")
+                if value in seen:
+                    raise SystemExit(f"seo_pages: {p.stem} and {seen[value]} share: {value}. Stopped.")
+                seen[value] = p.stem
         if text != old:
             new[p] = text
     urls = {SITE + ("" if p.parent == REPO else f"test-centres/{p.name}") for p in new}
