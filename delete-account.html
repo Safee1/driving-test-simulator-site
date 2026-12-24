@@ -33,14 +33,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-delete-account">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -72,12 +73,17 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
+<article class="prose doc">
+<div class="pagehead">
 <div class="wrap">
-<article class="prose">
-
+<div class="sign board">
 <h1>Request account deletion</h1>
 <p>You can delete your Driving Test Simulator account and its data at any time. There are two ways:</p>
-
+</div>
+</div>
+<div class="roadside" aria-hidden="true"><span class="road"></span></div>
+</div>
+<div class="wrap doc-column">
 <h2>1. In the app</h2>
 <p>Open the app → your profile → <strong>Delete account…</strong> (learners: it's at the bottom of <strong>My details</strong>). This removes your profile and report history.</p>
 
@@ -109,9 +115,8 @@ document.documentElement.classList.remove('no-js');
 <p>Your sign-in record at Google Firebase is removed with the account. If you signed in a long time ago, the app may ask you to sign in again to finish that last step; if it can't, we remove the record ourselves within 30 days.</p>
 
 <p>Full details: <a href="/privacy.html">privacy policy</a>.</p>
-
-</article>
 </div>
+</article>
 </main>
 
 <footer class="footer">
@@ -124,7 +129,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>

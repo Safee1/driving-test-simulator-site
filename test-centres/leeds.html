@@ -33,14 +33,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-centre">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -58,7 +59,7 @@ document.documentElement.classList.remove('no-js');
         <li><a href="/#instructors">Instructors</a></li>
         <li><a href="/#how">How it works</a></li>
         <li><a href="/#faq">FAQ</a></li>
-        <li><a href="/test-centres/">Test centres</a></li>
+        <li><a href="/test-centres/" aria-current="true">Test centres</a></li>
       </ul>
     </nav>
 
@@ -72,32 +73,48 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
+<article class="centre">
+<div class="pagehead">
 <div class="wrap">
-<article class="prose">
+<div class="sign board">
 <h1>Practise for your test at Leeds</h1>
 <p>Driving Test Simulator covers Leeds driving test centre in Leeds (LS9 6NF). Pick it in the app, then build a provisional practice loop from wherever you are, from map data — not the DVSA&#x27;s own test routes. All loops are provisional practice routes. Drive it with a supervising, licensed driver, following turn-by-turn directions, and log faults on a DL25-style sheet.</p>
-
+</div>
+</div>
+<div class="roadside" aria-hidden="true"><span class="road"></span></div>
+</div>
+<div class="wrap centre-grid">
+<div class="centre-main">
 <h2>What you can practise here</h2>
-<ul>
-  <li>The junctions and roundabouts on the roads around the centre</li>
-  <li>Manoeuvres: parallel park, bay park, pull up on the right</li>
-  <li>Show me / Tell me questions</li>
+<ul class="ruled">
+<li>The junctions and roundabouts on the roads around the centre</li>
+<li>Manoeuvres: parallel park, bay park, pull up on the right</li>
+<li>Show me / Tell me questions</li>
 </ul>
-
-<h2>Nearest other centres</h2>
-      <ul>
-        <li><a href="/test-centres/horsforth.html">Horsforth</a> — 5.3 miles</li>
-        <li><a href="/test-centres/bradford-thornbury.html">Bradford (Thornbury)</a> — 8.2 miles</li>
-        <li><a href="/test-centres/wakefield.html">Wakefield</a> — 8.6 miles</li>
-      </ul>
-
-<p><a class="btn-play" data-cta="centre" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+<p class="cta-row"><a class="btn-play" data-cta="centre" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
   <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
 </a></p>
-
-<p><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
-</article>
 </div>
+<aside class="centre-side" aria-labelledby="near-h">
+<div class="sign dirsign">
+<h2 id="near-h">Nearest other centres</h2>
+<ul>
+<li><a href="/test-centres/horsforth.html"><span>Horsforth</span> <span class="miles tnum">5.3 miles</span></a></li>
+<li><a href="/test-centres/bradford-thornbury.html"><span>Bradford (Thornbury)</span> <span class="miles tnum">8.2 miles</span></a></li>
+<li><a href="/test-centres/wakefield.html"><span>Wakefield</span> <span class="miles tnum">8.6 miles</span></a></li>
+</ul>
+</div>
+<p class="note">Distances are straight-line.</p>
+<div class="phone centre-phone">
+<picture>
+<source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="240px">
+<img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">
+</picture>
+</div>
+</aside>
+<p class="fineprint"><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
+</div>
+</article>
 </main>
 
 <footer class="footer">
@@ -110,7 +127,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>

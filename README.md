@@ -44,13 +44,34 @@ privacy.html            Privacy policy (includes the website cookies section)
 terms.html              Terms of Service
 delete-account.html     Account deletion instructions (Play Store requirement)
 404.html                Styled not-found page, noindex
-assets/site.css         All styling. Design tokens live at the top.
-assets/site.js          Consent banner, consent-gated analytics, reveal motion
+assets/site.css         Shared styling. Design tokens live at the top.
+assets/home.css, .js    Home page only
+assets/pages.css        Every other page
+assets/site.js          Consent banner, consent-gated analytics, centre search
+test-centres/           One page per centre, plus the index
 assets/fonts/           Self-hosted Bricolage Grotesque + Manrope (OFL), loaded by site.css
 assets/img/             Generated images — do not hand-edit
+tools/restyle_pages.py  Gives every page except index.html the shared design
+tools/build_home_art.py Redraws the home page artwork
 tools/make-assets.py    Regenerates everything under assets/img/ and the favicons
 robots.txt, sitemap.xml, CNAME, .nojekyll
 ```
+
+---
+
+## Changing the inner pages
+
+Do not hand-edit layout in the 339 inner pages. Edit `tools/restyle_pages.py`
+(markup) or `assets/pages.css` (styling), then run:
+
+    python tools/restyle_pages.py
+
+Header, footer and cookie box are copied from `index.html`, so change them
+there and run the script. It is safe to run twice, and it stops if the words
+on a legal page would change.
+
+Warning: a full run of `tools/build_centre_pages.py` overwrites the complete
+centre index with only the 21 featured centres.
 
 ---
 

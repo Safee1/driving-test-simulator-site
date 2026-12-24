@@ -9,6 +9,11 @@ routesForCentre() from the app's lib/features/routes/route_model.dart
 live link. Re-run the dump and refresh centre_data.json if the app's centre
 or route list changes).
 
+WARNING: a full run overwrites test-centres/index.html with an index of only
+the 21 featured centres (the committed index lists every centre) and rewrites
+the copy on those 21 pages. To change the DESIGN of pages, use
+tools/restyle_pages.py instead. This script now ends by running it.
+
 Produces:
     test-centres/<centre-id>.html   one page per centre
     test-centres/index.html         index grouped by area
@@ -27,6 +32,8 @@ import json
 import math
 import re
 from pathlib import Path
+
+import restyle_pages
 
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "tools" / "centre_data.json"
@@ -94,9 +101,6 @@ document.documentElement.classList.remove('no-js');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1D70B8">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -345,10 +349,7 @@ def update_sitemap(centre_ids):
 def scan_banned_phrases(paths):
     hits = []
     footer_lower = FOOTER_LINE.lower()
-    site_footer_blurb = (
-        "practice results are not official driving test results, and we are "
-        "not affiliated with or endorsed by the dvsa"
-    )
+    site_footer_blurb = "practice results are not official driving test results"
     play_pkg = "uk.co.drivingtestsimulator.passtrack".lower()
     for p in paths:
         text = p.read_text(encoding="utf-8")
@@ -388,6 +389,8 @@ def main():
     (OUT_DIR / "index.html").write_text(index_page, encoding="utf-8")
 
     update_sitemap([c["id"] for c in all_centres])
+
+    restyle_pages.main([])
 
     generated = list(OUT_DIR.glob("*.html"))
     hits = scan_banned_phrases(generated)
