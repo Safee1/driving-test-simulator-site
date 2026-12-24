@@ -1,6 +1,6 @@
 /* ==========================================================================
    Driving Test Simulator — site.js
-   Consent-gated analytics, reveal motion, FAQ + CTA instrumentation.
+   Every page: consent-gated analytics, FAQ + CTA instrumentation, centre search.
 
    Nothing Google-owned loads until the visitor presses Accept. The inline
    <head> snippet on every page has already set Consent Mode v2 to denied,
@@ -265,39 +265,91 @@
   }
 
   /* ---------------------------------------------------------------------
-     Reveal motion — fade-up with a per-group stagger
+     Test-centre search: fills any [data-centre-search] element.
+     The list (assets/centres.json) is fetched on first focus, never before.
+     Without JavaScript the box is simply absent; the page's links remain.
+     Fires "centrehover" on document with {x, y} or null, for the homepage map.
      --------------------------------------------------------------------- */
 
-  function initReveal() {
-    var items = document.querySelectorAll('.reveal');
-    if (!items.length) return;
+  function initSearch() {
+    var host = document.querySelector('[data-centre-search]');
+    if (!host || !window.fetch) return;
 
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) {
-      for (var i = 0; i < items.length; i++) items[i].classList.add('is-in');
-      return;
+    host.innerHTML =
+      '<label for="centre-q">Search by town or centre</label>' +
+      '<input id="centre-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try Coventry or Leeds">' +
+      '<div aria-live="polite"></div><ul></ul>';
+    var input = host.querySelector('input');
+    var note = host.querySelector('div');
+    var list = host.querySelector('ul');
+    var centres = null;
+    var asked = false;
+
+    function say(html) { note.innerHTML = html ? '<p class="search-note">' + html + '</p>' : ''; }
+
+    function load() {
+      if (asked) return;
+      asked = true;
+      fetch('/assets/centres.json').then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (rows) {
+        centres = rows;
+        document.dispatchEvent(new CustomEvent('centresready', { detail: rows }));
+        run();
+      }).catch(function () {
+        asked = false;
+        if (input.value.trim()) say('The search list did not load. <a href="/test-centres/">See all test centres</a>.');
+      });
     }
 
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
+    function plain(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 
-        // Stagger against siblings that share a parent, capped so a long
-        // grid never leaves the last card waiting.
-        var sibs = el.parentElement
-          ? el.parentElement.querySelectorAll(':scope > .reveal')
-          : [];
-        var idx = Array.prototype.indexOf.call(sibs, el);
-        var delay = Math.min(idx < 0 ? 0 : idx, 5) * 70;
-        el.style.setProperty('--reveal-delay', delay + 'ms');
+    function run() {
+      var q = plain(input.value);
+      list.textContent = '';
+      point(null);
+      if (!q) { say(''); return; }
+      if (!centres) { load(); return; }
 
-        el.classList.add('is-in');
-        io.unobserve(el);
+      var hits = [];
+      centres.forEach(function (c) {
+        var name = plain(c[1]);
+        var town = plain(c[2]);
+        var score = name.indexOf(q) === 0 ? 0 : (' ' + name).indexOf(' ' + q) > -1 ? 1 : town.indexOf(q) === 0 ? 2 : name.indexOf(q) > -1 ? 3 : -1;
+        if (score > -1) hits.push([score, c]);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      hits.sort(function (a, b) { return a[0] - b[0] || (a[1][1] < b[1][1] ? -1 : 1); });
 
-    for (var j = 0; j < items.length; j++) io.observe(items[j]);
+      if (!hits.length) {
+        say('No centre by that name. Try a nearby town, or <a href="/test-centres/">see all test centres</a>.');
+        return;
+      }
+      say('');
+      hits.slice(0, 6).forEach(function (h, i) {
+        var c = h[1];
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '/test-centres/' + c[0] + '.html';
+        a.textContent = c[1];
+        if (c[2]) {
+          var s = document.createElement('span');
+          s.textContent = c[2];
+          a.appendChild(s);
+        }
+        ['focus', 'mouseenter'].forEach(function (ev) { a.addEventListener(ev, function () { point(c); }); });
+        li.appendChild(a);
+        list.appendChild(li);
+        if (!i) point(c);
+      });
+    }
+
+    function point(c) {
+      document.dispatchEvent(new CustomEvent('centrehover', { detail: c ? { x: c[3], y: c[4] } : null }));
+    }
+
+    input.addEventListener('focus', load);
+    input.addEventListener('input', run);
   }
 
   /* --------------------------------------------------------------------- */
@@ -306,7 +358,7 @@
     document.documentElement.classList.remove('no-js');
     initConsent();
     initTracking();
-    initReveal();
+    initSearch();
   }
 
   if (document.readyState === 'loading') {
