@@ -21,18 +21,19 @@
 /* Metric-matched stand-ins, so the font swap does not move text */
 @font-face {
   font-family: "Bricolage Fallback";
+  font-weight: 200 800;
   src: local("Arial Bold"), local("Arial");
-  size-adjust: 93%;
-  ascent-override: 100%;
-  descent-override: 29%;
+  size-adjust: 103.6%;
+  ascent-override: 89.8%;
+  descent-override: 26.1%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Manrope Fallback";
   src: local("Arial");
-  size-adjust: 104%;
-  ascent-override: 102.5%;
-  descent-override: 28.8%;
+  size-adjust: 105.4%;
+  ascent-override: 101.1%;
+  descent-override: 28.5%;
   line-gap-override: 0%;
 }
 

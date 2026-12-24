@@ -140,7 +140,7 @@
     left: 50%; top: 50%;
     width: 900px; height: 900px;
     margin: -450px;
-    background: radial-gradient(closest-side, rgb(255 246 216 / .85), rgb(255 246 216 / .3) 55%, transparent);
+    background: radial-gradient(closest-side, rgb(255 246 216 / .36), rgb(255 246 216 / .16) 60%, transparent);
     transform: translate3d(var(--hx, 160px), var(--hy, -120px), 0);
   }
   .headlight::after {
@@ -246,7 +246,8 @@
 .steps, .cues { list-style: none; padding: 0; }
 .steps { margin-top: 56px; display: grid; gap: 84px; padding-bottom: 96px; }
 .step .phone { width: min(100%, 250px); margin-top: 28px; }
-.step-copy p { margin-top: 18px; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); max-width: 36ch; }
+.step-copy p { margin-top: 18px; font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; }
+.how .lead { color: var(--ink); } /* full ink: hedges pass behind this text */
 
 /* A flag-type direction sign: white face, black edge, pointed end */
 .flag {
@@ -548,10 +549,10 @@
 }
 #view-mock:checked ~ .windscreen { --wipe: 180deg; }
 .ws-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-.windscreen .phone { position: absolute; left: 50%; bottom: 0; height: calc(100% - 40px); translate: -50% 0; }
+.windscreen .phone { position: absolute; left: 50%; bottom: 17px; height: calc(100% - 52px); translate: -50% 0; }
 .screens { position: relative; height: 100%; }
 .screens picture { position: absolute; inset: 0; }
-.scr-b { mask-image: conic-gradient(from -90deg at 50% 100%, #000 var(--wipe), transparent 0); visibility: hidden; transition: visibility 0s .8s; }
+.scr-b { mask-image: conic-gradient(from -90deg at 50% calc(100% + 17px), #000 var(--wipe), transparent 0); visibility: hidden; transition: visibility 0s .8s; }
 .scr-a { transition: visibility 0s; }
 #view-mock:checked ~ .windscreen .scr-b { visibility: visible; transition: visibility 0s; }
 #view-mock:checked ~ .windscreen .scr-a { visibility: hidden; transition: visibility 0s .8s; }
