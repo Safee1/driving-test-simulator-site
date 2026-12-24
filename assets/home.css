@@ -2,34 +2,52 @@
    Driving Test Simulator: home.css
    Homepage scenes only. Tokens and shared parts live in site.css.
    Order: hero sign, the drive, marking sheet, windscreen, gantry, cat's eyes,
-   honest board, FAQ, bay park.
+   honest board, FAQ, bay park. The light runs from dawn in the hero, through
+   daylight over the fields, to dusk at the gantry and cat's eyes at night.
    Every finished state is the default; motion is layered on top of it.
    ========================================================================== */
 
 @property --wipe { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --wipe2 { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 
 /* --------------------------------------------------------------------------
    Landscape, shared by the hero and the windscreen
    -------------------------------------------------------------------------- */
 
 :root {
-  --far: #A9BDBF; --mid: #7FA08F; --field: #93B09A; --hedge: #2F6350; --ground: #3F7A5F;
-  --tarmac: #2B3137; --beam: transparent; --dash: #F6F4EE; --stud: #F6F4EE; --post: #F6F4EE; --refl: #B3261E;
+  /* sky, top to horizon */
+  --k1: #6FA6C0; --k2: #AFCFD3; --k3: #F0E0C0; --k4: #FBCB8B;
+  --sun: #FFF6DE; --g1: #FFE3A6; --g2: #FFD28A; --g3: #FFD28A; --cloud: #FFF7EA; --cloud-o: .78;
+  --far2: #C5CFC4; --f1: #A3B9AE; --f2: #D3D2B2; --m1: #7FA57F; --m2: #A3B77F; --field: #C9BB6C; --mill: #F6F4EE;
+  --h1: #356B4F; --h2: #1F4B3A; --v1: #9DB865; --v2: #5C9356; --v3: #2F6A4A; --mow: rgb(255 246 190 / .13);
+  --r1: #6A6660; --r2: #3A4046; --r3: #23292F;
+  --ground: #3F7A4F; --tarmac: #2B3137; --beam: transparent; --dash: #F6F4EE; --stud: #F6F4EE; --post: #F6F4EE; --refl: #B3261E;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --far: #1A262C; --mid: #15282A; --field: #1A3230; --hedge: #0A1613; --ground: #0E2A20;
-    --tarmac: #14191D; --beam: #242B30; --dash: #C9CCC8; --stud: #FFF6D8; --post: #7C848A; --refl: #FF6A5C;
+    --k1: #060A10; --k2: #0B1721; --k3: #142732; --k4: #2B4247;
+    --sun: #F1EEDF; --g1: #B9CBD2; --g2: #5E7F8D; --g3: #5E7F8D; --cloud: #1C2C36; --cloud-o: .7;
+    --far2: #16222A; --f1: #1A2A31; --f2: #243A3F; --m1: #14262A; --m2: #1B3231; --field: #1D3835; --mill: #5E6E75;
+    --h1: #0D1D19; --h2: #081210; --v1: #17402F; --v2: #103426; --v3: #0A2219; --mow: rgb(160 220 190 / .035);
+    --r1: #2C343A; --r2: #1A2025; --r3: #12171B;
+    --ground: #0E2A20; --tarmac: #14191D; --beam: #2A3136; --dash: #C9CCC8; --stud: #FFF6D8; --post: #7C848A; --refl: #FF6A5C;
   }
 }
+.k1 { stop-color: var(--k1); } .k2 { stop-color: var(--k2); } .k3 { stop-color: var(--k3); } .k4 { stop-color: var(--k4); }
+.g1 { stop-color: var(--g1); stop-opacity: .85; } .g2 { stop-color: var(--g2); stop-opacity: .3; } .g3 { stop-color: var(--g3); stop-opacity: 0; }
+.f1 { stop-color: var(--f1); } .f2 { stop-color: var(--f2); } .m1 { stop-color: var(--m1); } .m2 { stop-color: var(--m2); }
+.h1 { stop-color: var(--h1); } .h2 { stop-color: var(--h2); }
+.v1 { stop-color: var(--v1); } .v2 { stop-color: var(--v2); } .v3 { stop-color: var(--v3); }
+.r1 { stop-color: var(--r1); } .r2 { stop-color: var(--r2); } .r3 { stop-color: var(--r3); }
 .sc-stars { fill: none; stroke: transparent; stroke-width: 2.4; stroke-linecap: round; }
-@media (prefers-color-scheme: dark) { .sc-stars { stroke: #8D98A0; } }
-.sc-far { fill: var(--far); }
-.sc-mid { fill: var(--mid); }
+@media (prefers-color-scheme: dark) { .sc-stars { stroke: #A9B4BC; } }
+.sc-sun { fill: var(--sun); }
+.sc-cloud { fill: var(--cloud); opacity: var(--cloud-o); }
+.sc-far2 { fill: var(--far2); }
+.sc-mill { fill: var(--mill); }
 .sc-mid .sc-field { fill: var(--field); }
-.sc-hedge { fill: var(--hedge); }
-.sc-verge { fill: var(--ground); }
-.sc-road { fill: var(--tarmac); }
+.sc-spire { fill: var(--m1); }
+.sc-mow { fill: var(--mow); }
 .sc-beam { fill: var(--beam); }
 .sc-edge, .sc-dash { fill: var(--dash); }
 .sc-stud { fill: var(--stud); }
@@ -40,7 +58,7 @@
    A. Hero: the map sign
    -------------------------------------------------------------------------- */
 
-.hero { position: relative; isolation: isolate; overflow: clip; background: var(--sky); }
+.hero { position: relative; isolation: isolate; overflow: clip; background: var(--k2); }
 .scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; }
 .hero-stage { position: relative; padding-block: 24px 36px; }
 
@@ -59,7 +77,7 @@
 .mapsign-rig::after { right: 22%; }
 
 .mapsign { view-transition-name: sign; padding: clamp(26px, 6.4vw, 34px) clamp(22px, 6vw, 32px); }
-.mapsign h1 { font-size: var(--t-hero); line-height: .95; letter-spacing: -.035em; }
+.mapsign h1 { font-size: clamp(2rem, 10.9vw, 4.4rem); line-height: .95; letter-spacing: -.04em; }
 .hero-sub { margin-top: 18px; max-width: 46ch; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.5; }
 .mapsign .cta-row { margin-top: 18px; gap: 6px 14px; }
 .hero-trust { font-weight: 700; line-height: 1.35; }
@@ -91,7 +109,23 @@
 .exit-2 { left: 55%; top: 3%; }
 .exit-3 { right: -5%; bottom: 54.5%; text-align: right; }
 
-@media (max-width: 374px) { .exit { font-size: .95rem; } .exit b { font-size: .8em; } }
+/* Phones: headline, badge, then the junction, all in the first screen. The
+   words follow; the order of links is unchanged. */
+@media (max-width: 599px) {
+  .hero-stage { padding-top: 16px; }
+  .mapsign { display: flex; flex-direction: column; padding: 26px clamp(18px, 5.6vw, 26px) 76px; }
+  .mapsign-copy { display: contents; }
+  .mapsign .cta-row { flex-wrap: nowrap; margin-top: 14px; gap: 4px; }
+  .mapsign .btn-play { flex: 0 0 auto; margin-left: -11px; }
+  .mapsign .btn-play img { height: 64px; }
+  .hero-trust { font-size: .9rem; }
+  .junction-map { max-width: 340px; margin-top: 16px; }
+  .exit { font-size: 1.08rem; }
+  .exit-3 { right: -3.5%; }
+  .hero-sub { order: 1; margin-top: 20px; }
+  .hero-legal { order: 2; }
+}
+@media (max-width: 374px) { .exit { font-size: .95rem; } .exit b { font-size: .8em; } .hero-trust { font-size: .8rem; } }
 
 /* The car runs the route with the line; offset-path does the steering */
 .jm-car {
@@ -117,6 +151,8 @@
   .junction-map:has(.exit-1:is(:hover, :focus-visible)) .jm-car { animation: route-drive-1 .8s var(--ease); }
   .junction-map:has(.exit-3:is(:hover, :focus-visible)) .jm-car { animation: route-drive-3 1.1s var(--ease); }
 }
+.junction-map.waiting .jm-route.r2 { animation: none; stroke-dashoffset: 1; }
+.junction-map.waiting .jm-car { animation: none; offset-distance: 0%; }
 @keyframes route-draw { from { stroke-dashoffset: 1; } }
 @keyframes route-drive { from { offset-distance: 0%; } }
 @keyframes route-drive-1 { from { offset-distance: 0%; } }
@@ -181,16 +217,23 @@
     align-items: center;
     padding: clamp(30px, 3vw, 44px) clamp(20px, 2vw, 32px) clamp(30px, 3vw, 44px) clamp(36px, 3.6vw, 56px);
   }
-  .mapsign h1 { font-size: clamp(3.8rem, 6vw, 5.2rem); }
-  .junction-map { width: 94%; max-width: 520px; margin: 0; align-self: start; }
+  /* two lines that reach over the empty corner of the junction */
+  .mapsign h1 { font-size: clamp(3.7rem, 6.1vw, 5.6rem); width: max-content; max-width: 8.2em; }
+  .hero-sub { margin-top: 24px; max-width: 26.5em; padding-right: 1.5em; }
+  .junction-map { width: 94%; max-width: 520px; margin: clamp(48px, 5.4vw, 84px) 0 0; align-self: start; }
   .hero-phone {
     position: absolute;
     right: var(--pad);
     bottom: 20px;
-    width: clamp(168px, 14vw, 214px);
+    width: clamp(176px, 15vw, 232px);
     max-width: none;
     margin: 0;
+    /* turned towards the sign, with an edge you can see */
+    transform: perspective(1300px) rotateY(-17deg) rotateX(5deg) rotateZ(1.5deg);
+    transform-origin: 100% 100%;
+    box-shadow: inset 0 0 0 1.5px #6B757F, inset 0 0 0 3px #1D242B, 1px 1px 0 #8D969E, 3px 1px 0 #59626D, 6px 2px 0 #2A3138, 26px 30px 50px rgb(10 13 16 / .5);
   }
+  .hero-phone::before { display: none; }
 }
 
 /* Load: the car pulls up to the sign. Scroll: it drives on underneath. */
@@ -199,14 +242,22 @@
   @supports (animation-timeline: scroll()) {
     .scene .sc-ground { animation: none; }
     .scene .sc-run { animation: arrive 2.2s cubic-bezier(.12, .7, .2, 1) backwards, drive-on linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 900px; }
-    .scene :is(.sc-far, .sc-mid) { animation: hills linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
-    @media (min-width: 1000px) {
+    @media (min-width: 1000px) {   /* on a phone the sign hides these, so spare the battery */
+      .scene :is(.sc-far, .sc-mid) { animation: hills linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+      .scene .sc-cloud { animation: clouds linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+      /* the turbines turn as you drive, and stop when you do */
+      .scene .sc-rotor { animation: spin-up 3s cubic-bezier(.1, .7, .3, 1) backwards, spin linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 900px; }
+      .hero-phone { animation: square-up linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
       .mapsign-rig { animation: pass-under linear both; animation-timeline: scroll(root); animation-range: 0 900px; transform-origin: 50% 100%; }
     }
   }
 }
 @keyframes arrive { from { transform: scale(.0878); } }      /* 1.5^-6, so dashes land on dashes */
 @keyframes drive-on { to { scale: 5.0625; } }                /* 1.5^4 */
+@keyframes clouds { to { translate: -90px 40px; } }
+@keyframes spin-up { from { transform: rotate(-300deg); } }
+@keyframes spin { to { rotate: 540deg; } }
+@keyframes square-up { to { transform: perspective(1300px) rotateY(0) rotateX(0) rotateZ(0); } }
 @keyframes hills { to { translate: 0 60px; } }
 @keyframes pass-under { to { transform: translateY(-40px) scale(1.14); } }
 
@@ -215,13 +266,32 @@
    -------------------------------------------------------------------------- */
 
 .drive { --road: 44px; --lane: 24px; --roadx: calc(var(--pad) + var(--road) / 2); position: relative; isolation: isolate; }
-.how, .coach { background-image: url("/assets/img/fields.svg"); background-position: 50% 0; background-size: 1600px; }
-.how { background-color: var(--paper); padding-top: clamp(88px, 11vw, 150px); }
-.how .wrap, .coach .wrap { position: relative; z-index: 3; }
+/* Farmland by day. Morning mist lies over the top of it, behind the heading. */
+.how, .coach { position: relative; background-position: 50% 0; background-size: 1600px; }
+.how {
+  background-image: linear-gradient(var(--paper) 210px, transparent 560px), url("/assets/img/land-day.svg");
+  background-size: auto, 1600px;
+  background-color: #CBD6AC;
+  padding-top: clamp(88px, 11vw, 150px);
+}
+.coach { background-image: url("/assets/img/land-deep.svg"); }
+.how::after {   /* the woods begin */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -84px;
+  height: 230px;
+  background: url("/assets/img/treeline.svg") 50% 100% / 800px 230px repeat-x;
+}
+@media (prefers-color-scheme: dark) {
+  .how { background-image: linear-gradient(var(--paper) 210px, transparent 560px), url("/assets/img/land-night.svg"); background-color: #161D1F; }
+  .how::after { background-image: url("/assets/img/treeline-night.svg"); }
+}
+.how .wrap, .coach .wrap { position: relative; z-index: 4; }
 
 .road {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 0; bottom: 0;
   left: calc(var(--roadx) - var(--road) / 2);
   width: var(--road);
@@ -230,7 +300,7 @@
     repeating-linear-gradient(#F6F4EE 0 34px, transparent 34px 64px) 50% 0 / 4% 100% no-repeat,
     var(--road-face);
 }
-.car-track { position: absolute; z-index: 2; top: 0; bottom: var(--stop); left: calc(var(--roadx) - var(--road) / 2); width: var(--road); pointer-events: none; }
+.car-track { position: absolute; z-index: 3; top: 0; bottom: var(--stop); left: calc(var(--roadx) - var(--road) / 2); width: var(--road); pointer-events: none; }
 .car {
   position: sticky;
   top: 46svh;
@@ -244,9 +314,20 @@
 .drive .wrap { padding-left: calc(var(--pad) + var(--road) + var(--lane)); }
 .lanes > p { margin-top: 18px; }
 .steps, .cues { list-style: none; padding: 0; }
-.steps { margin-top: 56px; display: grid; gap: 84px; padding-bottom: 96px; }
+.steps { margin-top: 48px; display: grid; gap: 64px; padding-bottom: 84px; }
 .step .phone { width: min(100%, 250px); margin-top: 28px; }
-.step-copy p { margin-top: 18px; font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; }
+/* the plate under the sign */
+.step-copy p {
+  margin-top: 8px;
+  max-width: 37ch;
+  padding: 16px 20px 18px;
+  background: var(--sheet);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 5px 0 -1px #7B848B, 0 16px 24px -8px rgb(10 13 16 / .4);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.5;
+}
 .how .lead { color: var(--ink); } /* full ink: hedges pass behind this text */
 
 /* A flag-type direction sign: white face, black edge, pointed end */
@@ -307,28 +388,40 @@
     height: 92px;
     background:
       linear-gradient(90deg, transparent calc(100% - 22px), var(--road-face) 0) 0 0 / 100% 100%,
-      repeating-linear-gradient(#F6F4EE 0 9px, transparent 9px 15px) calc(100% - 13px) 100% / 4px 50% no-repeat,
-      repeating-linear-gradient(#F6F4EE 0 9px, transparent 9px 15px) calc(100% - 22px) 100% / 4px 50% no-repeat,
-      repeating-linear-gradient(90deg, #F6F4EE 0 40px, transparent 40px 72px) 0 50% / calc(100% - 40px) 4px no-repeat,
+      /* give way: the double line crosses the lane that joins, the upper one */
+      repeating-linear-gradient(#F6F4EE 0 7px, transparent 7px 11px) calc(100% - 27px) 9px / 3px 36px no-repeat,
+      repeating-linear-gradient(#F6F4EE 0 7px, transparent 7px 11px) calc(100% - 34px) 9px / 3px 36px no-repeat,
+      repeating-linear-gradient(90deg, #F6F4EE 0 40px, transparent 40px 72px) 0 50% / calc(100% - 46px) 4px no-repeat,
       linear-gradient(transparent 5px, #F6F4EE 5px 9px, transparent 9px calc(100% - 9px), #F6F4EE calc(100% - 9px) calc(100% - 5px), transparent calc(100% - 5px)) 0 0 / calc(100% - 26px) 100% no-repeat,
       var(--road-face);
   }
 
-  /* The next screen drives up over the last */
+  /* One phone. Each new screen slides up inside its frame behind a route-yellow
+     edge, pushing the last one ahead of it, and is home before its sign is read. */
   @supports (animation-timeline: view()) and (timeline-scope: none) {
     @media (prefers-reduced-motion: no-preference) {
-      .steps { --leg: calc(100svh - var(--header-h)); }
-      .step { grid-area: 1 / 1; height: calc(var(--leg) * 3); align-items: start; timeline-scope: --leg; pointer-events: none; }
+      .steps { --leg: calc(100svh - var(--header-h)); timeline-scope: --leg-2, --leg-3; }
+      .step { grid-area: 1 / 1; height: calc(var(--leg) * 3); align-items: start; pointer-events: none; }
       .step > * { pointer-events: auto; }
-      .step:nth-child(2) .step-copy { margin-top: var(--leg); }
-      .step:nth-child(3) .step-copy { margin-top: calc(var(--leg) * 2); }
-      .step-copy { view-timeline: --leg block; }
+      .step:nth-child(2) .step-copy { margin-top: var(--leg); view-timeline: --leg-2 block; }
+      .step:nth-child(3) .step-copy { margin-top: calc(var(--leg) * 2); view-timeline: --leg-3 block; }
       .step .phone { position: sticky; top: calc(var(--header-h) + var(--off)); }
-      .step:nth-child(n+2) .phone { animation: drive-up linear both; animation-timeline: --leg; animation-range: entry 25% cover 48%; }
+      .step .phone picture { position: relative; overflow: hidden; border-radius: var(--r-phone-inner); }
+      .step .phone img { border-radius: 0; }
+      .step:nth-child(n+2) .phone { background: none; box-shadow: none; }
+      .step:nth-child(n+2) .phone::before { display: none; }
+      .step:nth-child(n+2) picture::after { content: ""; position: absolute; inset: 0; border-top: 6px solid var(--route); box-shadow: 0 -14px 22px rgb(10 13 16 / .45); }
+      .step:nth-child(n+2) img { animation: slide-in linear both; animation-range: entry 12% entry 82%; }
+      .step:nth-child(n+2) picture::after { animation: slide-edge linear both; animation-range: entry 12% entry 82%; }
+      .step:nth-child(1) img { animation: slide-out linear both; animation-timeline: --leg-2; animation-range: entry 12% entry 82%; }
+      .step:nth-child(2) img, .step:nth-child(2) picture::after { animation-timeline: --leg-2; }
+      .step:nth-child(3) img, .step:nth-child(3) picture::after { animation-timeline: --leg-3; }
     }
   }
 }
-@keyframes drive-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 -60px -80px); } }
+@keyframes slide-in { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes slide-out { from { translate: 0 0; } to { translate: 0 -34%; } }
+@keyframes slide-edge { from { translate: 0 100%; } 96% { opacity: 1; } to { translate: 0 0; opacity: 0; } }
 
 /* Voice coach */
 .coach { overflow: clip; }
@@ -359,7 +452,7 @@
 
 .giveway { position: relative; height: 720px; }
 .plate { fill: none; stroke: #C4161C; stroke-width: 3.4; }
-.rbt { position: absolute; z-index: 1; top: 0; left: calc(var(--roadx) - 260px * var(--k)); --k: .62; width: calc(520px * var(--k)); max-width: none; overflow: visible; }
+.rbt { position: absolute; z-index: 2; top: 0; left: calc(var(--roadx) - 260px * var(--k)); --k: .62; width: calc(520px * var(--k)); max-width: none; overflow: visible; }
 .drive { --stop: calc(720px - 50px); }
 .rb-road { fill: var(--road-face); }
 .rbt path:not(.rb-road), .rb-lane { fill: none; stroke: #F6F4EE; stroke-width: 4; }
@@ -378,13 +471,13 @@
 
 @media (min-width: 1000px) {
   .cues { gap: 0; margin-top: 24px; padding-bottom: 0; }
-  .cue { width: calc(50% - var(--road) / 2 - var(--lane)); min-height: min(58svh, 520px); display: grid; align-content: center; }
+  .cue { width: calc(50% - var(--road) / 2 - var(--lane)); min-height: min(42svh, 390px); display: grid; align-content: center; }
   .cue:nth-child(even) { margin-left: auto; }
   .cue::before { display: block; top: calc(50% - 60px); height: 120px; right: calc(-1 * var(--lane) + 2px); transform: scaleX(-1); width: calc(var(--lane) - 18px); }
   .cue:nth-child(even)::before { right: auto; left: calc(-1 * var(--lane) + 2px); transform: none; }
   .cue:nth-child(odd) { padding-right: 18px; }
   .cue:nth-child(even) { padding-left: 18px; }
-  .cue:last-child { min-height: 340px; }
+  .cue:last-child { min-height: 300px; }
   .giveway { height: 780px; }
   .rbt { --k: 1; }
   .drive { --stop: calc(780px - 84px); }
@@ -411,12 +504,14 @@
 .sheet-demo { position: relative; overflow: clip; }
 .sheet-grid { display: grid; gap: 48px; }
 .sheet-intro .lead { margin-top: 18px; }
-.sheet-intro .phone { width: 260px; margin-top: 44px; display: none; }
-.no-js .sheet-intro .phone { display: block; }
+.sheet-intro .phone { width: 260px; margin-top: 44px; }
+.pencil { display: none; }
 
 .clipboard {
   position: relative;
-  background: #8A5A34;
+  /* hardboard, lit from the top left */
+  background: repeating-linear-gradient(94deg, rgb(255 255 255 / .035) 0 3px, transparent 3px 9px, rgb(0 0 0 / .04) 9px 11px, transparent 11px 17px), linear-gradient(155deg, #A5703F, #875631 45%, #6B4223);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 6px 0 -1px #4A2D17, 0 34px 70px -10px rgb(0 0 0 / .65);
   border-radius: 14px;
   padding: 44px clamp(8px, 1.6vw, 20px) clamp(8px, 1.6vw, 20px);
   margin-inline: clamp(-12px, -2vw, 0px);
@@ -424,9 +519,17 @@
 /* the clip */
 .clipboard::before, .clipboard::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); }
 .clipboard::before { top: -14px; width: 88px; height: 34px; border: 9px solid #9BA3AA; border-bottom: 0; border-radius: 26px 26px 0 0; }
-.clipboard::after { top: 12px; width: 188px; height: 46px; z-index: 2; border-radius: 8px 8px 4px 4px; background: linear-gradient(#C4CACF 0 62%, #8D959C 62%); }
-.paper { background: var(--sheet); color: var(--ink); --focus: #00573F; padding: clamp(26px, 3vw, 40px) clamp(12px, 2.6vw, 36px) 0; }
-@media (prefers-color-scheme: dark) { .paper { --focus: #7FD1AE; } }
+.clipboard::after { top: 12px; width: 188px; height: 46px; z-index: 2; border-radius: 8px 8px 4px 4px; background: linear-gradient(#E4E8EA, #B4BBC1 58%, #868E95 62%, #9BA3A9); box-shadow: 0 5px 10px rgb(0 0 0 / .4); }
+/* Paper stays paper after dark: fixed colours, both themes */
+.paper {
+  --sheet: #FBFAF4; --ink: #11161C; --ink-2: #4A5058; --line: #D5D2C7; --control: #7A8088; --fault: #B3261E; --focus: #00573F;
+  position: relative;
+  background: linear-gradient(170deg, #FFFEFA, #F6F4EA);
+  color: var(--ink);
+  box-shadow: 0 1px 0 #fff, 3px 4px 0 -1px #E4E0D2, 0 10px 22px rgb(0 0 0 / .35);
+  padding: clamp(26px, 3vw, 40px) clamp(12px, 2.6vw, 36px) 0;
+}
+.paper :is(h3, th, dd) { color: var(--ink); }
 
 #marks { width: 100%; border-collapse: collapse; }
 #marks th { text-align: left; font-size: .95rem; line-height: 1.25; }
@@ -492,9 +595,11 @@
 @media (min-width: 1000px) {
   .sheet-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(56px, 7vw, 104px); align-items: start; }
   .sheet-intro { position: sticky; top: 112px; }
-  .sheet-intro .phone { display: block; }
+  .has-sheet .clipboard { rotate: 1.2deg; }
+  /* a pencil, left on the desk */
+  .has-sheet .pencil { display: block; width: 440px; max-width: none; margin: 96px 0 0 -28px; rotate: -17deg; overflow: visible; }
 }
-.no-js .sheet-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+:root:not(.has-sheet) .sheet-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 
 /* --------------------------------------------------------------------------
    E. Through the windscreen
@@ -506,7 +611,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 10px;
   background: #15191D;
   color: var(--on-asphalt);
@@ -544,45 +649,51 @@
   height: clamp(540px, 58vw, 690px);
   overflow: hidden;
   border-radius: clamp(20px, 5vw, 74px) clamp(20px, 5vw, 74px) 10px 10px;
-  background: var(--sky);
-  transition: --wipe .8s cubic-bezier(.5, 0, .3, 1);
+  background: var(--k2);
+  transition: --wipe .8s cubic-bezier(.5, 0, .3, 1), --wipe2 .8s cubic-bezier(.5, 0, .3, 1);
 }
 #view-mock:checked ~ .windscreen { --wipe: 180deg; }
+#view-coach:checked ~ .windscreen { --wipe: 180deg; --wipe2: 180deg; }
+/* first screen to last and back: one sweep out, one sweep home (home.js) */
+.both-ways #view-coach:checked ~ .windscreen { transition: --wipe .5s ease-in-out, --wipe2 .5s ease-in-out .5s; }
+.both-ways #view-practice:checked ~ .windscreen { transition: --wipe2 .5s ease-in-out, --wipe .5s ease-in-out .5s; }
 .ws-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .windscreen .phone { position: absolute; left: 50%; bottom: 17px; height: calc(100% - 52px); translate: -50% 0; }
 .screens { position: relative; height: 100%; }
 .screens picture { position: absolute; inset: 0; }
-.scr-b { mask-image: conic-gradient(from -90deg at 50% calc(100% + 17px), #000 var(--wipe), transparent 0); visibility: hidden; transition: visibility 0s .8s; }
-.scr-a { transition: visibility 0s; }
-#view-mock:checked ~ .windscreen .scr-b { visibility: visible; transition: visibility 0s; }
-#view-mock:checked ~ .windscreen .scr-a { visibility: hidden; transition: visibility 0s .8s; }
+.scr-b { mask-image: conic-gradient(from -90deg at 50% calc(100% + 17px), #000 var(--wipe), transparent 0); }
+.scr-c { mask-image: conic-gradient(from calc(90deg - var(--wipe2)) at 50% calc(100% + 17px), #000 var(--wipe2), transparent 0); }
+/* only the chosen screen stays exposed; the others go once the blade has passed */
+.screens picture { visibility: hidden; transition: visibility 0s 1s; }
+#view-practice:checked ~ .windscreen .scr-a,
+#view-mock:checked ~ .windscreen .scr-b,
+#view-coach:checked ~ .windscreen .scr-c { visibility: visible; transition: visibility 0s; }
 /* the blade: parked along the base of the glass, left or right */
 .wiper {
   position: absolute;
   left: 50%; bottom: 7px;
   width: 0; height: min(94%, 47vw);
   transform-origin: 50% 100%;
-  transform: rotate(calc(var(--wipe) - 90deg));
+  transform: rotate(calc(var(--wipe) - var(--wipe2) - 90deg));
 }
 .wiper::before, .wiper::after { content: ""; position: absolute; background: #0A0D10; }
 .wiper::before { width: 8px; left: -4px; top: 30%; bottom: 0; border-radius: 4px; }
 .wiper::after { width: 14px; left: -7px; top: 0; height: 74%; border-radius: 7px; border-inline: 4px solid #59626D; }
 .cap { order: 3; grid-column: 1 / -1; padding: 18px 6px 10px; display: none; z-index: 2; }
 .cap b { font-family: var(--display); font-size: 1.15rem; margin-right: 6px; }
-#view-practice:checked ~ .cap-a, #view-mock:checked ~ .cap-b { display: block; }
+#view-practice:checked ~ .cap-a, #view-mock:checked ~ .cap-b, #view-coach:checked ~ .cap-c { display: block; }
 .wheel { display: none; }
 .ws-run { transform: scale(1); }
 @media (prefers-reduced-motion: no-preference) {
   .ws-run { transition: transform 1.6s var(--ease); }
-  #view-mock:checked ~ .windscreen .ws-run { transform: scale(2.25); }
+  :is(#view-mock, #view-coach):checked ~ .windscreen .ws-run { transform: scale(2.25); }
+  #view-coach:checked ~ .windscreen .ws-run { transform: scale(3.375); }
 }
 @media (min-width: 1000px) {
-  .cockpit { grid-template-columns: 210px 210px minmax(0, 1fr); padding-bottom: 28px; align-items: center; }
+  .cockpit { grid-template-columns: repeat(3, 176px) minmax(0, 1fr); padding-bottom: 28px; align-items: center; }
   .cockpit label { margin: 24px 0 0; }
-  .cockpit input + label { margin-left: 0; }
-  .cockpit label[for="view-practice"] { margin-left: 24px; margin-right: -24px; }
-  .cockpit label[for="view-mock"] { margin-left: 24px; margin-right: -24px; }
-  .cap { grid-column: 3; padding: 24px 400px 0 48px; line-height: 1.45; }
+  .cockpit label { translate: 24px 0; }
+  .cap { grid-column: 4; padding: 24px 330px 0 48px; line-height: 1.45; }
   .cap b { display: block; }
   /* Right-hand drive */
   .wheel { display: block; position: absolute; right: 3%; bottom: -150px; width: 340px; z-index: 2; pointer-events: none; }
@@ -593,21 +704,34 @@
 @media (min-width: 1000px) and (max-width: 1180px) { .wheel { display: none; } .cap { padding-right: 24px; } }
 @media (min-width: 1000px) and (prefers-color-scheme: dark) { .wheel circle { stroke: #3A4249; } .wheel path, .wheel .hub { stroke: #4A535B; } .wheel .hub { fill: #4A535B; stroke: none; } }
 
-.coaching { display: grid; gap: 32px; margin-top: clamp(56px, 8vw, 120px); justify-items: start; }
-.coaching .phone { width: min(62vw, 280px); }
-.coaching figcaption { font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
-.coaching figcaption b { display: block; font-family: var(--display); font-weight: 800; font-size: var(--t-h2); line-height: 1; letter-spacing: -.03em; color: var(--ink); margin-bottom: 14px; }
-@media (min-width: 700px) {
-  .coaching { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .coaching .phone { grid-area: 1 / 2; justify-self: center; }
-  .coaching figcaption { grid-area: 1 / 1; }
+@media (max-width: 699px) {
+  .windscreen .phone { height: calc(100% - 118px); }
+  .cockpit { gap: 0 6px; }
+  .cockpit label { padding: 6px 4px; font-size: .95rem; }
 }
 
 /* --------------------------------------------------------------------------
    F. Get in lane
    -------------------------------------------------------------------------- */
 
-.lanes-scene { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(var(--sky) 0 calc(100% - 420px), var(--ground) 0); padding-top: clamp(64px, 8vw, 120px); }
+.lanes-scene { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(64px, 8vw, 120px);
+  --fork: 420px; --earth: #33463C; --glow: rgb(255 214 150 / .9);
+  background:
+    linear-gradient(transparent calc(100% - var(--fork) + 84px), var(--earth) 0),
+    url("/assets/img/horizon-dusk.svg") 50% calc(100% - var(--fork) + 90px) / max(1600px, 100%) auto no-repeat,
+    radial-gradient(closest-side, var(--glow), transparent) 50% calc(100% - var(--fork) + 190px) / 1500px 760px no-repeat,
+    var(--dusk);
+}
+@media (prefers-color-scheme: dark) {
+  .lanes-scene {
+    --earth: #0E2A20; --glow: rgb(120 160 175 / .28);
+    background:
+      linear-gradient(transparent calc(100% - var(--fork) + 84px), var(--earth) 0),
+      url("/assets/img/horizon-night.svg") 50% calc(100% - var(--fork) + 90px) / max(1600px, 100%) auto no-repeat,
+      radial-gradient(closest-side, var(--glow), transparent) 50% calc(100% - var(--fork) + 190px) / 1500px 760px no-repeat,
+      var(--dusk);
+  }
+}
 .gantry-signs { display: grid; gap: 28px; position: relative; z-index: 2; padding-bottom: 320px; }
 /* the beam and its legs */
 .gantry {
@@ -644,7 +768,7 @@
   .split-road { height: 260px; }
   .gantry-signs { padding-bottom: 200px; }
   .gantry { bottom: 170px; }
-  .lanes-scene { background: linear-gradient(var(--sky) 0 calc(100% - 260px), var(--ground) 0); }
+  .lanes-scene { --fork: 260px; }
 }
 @media (min-width: 900px) {
   .gantry-signs { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -652,8 +776,8 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .split-road { view-timeline: --fork block; }
-    .sp-arrow path { animation: route-draw linear both; animation-timeline: --fork; animation-range: entry 45% cover 42%; }
+    .split-road { view-timeline: --split block; }
+    .sp-arrow path { animation: route-draw linear both; animation-timeline: --split; animation-range: entry 45% cover 42%; }
     .sp-arrow path + path { animation-range: cover 38% cover 46%; }
   }
 }
@@ -675,11 +799,11 @@
 
 .eyes { width: 100%; max-height: 1100px; overflow: visible; }
 .eyes path { fill: none; stroke: #F6F4EE; stroke-width: 4.2; stroke-linecap: round; }
-.eyes .hand { stroke: var(--amber); stroke-width: 6.4; }
+.eyes .hand { stroke: var(--amber); stroke-width: 6.4; filter: drop-shadow(0 0 5px rgb(255 184 28 / .9)); }
 .eye-ring { fill: none; stroke: var(--amber); stroke-width: 3; opacity: 0; }
 .eye-ring.on { opacity: 1; }
-.eyes-key { margin-top: 18px; font-size: var(--t-small); color: var(--on-asphalt-2); text-align: center; }
-.eyes-key span { display: inline-flex; align-items: center; gap: 8px; color: var(--on-asphalt); }
+.eyes-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 18px; font-size: var(--t-small); color: var(--on-asphalt); }
+.eyes-key span { display: inline-flex; align-items: center; gap: 8px; }
 .eyes-key i { width: 13px; height: 13px; border-radius: 50%; background: var(--amber); }
 @media (min-width: 900px) {
   .coverage-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
@@ -771,4 +895,9 @@
   .bay-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; min-height: 600px; }
   .bay-text { align-self: center; padding-block: 90px; }
   .bays { max-width: none; align-self: center; }
+}
+
+@media (forced-colors: active) {
+  .cockpit input:checked + label { outline: 3px solid Highlight; outline-offset: -6px; }
+  .step-copy p, .paper { border: 2px solid CanvasText; }
 }

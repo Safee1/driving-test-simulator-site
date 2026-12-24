@@ -6,6 +6,7 @@ it reads the facts out of whatever layout a page has now and writes them out
 again, so a second run changes nothing.
 
 Header, footer and cookie box are copied from index.html (the one source).
+The skyline behind the boards is drawn by tools/build_home_art.py.
 
     python tools/restyle_pages.py              # rewrite pages
     python tools/restyle_pages.py --check      # report what would change
@@ -104,12 +105,13 @@ def frame(page: str, body_class: str, main: str, current: str | None) -> str:
     return page
 
 
-def pagehead(inner: str) -> str:
+def pagehead(inner: str, extra: str = "") -> str:
     """The title, set on a green direction sign standing on a verge."""
     return (
         '<div class="pagehead">\n'
         '<div class="wrap">\n'
         f'<div class="sign board">\n{inner}\n</div>\n'
+        f'{extra}'
         '</div>\n'
         '<div class="roadside" aria-hidden="true"><span class="road"></span></div>\n'
         '</div>'
@@ -145,12 +147,17 @@ def fine_print(article: str) -> str:
 
 # ---------------------------------------------------------------- pages
 
+# The marking sheet is the same at every centre. A map or a drive would not be:
+# it would show somewhere else's roads under this centre's name.
 PHONE = (
-    '<div class="phone centre-phone">\n'
+    '<div class="board-phone">\n'
+    '<div class="phone">\n'
     '<picture>\n'
-    '<source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="240px">\n'
-    '<img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">\n'
+    '<source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-640.webp 640w, /assets/img/shots/fault-marking-960.webp 960w" sizes="200px">\n'
+    '<img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" decoding="async" '
+    'alt="The app’s DL25-style practice marking sheet: a timer, a fault search box and rows of driving, serious and dangerous fault buttons.">\n'
     '</picture>\n'
+    '</div>\n'
     '</div>'
 )
 
@@ -164,7 +171,7 @@ def centre_page(page: str) -> str:
     if not practise or not near:
         raise SystemExit("restyle_pages: centre page is missing a list")
 
-    main = [f'<article class="centre">', pagehead(f"{h1}\n{intro}"), '<div class="wrap centre-grid">', '<div class="centre-main">']
+    main = [f'<article class="centre">', pagehead(f"{h1}\n{intro}", PHONE + "\n"), '<div class="wrap centre-grid">', '<div class="centre-main">']
     main.append(f"<h2>{head2}</h2>\n<ul class=\"ruled\">")
     main += [f"<li>{li.strip()}</li>" for li in practise]
     main.append("</ul>")
@@ -196,7 +203,6 @@ def centre_page(page: str) -> str:
         main.append(f'<li><a href="{href}"><span>{m[1]}</span> <span class="miles tnum">{m[2]} miles</span></a></li>')
     main.append("</ul>\n</div>")
     main.append('<p class="note">Distances are straight-line.</p>')
-    main.append(PHONE)
     main.append("</aside>")
     main.append(f'<p class="fineprint"><em>{fine_print(art)}</em></p>')
     main.append("</div>\n</article>")
@@ -289,27 +295,6 @@ def not_found(page: str) -> str:
     return frame(page, "page page-404", main, None)
 
 
-# ---------------------------------------------------------------- horizon art
-
-def horizon() -> str:
-    """The hero's hills and hedgerow, cut out as a strip for the inner boards."""
-    index = read(REPO / "index.html")
-    scene = grab(r"<!-- art:scene -->(.*?)<!-- /art:scene -->", index, "hero art")
-    far = grab(r'(<g class="sc-far">.*?</g>)', scene, "far hills")
-    mid = grab(r'(<g class="sc-mid">.*?</g>)', scene, "mid hills")
-    hedge = grab(r'(<path class="sc-hedge"[^>]*/>)', scene, "hedge")
-    style = (
-        "<style>.sc-far{fill:#A9BDBF}.sc-mid{fill:#7FA08F}.sc-field{fill:#93B09A}.sc-hedge{fill:#2F6350}"
-        "path.v{fill:#3F7A5F}"
-        "@media (prefers-color-scheme:dark){.sc-far{fill:#1A262C}.sc-mid{fill:#15282A}.sc-field{fill:#1A3230}"
-        ".sc-hedge{fill:#0A1613}path.v{fill:#0E2A20}}</style>"
-    )
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 370 1600 230" width="1600" height="230">'
-        f"{style}{far}{mid}{hedge}<g transform=\"translate(-330 0)\">{hedge}</g><path class=\"v\" d=\"M-80 566H1680V620H-80z\"/></svg>\n"
-    )
-
-
 # ---------------------------------------------------------------- run
 
 def build(path: Path) -> str:
@@ -346,12 +331,6 @@ def main(argv=None) -> int:
             changed.append(path)
             if not args.check:
                 path.write_text(new, encoding="utf-8", newline="\n")
-
-    art, out = REPO / "assets" / "img" / "horizon.svg", horizon()
-    if not art.exists() or read(art) != out:
-        changed.append(art)
-        if not args.check:
-            art.write_text(out, encoding="utf-8", newline="\n")
 
     verb = "would change" if args.check else "changed"
     print(f"restyle_pages: {total} pages read, {len(changed)} files {verb}.")

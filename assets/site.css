@@ -69,6 +69,10 @@
   --sky: #CBD8DE;
   --focus: var(--link);
 
+  /* Light: first light on the way out, dusk on the way home */
+  --dawn: linear-gradient(#7FB0C6, #B9D3D3 42%, #F1DFBE 78%, #F9CD92);
+  --dusk: linear-gradient(#2E4560, #6F6A7C 38%, #C98668 72%, #F3B476);
+
   /* Type */
   --display: "Bricolage Grotesque", "Bricolage Fallback", ui-sans-serif, system-ui, Arial, sans-serif;
   --text: Manrope, "Manrope Fallback", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
@@ -82,7 +86,7 @@
   /* Space */
   --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;  --s5: 24px;
   --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px; --s10: 168px;
-  --section-y: clamp(72px, 10vw, 168px);
+  --section-y: clamp(60px, 8vw, 132px);
   --wrap: 1240px;
   --pad: clamp(20px, 5vw, 40px);
   --header-h: 72px;
@@ -93,6 +97,7 @@
   --r-phone: 9.6% / 4.43%;
   --r-phone-inner: 7.4% / 3.42%;
   --shadow: 0 18px 40px rgb(10 13 16 / .28);
+  --shadow-deep: 0 14px 18px -6px rgb(10 13 16 / .3), 0 38px 60px -12px rgb(10 13 16 / .42);
 
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
@@ -110,6 +115,8 @@
     --road-face: #2B3238;
     --fault: #FF8A7E;
     --sky: #0A0D10;
+    --dawn: linear-gradient(#070B11, #0C1721 45%, #15262F 80%, #23363A);
+    --dusk: linear-gradient(#070B11, #0C1721 45%, #15262F 80%, #23363A);
   }
 }
 
@@ -120,7 +127,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 24px); scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--header-h) + 24px) 0 var(--consent-space, 0px); scroll-behavior: smooth; }
 
 body {
   font-family: var(--text);
@@ -184,7 +191,8 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: 12px; color: #fff; outline-color: var(--amber); }
 
 /* --------------------------------------------------------------------------
-   The sign board. Flat colour, inset border, rounded corners.
+   The sign board: an aluminium sheet with a reflective face. Inset border,
+   rounded corners, a visible metal edge and a faint honeycomb in the face.
    .sign (green) | .sign--white | .sign--amber. The border is drawn by
    ::before so the face can clip its own artwork.
    -------------------------------------------------------------------------- */
@@ -195,10 +203,13 @@ a:hover { text-decoration-thickness: 2px; }
   --focus: var(--amber);
   --link: #fff;
   position: relative;
-  background: var(--face);
+  background:
+    linear-gradient(168deg, rgb(255 255 255 / .1), transparent 34%, rgb(0 0 0 / .1)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24.250'%3E%3Cpath d='M7 0v4M7 20.200v4M0 8l7-4 7 4v8.100l-7 4-7-4z' fill='none' stroke='%23fff' stroke-opacity='.045'/%3E%3C/svg%3E"),
+    var(--face);
   color: var(--on-sign);
   border-radius: var(--r-sign);
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 0 #DDE2E5, 0 6px 0 -1px #7B848B, 0 7px 0 -1px #4C545B, var(--shadow-deep);
 }
 .sign::before {
   content: "";
@@ -321,7 +332,7 @@ a.brand-lockup:hover .mark svg { transform: rotate(120deg); }
 }
 .site-nav a:is(:hover, :focus-visible, [aria-current])::after { clip-path: inset(0); }
 
-.header-cta { flex-shrink: 0; }
+.header-cta { display: flex; flex-shrink: 0; }
 .header-cta .btn-play img { height: 58px; }
 .header-cta-text { display: none; }
 
@@ -346,8 +357,11 @@ a.brand-lockup:hover .mark svg { transform: rotate(120deg); }
   padding: 7px;
   border-radius: var(--r-phone);
   background: #0D1117;
-  box-shadow: inset 0 0 0 1.5px #59626D, var(--shadow);
+  box-shadow: inset 0 0 0 1.5px #6B757F, inset 0 0 0 3px #1D242B, var(--shadow-deep);
 }
+/* side button, and a sheen across the glass */
+.phone::before { content: ""; position: absolute; right: -3px; top: 23%; width: 4px; height: 9%; border-radius: 0 3px 3px 0; background: linear-gradient(#59626D, #2A3138); }
+.phone::after { content: ""; position: absolute; inset: 7px; border-radius: var(--r-phone-inner); pointer-events: none; background: linear-gradient(118deg, rgb(255 255 255 / .16), rgb(255 255 255 / .05) 24%, transparent 24.200%); }
 .phone > picture { display: block; height: 100%; }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: var(--r-phone-inner); }
 
@@ -463,6 +477,8 @@ a.brand-lockup:hover .mark svg { transform: rotate(120deg); }
   border: 0;
 }
 .no-js .js-only { display: none !important; }
+/* shown only once home.js has built the marking sheet, and the reverse */
+:root:not(.has-sheet) .if-sheet, .has-sheet .if-no-sheet { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) {
@@ -478,4 +494,35 @@ a.brand-lockup:hover .mark svg { transform: rotate(120deg); }
 @media (forced-colors: active) {
   .sign, .btn, .phone, #consent { border: 2px solid CanvasText; }
   .sign::before { border-color: CanvasText; }
+}
+
+/* --------------------------------------------------------------------------
+   Print: black on white, no scenery
+   -------------------------------------------------------------------------- */
+
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body, body :not(img, svg, svg *) {
+    color: #000 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .sign, .honest-board, .notice { border: 1px solid #000 !important; border-radius: 6px; }
+  .sign::before, .sign::after, .headlight, .phone,
+  .site-header, #consent, .skip, .search, .btn-play, .az,
+  .scene, .junction-map, .road, .car-track, .car, .rbt, .roadside, .pagehead::before, .pagehead > .wrap::before, .pagehead > .wrap::after,
+  .mapsign-rig::before, .mapsign-rig::after, .how::after, .step-copy::after, .cue::before, .pencil, .sheet-demo,
+  .gallery, .gantry, .split-road, .eyes-map, .honest-shot, .bays, .turn, .board-phone { display: none !important; }
+  .wrap, .drive .wrap { max-width: none; padding-inline: 0; }
+  main *, .footer { min-height: 0 !important; }
+  .hero-stage, .section, .how, .coach .wrap, .lanes-scene, .honest, .bay-text, .pagehead, .pagehead > .wrap, .gantry-signs, .centre-grid, .footer { padding-block: 12px !important; }
+  .mapsign, .steps, .step, .step-copy, .lanes, .cues, .cue, .gantry-signs, .coverage-grid, .honest-board, .faq-layout, .centre-grid, .footer-grid, .bay-grid { display: block !important; height: auto !important; margin-block: 8px 0 !important; width: auto !important; }
+  .giveway, .giveway-text { position: static !important; height: auto !important; }
+  .sign { padding: 16px !important; margin-bottom: 12px !important; }
+  .flag, .flag span { display: block; clip-path: none; padding: 0; }
+  h1 { font-size: 26pt !important; } h2 { font-size: 18pt !important; } h3, .cue q { font-size: 13pt !important; }
+  h1, h2, h3 { break-after: avoid; }
+  li, p { break-inside: avoid; }
+  .faq details::details-content { content-visibility: visible !important; block-size: auto !important; opacity: 1; }
 }

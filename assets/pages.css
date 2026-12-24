@@ -1,11 +1,12 @@
 /* ==========================================================================
    Driving Test Simulator: pages.css
    Every page except the homepage. Tokens, header, footer and the sign board
-   come from site.css; the markup is written by tools/restyle_pages.py.
+   come from site.css; the markup is written by tools/restyle_pages.py and the
+   skyline by tools/build_home_art.py.
    Every finished state is the default; motion is layered on top of it.
    ========================================================================== */
 
-:root { --ground: #3F7A5F; --tarmac: #2B3137; --post: #7C848A; }
+:root { --ground: #3F7A4F; --tarmac: #2B3137; --post: #7C848A; }
 @media (prefers-color-scheme: dark) { :root { --ground: #0E2A20; --tarmac: #171C20; --post: #6B737A; } }
 
 /* --------------------------------------------------------------------------
@@ -17,16 +18,19 @@
   isolation: isolate;
   overflow: clip;
   padding-top: clamp(28px, 5vw, 64px);
-  background: var(--sky);
+  background: var(--dawn);
 }
 .pagehead::before {
   content: "";
   position: absolute;
   inset: auto 0 60px;
-  height: 230px;
+  height: 480px;
   z-index: -1;
-  background: url("/assets/img/horizon.svg") center bottom / max(1322px, 100%) auto no-repeat;
+  /* the hedge line sits higher than the foot of the board, so what shows
+     beneath the board is clean grass */
+  background: url("/assets/img/horizon.svg") center bottom / max(1600px, 100%) auto no-repeat;
 }
+@media (prefers-color-scheme: dark) { .pagehead::before { background-image: url("/assets/img/horizon-night.svg"); } }
 .board {
   padding: clamp(30px, 4.5vw, 60px) clamp(24px, 4.5vw, 64px);
   view-transition-name: sign;
@@ -48,7 +52,7 @@
   bottom: 0;
   width: 14px;
   height: 56px;
-  background: var(--post);
+  background: linear-gradient(90deg, #6C747B 0 34%, #9BA3A9 34% 70%, #5A6168 70%);
   z-index: -1;
 }
 .pagehead > .wrap::before { left: 18%; }
@@ -100,7 +104,7 @@
    Shared text pieces
    -------------------------------------------------------------------------- */
 
-.page h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.02em; }
+.page main h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.02em; }
 .fineprint { color: var(--ink); border-top: 3px solid var(--ink); padding-top: 20px; }
 .fineprint em { font-style: normal; }
 
@@ -137,7 +141,7 @@
 }
 
 .dirsign { padding: clamp(26px, 3vw, 34px) clamp(24px, 3vw, 34px) 20px; }
-.page .dirsign h2 { font-size: var(--t-sign); line-height: 1.15; padding-bottom: 12px; border-bottom: 3px solid #fff; }
+.page main .dirsign h2 { font-size: var(--t-sign); line-height: 1.15; padding-bottom: 12px; border-bottom: 3px solid #fff; }
 .dirsign ul { list-style: none; padding: 0; }
 .dirsign li + li { border-top: 1px solid rgb(255 255 255 / .4); }
 .dirsign a {
@@ -156,9 +160,28 @@
 }
 .dirsign a:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
 .miles { color: var(--route); white-space: nowrap; font-size: 1.05rem; }
-.note { margin-top: 14px; font-size: var(--t-small); font-weight: 600; color: var(--ink-2); }
-.centre-phone { display: none; width: 240px; margin: var(--s7) auto 0; }
-@media (min-width: 600px) { .centre-phone { display: block; } }
+.note { margin-top: 26px; font-size: var(--t-small); font-weight: 600; color: var(--ink); }
+
+/* The marking sheet, stood at the roadside. On a small screen it rises from
+   behind the road; from 860px it leans on the board, in front of the road. */
+.board-phone { position: relative; height: 310px; margin-top: 26px; overflow: clip; overflow-clip-margin: 0; padding-inline: 40px; }
+.board-phone .phone { width: min(236px, 100%); margin-inline: auto; }
+@media (max-width: 859px) {
+  .page-centre .pagehead > .wrap { padding-bottom: 0; }
+  .page-centre .pagehead > .wrap::before, .page-centre .pagehead > .wrap::after { height: 340px; }
+  .page-centre .pagehead > .wrap::before { left: 9%; }
+  .page-centre .pagehead > .wrap::after { right: 9%; }
+}
+@media (min-width: 860px) {
+  .page-centre .board { padding-right: calc(clamp(24px, 4.5vw, 64px) + 300px); min-height: 412px; display: grid; align-content: center; }
+  .page-centre .board h1 { font-size: clamp(2.4rem, 5.2vw, 4.7rem); }
+  .page-centre .board p { font-size: 1.125rem; }
+  .board-phone { position: absolute; z-index: 2; right: calc(var(--pad) + 56px); bottom: -46px; height: auto; margin: 0; padding: 0; overflow: visible; }
+  .board-phone .phone { width: 222px; }
+  .page-centre .pagehead > .wrap::before { left: 12%; }
+  .page-centre .pagehead > .wrap::after { right: 42%; }
+  .page-centre .road::after { left: 58%; }
+}
 
 /* --------------------------------------------------------------------------
    All test centres
@@ -191,7 +214,7 @@
 .az a:focus-visible { outline-offset: -3px; }
 .counties { columns: 260px; column-gap: 40px; }
 .county { break-inside: avoid; margin-bottom: var(--s6); scroll-margin-top: calc(var(--header-h) + 88px); }
-.page .county h2 { font-size: 1.25rem; padding-bottom: 6px; border-bottom: 3px solid var(--ink); }
+.page main .county h2 { font-size: 1.25rem; padding-bottom: 6px; border-bottom: 3px solid var(--ink); }
 .county ul { list-style: none; padding: 0; }
 .county li { border-bottom: 1px solid var(--line); padding-block: 4px 8px; }
 .county a { display: flex; align-items: center; min-height: 36px; font-weight: 700; text-decoration: none; }
@@ -253,6 +276,7 @@
 .lost .error-code { margin: 0 0 8px; font-family: var(--display); font-weight: 800; font-size: 2rem; color: var(--link); }
 .lost .cta-row { margin-top: var(--s6); }
 .lost .cta-row > .btn-play { margin-left: -6px; }
+@media (max-width: 480px) { .lost .cta-row > .btn-play { margin-left: -13px; } }
 @media (min-width: 860px) { .lost { grid-template-columns: 360px minmax(0, 1fr); column-gap: var(--s9); } .deadsign { width: 100%; padding: 36px; } }
 
 @media (forced-colors: active) {

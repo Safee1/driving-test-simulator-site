@@ -1,8 +1,8 @@
 /* ==========================================================================
    Driving Test Simulator: home.js
    Homepage only. The page is complete without it; this adds the marking-sheet
-   demo, the read-aloud button, the map ring, the night pointer light and the
-   bay park. Stores nothing, sends nothing.
+   demo, the read-aloud button, the map ring, the night pointer light, the
+   wiper's double sweep and the bay park. Stores nothing, sends nothing.
    ========================================================================== */
 
 (function () {
@@ -83,6 +83,8 @@
 
     var buttons = body.querySelectorAll('.tick');
     Array.prototype.forEach.call(buttons, paint);
+    /* only now is the clipboard worth showing in place of the screenshot */
+    document.documentElement.classList.add('has-sheet');
 
     body.addEventListener('click', function (ev) {
       var btn = ev.target.closest('.tick');
@@ -199,6 +201,35 @@
     });
   }
 
+  /* --- Hero junction: if it starts off screen, the car waits to be seen ---- */
+
+  function initJunction() {
+    var map = document.querySelector('.junction-map');
+    if (!map || still || !('IntersectionObserver' in window)) return;
+    var first = true;
+    var io = new IntersectionObserver(function (entries) {
+      var seen = entries[entries.length - 1].isIntersecting;
+      if (first && !seen) map.classList.add('waiting');
+      if (seen) { io.disconnect(); map.classList.remove('waiting'); }
+      first = false;
+    }, { threshold: .6 });
+    io.observe(map);
+  }
+
+  /* --- Windscreen: from the first screen to the last, the wiper makes both sweeps */
+
+  function initWiper() {
+    var box = document.querySelector('.cockpit');
+    if (!box) return;
+    var ids = ['view-practice', 'view-mock', 'view-coach'];
+    var last = ids.indexOf((box.querySelector('input:checked') || {}).id);
+    box.addEventListener('change', function (ev) {
+      var now = ids.indexOf(ev.target.id);
+      box.classList.toggle('both-ways', Math.abs(now - last) === 2);
+      last = now;
+    });
+  }
+
   /* --- Bay park ------------------------------------------------------------ */
 
   function initPark() {
@@ -218,5 +249,7 @@
   initReadAloud();
   initMap();
   initHeadlight();
+  initJunction();
+  initWiper();
   initPark();
 })();
