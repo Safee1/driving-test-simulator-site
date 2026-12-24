@@ -33,14 +33,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-index">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -58,7 +59,7 @@ document.documentElement.classList.remove('no-js');
         <li><a href="/#instructors">Instructors</a></li>
         <li><a href="/#how">How it works</a></li>
         <li><a href="/#faq">FAQ</a></li>
-        <li><a href="/test-centres/">Test centres</a></li>
+        <li><a href="/test-centres/" aria-current="page">Test centres</a></li>
       </ul>
     </nav>
 
@@ -72,619 +73,822 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
+<article class="centres">
+<div class="pagehead">
 <div class="wrap">
-<article class="prose">
-
+<div class="sign board">
 <h1>Driving test centres — practice routes</h1>
 <p>The test-centre list covers Great Britain. Pick yours in the app and build a provisional practice loop from wherever you are; the featured centres below have hand-picked loops. All loops are provisional practice routes.</p>
-
+</div>
+</div>
+<div class="roadside" aria-hidden="true"><span class="road"></span></div>
+</div>
+<div class="wrap">
+<div class="search index-search js-only" data-centre-search></div>
+<nav class="az" aria-label="Jump to county by first letter">
+<ul>
+<li><a href="#az-a">A</a></li>
+<li><a href="#az-b">B</a></li>
+<li><a href="#az-c">C</a></li>
+<li><a href="#az-d">D</a></li>
+<li><a href="#az-e">E</a></li>
+<li><a href="#az-f">F</a></li>
+<li><a href="#az-g">G</a></li>
+<li><a href="#az-h">H</a></li>
+<li><a href="#az-i">I</a></li>
+<li><a href="#az-k">K</a></li>
+<li><a href="#az-l">L</a></li>
+<li><a href="#az-m">M</a></li>
+<li><a href="#az-n">N</a></li>
+<li><a href="#az-o">O</a></li>
+<li><a href="#az-p">P</a></li>
+<li><a href="#az-r">R</a></li>
+<li><a href="#az-s">S</a></li>
+<li><a href="#az-t">T</a></li>
+<li><a href="#az-w">W</a></li>
+</ul>
+</nav>
+<div class="counties">
+<section class="county" id="az-a">
 <h2>Aberdeenshire</h2>
-      <ul>
-        <li><a href="/test-centres/aberdeen-north.html">Aberdeen North</a> — provisional loop</li>
-        <li><a href="/test-centres/aberdeen-south-cove.html">Aberdeen South (Cove)</a> — provisional loop</li>
-        <li><a href="/test-centres/ballater.html">Ballater</a> — provisional loop</li>
-        <li><a href="/test-centres/fraserburgh.html">Fraserburgh</a> — provisional loop</li>
-        <li><a href="/test-centres/huntly.html">Huntly</a> — provisional loop</li>
-        <li><a href="/test-centres/inverurie.html">Inverurie</a> — provisional loop</li>
-        <li><a href="/test-centres/peterhead.html">Peterhead</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/aberdeen-north.html">Aberdeen North</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/aberdeen-south-cove.html">Aberdeen South (Cove)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/ballater.html">Ballater</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/fraserburgh.html">Fraserburgh</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/huntly.html">Huntly</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/inverurie.html">Inverurie</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/peterhead.html">Peterhead</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Angus</h2>
-      <ul>
-        <li><a href="/test-centres/arbroath.html">Arbroath</a> — provisional loop</li>
-        <li><a href="/test-centres/dundee.html">Dundee</a> — provisional loop</li>
-        <li><a href="/test-centres/forfar.html">Forfar</a> — provisional loop</li>
-        <li><a href="/test-centres/montrose.html">Montrose</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/arbroath.html">Arbroath</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/dundee.html">Dundee</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/forfar.html">Forfar</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/montrose.html">Montrose</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Argyll and Bute</h2>
-      <ul>
-        <li><a href="/test-centres/campbeltown.html">Campbeltown</a> — provisional loop</li>
-        <li><a href="/test-centres/dunoon.html">Dunoon</a> — provisional loop</li>
-        <li><a href="/test-centres/inveraray.html">Inveraray</a> — provisional loop</li>
-        <li><a href="/test-centres/islay-island.html">Islay Island</a> — provisional loop</li>
-        <li><a href="/test-centres/isle-of-mull.html">Isle of Mull</a> — provisional loop</li>
-        <li><a href="/test-centres/isle-of-tiree.html">Isle of Tiree</a> — provisional loop</li>
-        <li><a href="/test-centres/lochgilphead.html">Lochgilphead</a> — provisional loop</li>
-        <li><a href="/test-centres/oban.html">Oban</a> — provisional loop</li>
-        <li><a href="/test-centres/rothesay.html">Rothesay</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/campbeltown.html">Campbeltown</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/dunoon.html">Dunoon</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/inveraray.html">Inveraray</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/islay-island.html">Islay Island</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/isle-of-mull.html">Isle of Mull</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/isle-of-tiree.html">Isle of Tiree</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lochgilphead.html">Lochgilphead</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/oban.html">Oban</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/rothesay.html">Rothesay</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Ayrshire</h2>
-      <ul>
-        <li><a href="/test-centres/ayr.html">Ayr</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/ayr.html">Ayr</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Ayrshire and Arran</h2>
-      <ul>
-        <li><a href="/test-centres/brodick-isle-of-arran.html">Brodick (Isle of Arran)</a> — provisional loop</li>
-        <li><a href="/test-centres/cumnock.html">Cumnock</a> — provisional loop</li>
-        <li><a href="/test-centres/girvan.html">Girvan</a> — provisional loop</li>
-        <li><a href="/test-centres/irvine.html">Irvine</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/brodick-isle-of-arran.html">Brodick (Isle of Arran)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/cumnock.html">Cumnock</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/girvan.html">Girvan</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/irvine.html">Irvine</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-b">
 <h2>Banffshire</h2>
-      <ul>
-        <li><a href="/test-centres/banff.html">Banff</a> — provisional loop</li>
-        <li><a href="/test-centres/buckie.html">Buckie</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/banff.html">Banff</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/buckie.html">Buckie</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Bedfordshire</h2>
-      <ul>
-        <li><a href="/test-centres/bedford.html">Bedford</a> — provisional loop</li>
-        <li><a href="/test-centres/leighton-buzzard-stanbridge-road.html">Leighton Buzzard (Stanbridge Road)</a> — provisional loop</li>
-        <li><a href="/test-centres/luton.html">Luton</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bedford.html">Bedford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/leighton-buzzard-stanbridge-road.html">Leighton Buzzard (Stanbridge Road)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/luton.html">Luton</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Berkshire</h2>
-      <ul>
-        <li><a href="/test-centres/newbury-hambridge-lane.html">Newbury (Hambridge Lane)</a> — provisional loop</li>
-        <li><a href="/test-centres/reading.html">Reading</a> — provisional loop</li>
-        <li><a href="/test-centres/slough-london.html">Slough (London)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/newbury-hambridge-lane.html">Newbury (Hambridge Lane)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/reading.html">Reading</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/slough-london.html">Slough (London)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Berwickshire</h2>
-      <ul>
-        <li><a href="/test-centres/duns.html">Duns</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/duns.html">Duns</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Buckinghamshire</h2>
-      <ul>
-        <li><a href="/test-centres/aylesbury.html">Aylesbury</a> — provisional loop</li>
-        <li><a href="/test-centres/bletchley.html">Bletchley</a> — provisional loop</li>
-        <li><a href="/test-centres/high-wycombe.html">High Wycombe</a> — provisional loop</li>
-      </ul>
-<h2>CEREDIGION</h2>
-      <ul>
-        <li><a href="/test-centres/aberystwyth-park-avenue.html">Aberystwyth (Park Avenue)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/aylesbury.html">Aylesbury</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bletchley.html">Bletchley</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/high-wycombe.html">High Wycombe</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-c">
 <h2>Caithness</h2>
-      <ul>
-        <li><a href="/test-centres/thurso.html">Thurso</a> — provisional loop</li>
-        <li><a href="/test-centres/wick.html">Wick</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/thurso.html">Thurso</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/wick.html">Wick</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Cambridgeshire</h2>
-      <ul>
-        <li><a href="/test-centres/cambridge-brookmount-court.html">Cambridge (Brookmount Court)</a> — provisional loop</li>
-        <li><a href="/test-centres/peterborough.html">Peterborough</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/cambridge-brookmount-court.html">Cambridge (Brookmount Court)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/peterborough.html">Peterborough</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
+<h2>Ceredigion</h2>
+<ul>
+<li><a href="/test-centres/aberystwyth-park-avenue.html">Aberystwyth (Park Avenue)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Cheshire</h2>
-      <ul>
-        <li><a href="/test-centres/bredbury-manchester.html">Bredbury (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/chester.html">Chester</a> — provisional loop</li>
-        <li><a href="/test-centres/crewe.html">Crewe</a> — provisional loop</li>
-        <li><a href="/test-centres/macclesfield.html">Macclesfield</a> — provisional loop</li>
-        <li><a href="/test-centres/northwich.html">Northwich</a> — provisional loop</li>
-        <li><a href="/test-centres/warrington.html">Warrington</a> — provisional loop</li>
-        <li><a href="/test-centres/widnes-liverpool.html">Widnes (Liverpool)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bredbury-manchester.html">Bredbury (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chester.html">Chester</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/crewe.html">Crewe</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/macclesfield.html">Macclesfield</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/northwich.html">Northwich</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/warrington.html">Warrington</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/widnes-liverpool.html">Widnes (Liverpool)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>City of Bristol</h2>
-      <ul>
-        <li><a href="/test-centres/bristol-avonmouth.html">Bristol (Avonmouth)</a> — provisional loop</li>
-        <li><a href="/test-centres/bristol-brislington.html">Bristol (Brislington)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bristol-avonmouth.html">Bristol (Avonmouth)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bristol-brislington.html">Bristol (Brislington)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>City of Edinburgh</h2>
-      <ul>
-        <li><a href="/test-centres/edinburgh-currie.html">Edinburgh (Currie)</a> — provisional loop</li>
-        <li><a href="/test-centres/edinburgh-musselburgh.html">Edinburgh (Musselburgh)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/edinburgh-currie.html">Edinburgh (Currie)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/edinburgh-musselburgh.html">Edinburgh (Musselburgh)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>City of Glasgow</h2>
-      <ul>
-        <li><a href="/test-centres/bishopbriggs.html">Bishopbriggs</a> — provisional loop</li>
-        <li><a href="/test-centres/glasgow-anniesland.html">Glasgow (Anniesland)</a> — provisional loop</li>
-        <li><a href="/test-centres/glasgow-baillieston.html">Glasgow (Baillieston)</a> — provisional loop</li>
-        <li><a href="/test-centres/glasgow-shieldhall.html">Glasgow (Shieldhall)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bishopbriggs.html">Bishopbriggs</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/glasgow-anniesland.html">Glasgow (Anniesland)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/glasgow-baillieston.html">Glasgow (Baillieston)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/glasgow-shieldhall.html">Glasgow (Shieldhall)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Clwyd</h2>
-      <ul>
-        <li><a href="/test-centres/wrexham.html">Wrexham</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/wrexham.html">Wrexham</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Cornwall</h2>
-      <ul>
-        <li><a href="/test-centres/bodmin.html">Bodmin</a> — provisional loop</li>
-        <li><a href="/test-centres/camborne.html">Camborne</a> — provisional loop</li>
-        <li><a href="/test-centres/isles-of-scilly.html">Isles of Scilly</a> — provisional loop</li>
-        <li><a href="/test-centres/launceston.html">Launceston</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bodmin.html">Bodmin</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/camborne.html">Camborne</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/isles-of-scilly.html">Isles of Scilly</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/launceston.html">Launceston</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>County Durham</h2>
-      <ul>
-        <li><a href="/test-centres/hartlepool.html">Hartlepool</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/hartlepool.html">Hartlepool</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Cumbria</h2>
-      <ul>
-        <li><a href="/test-centres/barrow-in-furness.html">Barrow In Furness</a> — provisional loop</li>
-        <li><a href="/test-centres/carlisle.html">Carlisle</a> — provisional loop</li>
-        <li><a href="/test-centres/kendal-oxenholme-road.html">Kendal (Oxenholme Road)</a> — provisional loop</li>
-        <li><a href="/test-centres/workington.html">Workington</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/barrow-in-furness.html">Barrow In Furness</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/carlisle.html">Carlisle</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/kendal-oxenholme-road.html">Kendal (Oxenholme Road)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/workington.html">Workington</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-d">
 <h2>Denbighshire</h2>
-      <ul>
-        <li><a href="/test-centres/rhyl.html">Rhyl</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/rhyl.html">Rhyl</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Derbyshire</h2>
-      <ul>
-        <li><a href="/test-centres/buxton.html">Buxton</a> — provisional loop</li>
-        <li><a href="/test-centres/chesterfield.html">Chesterfield</a> — provisional loop</li>
-        <li><a href="/test-centres/derby-alvaston.html">Derby (Alvaston)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/buxton.html">Buxton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chesterfield.html">Chesterfield</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/derby-alvaston.html">Derby (Alvaston)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Devon</h2>
-      <ul>
-        <li><a href="/test-centres/barnstaple.html">Barnstaple</a> — provisional loop</li>
-        <li><a href="/test-centres/exeter.html">Exeter</a> — provisional loop</li>
-        <li><a href="/test-centres/newton-abbot.html">Newton Abbot</a> — provisional loop</li>
-        <li><a href="/test-centres/plymouth.html">Plymouth</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/barnstaple.html">Barnstaple</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/exeter.html">Exeter</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/newton-abbot.html">Newton Abbot</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/plymouth.html">Plymouth</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Dorset</h2>
-      <ul>
-        <li><a href="/test-centres/dorchester.html">Dorchester</a> — provisional loop</li>
-        <li><a href="/test-centres/poole.html">Poole</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/dorchester.html">Dorchester</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/poole.html">Poole</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Dumbartonshire</h2>
-      <ul>
-        <li><a href="/test-centres/dumbarton.html">Dumbarton</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/dumbarton.html">Dumbarton</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Dumfries</h2>
-      <ul>
-        <li><a href="/test-centres/castle-douglas.html">Castle Douglas</a> — provisional loop</li>
-        <li><a href="/test-centres/dumfries.html">Dumfries</a> — provisional loop</li>
-        <li><a href="/test-centres/newton-stewart.html">Newton Stewart</a> — provisional loop</li>
-        <li><a href="/test-centres/stranraer.html">Stranraer</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/castle-douglas.html">Castle Douglas</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/dumfries.html">Dumfries</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/newton-stewart.html">Newton Stewart</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/stranraer.html">Stranraer</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Durham</h2>
-      <ul>
-        <li><a href="/test-centres/darlington.html">Darlington</a> — provisional loop</li>
-        <li><a href="/test-centres/durham.html">Durham</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/darlington.html">Darlington</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/durham.html">Durham</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Dyfed</h2>
-      <ul>
-        <li><a href="/test-centres/cardigan.html">Cardigan</a> — provisional loop</li>
-        <li><a href="/test-centres/carmarthen.html">Carmarthen</a> — provisional loop</li>
-        <li><a href="/test-centres/llanelli.html">Llanelli</a> — provisional loop</li>
-        <li><a href="/test-centres/pembroke-dock.html">Pembroke Dock</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/cardigan.html">Cardigan</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/carmarthen.html">Carmarthen</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/llanelli.html">Llanelli</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/pembroke-dock.html">Pembroke Dock</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-e">
 <h2>East Lothian</h2>
-      <ul>
-        <li><a href="/test-centres/haddington.html">Haddington</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/haddington.html">Haddington</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>East Sussex</h2>
-      <ul>
-        <li><a href="/test-centres/eastbourne.html">Eastbourne</a> — provisional loop</li>
-        <li><a href="/test-centres/hastings-ore.html">Hastings (Ore)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/eastbourne.html">Eastbourne</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hastings-ore.html">Hastings (Ore)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>East Yorkshire</h2>
-      <ul>
-        <li><a href="/test-centres/hull.html">Hull</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/hull.html">Hull</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Essex</h2>
-      <ul>
-        <li><a href="/test-centres/basildon.html">Basildon</a> — provisional loop</li>
-        <li><a href="/test-centres/brentwood-london.html">Brentwood (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/chelmsford-hanbury-road.html">Chelmsford (Hanbury Road)</a> — provisional loop</li>
-        <li><a href="/test-centres/clacton-on-sea.html">Clacton-on- Sea</a> — provisional loop</li>
-        <li><a href="/test-centres/colchester.html">Colchester</a> — provisional loop</li>
-        <li><a href="/test-centres/loughton.html">Loughton (London)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/southend-on-sea.html">Southend-on-Sea</a> — provisional loop</li>
-        <li><a href="/test-centres/tilbury.html">Tilbury</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/basildon.html">Basildon</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/brentwood-london.html">Brentwood (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chelmsford-hanbury-road.html">Chelmsford (Hanbury Road)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/clacton-on-sea.html">Clacton-on- Sea</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/colchester.html">Colchester</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/loughton.html">Loughton (London)</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/southend-on-sea.html">Southend-on-Sea</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/tilbury.html">Tilbury</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Ettrick and Lauderdale</h2>
-      <ul>
-        <li><a href="/test-centres/galashiels.html">Galashiels</a> — provisional loop</li>
-        <li><a href="/test-centres/kelso.html">Kelso</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/galashiels.html">Galashiels</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/kelso.html">Kelso</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-f">
 <h2>Fife</h2>
-      <ul>
-        <li><a href="/test-centres/dunfermline.html">Dunfermline</a> — provisional loop</li>
-        <li><a href="/test-centres/kirkcaldy.html">Kirkcaldy</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/dunfermline.html">Dunfermline</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/kirkcaldy.html">Kirkcaldy</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-g">
 <h2>Gloucestershire</h2>
-      <ul>
-        <li><a href="/test-centres/bristol-kingswood.html">Bristol (Kingswood)</a> — provisional loop</li>
-        <li><a href="/test-centres/cheltenham.html">Cheltenham</a> — provisional loop</li>
-        <li><a href="/test-centres/gloucester.html">Gloucester</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bristol-kingswood.html">Bristol (Kingswood)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/cheltenham.html">Cheltenham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/gloucester.html">Gloucester</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Greater London</h2>
-      <ul>
-        <li><a href="/test-centres/ashford-london-middlesex.html">Ashford (London Middlesex)</a> — provisional loop</li>
-        <li><a href="/test-centres/barking.html">Barking (Tanner Street)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/barnet-london.html">Barnet (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/belvedere.html">Belvedere (London)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/chingford.html">Chingford (London)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/croydon-london.html">Croydon (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/enfield-innova-business-park.html">Enfield (Innova Business Park)</a> — provisional loop</li>
-        <li><a href="/test-centres/erith.html">Erith (London)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/goodmayes.html">Goodmayes</a> — hand-picked loops</li>
-        <li><a href="/test-centres/greenford-london.html">Greenford (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/hendon-london.html">Hendon (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/hither-green-london.html">Hither Green (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/hornchurch.html">Hornchurch</a> — hand-picked loops</li>
-        <li><a href="/test-centres/isleworth-fleming-way.html">Isleworth (Fleming Way)</a> — provisional loop</li>
-        <li><a href="/test-centres/mill-hill-london.html">Mill Hill (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/pinner-london.html">Pinner (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/sidcup-london.html">Sidcup (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/southall-london.html">Southall (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/tolworth-london.html">Tolworth (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/tottenham.html">Tottenham</a> — provisional loop</li>
-        <li><a href="/test-centres/uxbridge-london.html">Uxbridge (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/wanstead.html">Wanstead (London)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/wood-green-london.html">Wood Green (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/yeading-london.html">Yeading (London)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/ashford-london-middlesex.html">Ashford (London Middlesex)</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/barking.html">Barking (Tanner Street)</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/barnet-london.html">Barnet (London)</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/belvedere.html">Belvedere (London)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/chingford.html">Chingford (London)</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/croydon-london.html">Croydon (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/enfield-innova-business-park.html">Enfield (Innova Business Park)</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/erith.html">Erith (London)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/goodmayes.html">Goodmayes</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/greenford-london.html">Greenford (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hendon-london.html">Hendon (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hither-green-london.html">Hither Green (London)</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/hornchurch.html">Hornchurch</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/isleworth-fleming-way.html">Isleworth (Fleming Way)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/mill-hill-london.html">Mill Hill (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/pinner-london.html">Pinner (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sidcup-london.html">Sidcup (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/southall-london.html">Southall (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/tolworth-london.html">Tolworth (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/tottenham.html">Tottenham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/uxbridge-london.html">Uxbridge (London)</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/wanstead.html">Wanstead (London)</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/wood-green-london.html">Wood Green (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/yeading-london.html">Yeading (London)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Greater Manchester</h2>
-      <ul>
-        <li><a href="/test-centres/bolton-manchester.html">Bolton (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/chadderton.html">Chadderton</a> — provisional loop</li>
-        <li><a href="/test-centres/cheetham-hill-manchester.html">Cheetham Hill (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/hyde-manchester.html">Hyde (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/rochdale-manchester.html">Rochdale (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/sale-manchester.html">Sale (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/west-didsbury-manchester.html">West Didsbury (Manchester)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bolton-manchester.html">Bolton (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chadderton.html">Chadderton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/cheetham-hill-manchester.html">Cheetham Hill (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hyde-manchester.html">Hyde (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/rochdale-manchester.html">Rochdale (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sale-manchester.html">Sale (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/west-didsbury-manchester.html">West Didsbury (Manchester)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Gwent</h2>
-      <ul>
-        <li><a href="/test-centres/abergavenny.html">Abergavenny</a> — provisional loop</li>
-        <li><a href="/test-centres/monmouth.html">Monmouth</a> — provisional loop</li>
-        <li><a href="/test-centres/newport-gwent.html">Newport (Gwent)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/abergavenny.html">Abergavenny</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/monmouth.html">Monmouth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/newport-gwent.html">Newport (Gwent)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Gwynedd</h2>
-      <ul>
-        <li><a href="/test-centres/bala.html">Bala</a> — provisional loop</li>
-        <li><a href="/test-centres/bangor.html">Bangor</a> — provisional loop</li>
-        <li><a href="/test-centres/pwllheli.html">Pwllheli</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bala.html">Bala</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bangor.html">Bangor</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/pwllheli.html">Pwllheli</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-h">
 <h2>Hampshire</h2>
-      <ul>
-        <li><a href="/test-centres/basingstoke.html">Basingstoke</a> — provisional loop</li>
-        <li><a href="/test-centres/farnborough.html">Farnborough</a> — provisional loop</li>
-        <li><a href="/test-centres/lee-on-the-solent.html">Lee On The Solent</a> — provisional loop</li>
-        <li><a href="/test-centres/portsmouth.html">Portsmouth</a> — provisional loop</li>
-        <li><a href="/test-centres/southampton-forest-hills.html">Southampton (Forest Hills)</a> — provisional loop</li>
-        <li><a href="/test-centres/southampton-maybush.html">Southampton (Maybush)</a> — provisional loop</li>
-        <li><a href="/test-centres/winchester.html">Winchester</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/basingstoke.html">Basingstoke</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/farnborough.html">Farnborough</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lee-on-the-solent.html">Lee On The Solent</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/portsmouth.html">Portsmouth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/southampton-forest-hills.html">Southampton (Forest Hills)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/southampton-maybush.html">Southampton (Maybush)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/winchester.html">Winchester</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Herefordshire</h2>
-      <ul>
-        <li><a href="/test-centres/hereford.html">Hereford</a> — provisional loop</li>
-        <li><a href="/test-centres/ludlow.html">Ludlow</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/hereford.html">Hereford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/ludlow.html">Ludlow</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Hertfordshire</h2>
-      <ul>
-        <li><a href="/test-centres/bishops-stortford.html">Bishops Stortford</a> — provisional loop</li>
-        <li><a href="/test-centres/borehamwood-london.html">Borehamwood (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/letchworth.html">Letchworth</a> — provisional loop</li>
-        <li><a href="/test-centres/st-albans.html">St Albans</a> — provisional loop</li>
-        <li><a href="/test-centres/stevenage.html">Stevenage</a> — provisional loop</li>
-        <li><a href="/test-centres/watford.html">Watford</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bishops-stortford.html">Bishops Stortford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/borehamwood-london.html">Borehamwood (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/letchworth.html">Letchworth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/st-albans.html">St Albans</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/stevenage.html">Stevenage</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/watford.html">Watford</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Highlands</h2>
-      <ul>
-        <li><a href="/test-centres/alness.html">Alness</a> — provisional loop</li>
-        <li><a href="/test-centres/gairloch.html">Gairloch</a> — provisional loop</li>
-        <li><a href="/test-centres/grantown-on-spey.html">Grantown-On-Spey</a> — provisional loop</li>
-        <li><a href="/test-centres/isle-of-skye-portree.html">Isle of Skye (Portree)</a> — provisional loop</li>
-        <li><a href="/test-centres/kingussie.html">Kingussie</a> — provisional loop</li>
-        <li><a href="/test-centres/kyle-of-lochalsh.html">Kyle of Lochalsh</a> — provisional loop</li>
-        <li><a href="/test-centres/mallaig.html">Mallaig</a> — provisional loop</li>
-        <li><a href="/test-centres/ullapool.html">Ullapool</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/alness.html">Alness</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/gairloch.html">Gairloch</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/grantown-on-spey.html">Grantown-On-Spey</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/isle-of-skye-portree.html">Isle of Skye (Portree)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/kingussie.html">Kingussie</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/kyle-of-lochalsh.html">Kyle of Lochalsh</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/mallaig.html">Mallaig</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/ullapool.html">Ullapool</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-i">
 <h2>Inverness</h2>
-      <ul>
-        <li><a href="/test-centres/ballachulish.html">Ballachulish</a> — provisional loop</li>
-        <li><a href="/test-centres/fort-william.html">Fort William</a> — provisional loop</li>
-        <li><a href="/test-centres/inverness-seafield-road.html">Inverness (Seafield Road)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/ballachulish.html">Ballachulish</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/fort-william.html">Fort William</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/inverness-seafield-road.html">Inverness (Seafield Road)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Isle of Skye</h2>
-      <ul>
-        <li><a href="/test-centres/isle-of-skye-broadford.html">Isle of Skye (Broadford)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/isle-of-skye-broadford.html">Isle of Skye (Broadford)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Isle of Wight</h2>
-      <ul>
-        <li><a href="/test-centres/newport-isle-of-wight.html">Newport (Isle Of Wight)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/newport-isle-of-wight.html">Newport (Isle Of Wight)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-k">
 <h2>Kent</h2>
-      <ul>
-        <li><a href="/test-centres/ashford-kent.html">Ashford (Kent)</a> — provisional loop</li>
-        <li><a href="/test-centres/bromley-london.html">Bromley (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/canterbury.html">Canterbury</a> — provisional loop</li>
-        <li><a href="/test-centres/folkestone.html">Folkestone</a> — provisional loop</li>
-        <li><a href="/test-centres/gillingham.html">Gillingham</a> — provisional loop</li>
-        <li><a href="/test-centres/herne-bay.html">Herne Bay</a> — provisional loop</li>
-        <li><a href="/test-centres/maidstone.html">Maidstone</a> — provisional loop</li>
-        <li><a href="/test-centres/sevenoaks.html">Sevenoaks</a> — provisional loop</li>
-        <li><a href="/test-centres/tunbridge-wells.html">Tunbridge Wells</a> — provisional loop</li>
-        <li><a href="/test-centres/west-wickham-london.html">West Wickham (London)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/ashford-kent.html">Ashford (Kent)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bromley-london.html">Bromley (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/canterbury.html">Canterbury</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/folkestone.html">Folkestone</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/gillingham.html">Gillingham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/herne-bay.html">Herne Bay</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/maidstone.html">Maidstone</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sevenoaks.html">Sevenoaks</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/tunbridge-wells.html">Tunbridge Wells</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/west-wickham-london.html">West Wickham (London)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-l">
 <h2>Lanarkshire</h2>
-      <ul>
-        <li><a href="/test-centres/airdrie.html">Airdrie</a> — provisional loop</li>
-        <li><a href="/test-centres/east-kilbride.html">East Kilbride</a> — provisional loop</li>
-        <li><a href="/test-centres/hamilton.html">Hamilton</a> — provisional loop</li>
-        <li><a href="/test-centres/lanark.html">Lanark</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/airdrie.html">Airdrie</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/east-kilbride.html">East Kilbride</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hamilton.html">Hamilton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lanark.html">Lanark</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Lancashire</h2>
-      <ul>
-        <li><a href="/test-centres/atherton-manchester.html">Atherton (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/blackburn-with-darwen.html">Blackburn with Darwen</a> — provisional loop</li>
-        <li><a href="/test-centres/blackpool.html">Blackpool</a> — provisional loop</li>
-        <li><a href="/test-centres/bury-manchester.html">Bury (Manchester)</a> — provisional loop</li>
-        <li><a href="/test-centres/chorley.html">Chorley</a> — provisional loop</li>
-        <li><a href="/test-centres/heysham.html">Heysham</a> — provisional loop</li>
-        <li><a href="/test-centres/nelson.html">Nelson</a> — provisional loop</li>
-        <li><a href="/test-centres/preston.html">Preston</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/atherton-manchester.html">Atherton (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/blackburn-with-darwen.html">Blackburn with Darwen</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/blackpool.html">Blackpool</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bury-manchester.html">Bury (Manchester)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chorley.html">Chorley</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/heysham.html">Heysham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/nelson.html">Nelson</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/preston.html">Preston</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Leicestershire</h2>
-      <ul>
-        <li><a href="/test-centres/hinckley.html">Hinckley</a> — provisional loop</li>
-        <li><a href="/test-centres/leicester-cannock-street.html">Leicester (Cannock Street)</a> — provisional loop</li>
-        <li><a href="/test-centres/leicester-wigston.html">Leicester (Wigston)</a> — provisional loop</li>
-        <li><a href="/test-centres/loughborough.html">Loughborough</a> — provisional loop</li>
-        <li><a href="/test-centres/melton-mowbray.html">Melton Mowbray</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/hinckley.html">Hinckley</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/leicester-cannock-street.html">Leicester (Cannock Street)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/leicester-wigston.html">Leicester (Wigston)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/loughborough.html">Loughborough</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/melton-mowbray.html">Melton Mowbray</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Lincolnshire</h2>
-      <ul>
-        <li><a href="/test-centres/boston.html">Boston</a> — provisional loop</li>
-        <li><a href="/test-centres/grantham-somerby.html">Grantham (Somerby)</a> — provisional loop</li>
-        <li><a href="/test-centres/grimsby-coldwater.html">Grimsby Coldwater</a> — provisional loop</li>
-        <li><a href="/test-centres/lincoln.html">Lincoln</a> — provisional loop</li>
-        <li><a href="/test-centres/louth.html">Louth</a> — provisional loop</li>
-        <li><a href="/test-centres/scunthorpe.html">Scunthorpe</a> — provisional loop</li>
-        <li><a href="/test-centres/skegness.html">Skegness</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/boston.html">Boston</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/grantham-somerby.html">Grantham (Somerby)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/grimsby-coldwater.html">Grimsby Coldwater</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lincoln.html">Lincoln</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/louth.html">Louth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/scunthorpe.html">Scunthorpe</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/skegness.html">Skegness</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-m">
 <h2>Merseyside</h2>
-      <ul>
-        <li><a href="/test-centres/norris-green-liverpool.html">Norris Green (Liverpool)</a> — provisional loop</li>
-        <li><a href="/test-centres/southport-liverpool.html">Southport  (Liverpool)</a> — provisional loop</li>
-        <li><a href="/test-centres/speke-liverpool.html">Speke  (Liverpool)</a> — provisional loop</li>
-        <li><a href="/test-centres/st-helens-liverpool.html">St Helens  (Liverpool)</a> — provisional loop</li>
-        <li><a href="/test-centres/upton.html">Upton</a> — provisional loop</li>
-        <li><a href="/test-centres/wallasey.html">Wallasey</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/norris-green-liverpool.html">Norris Green (Liverpool)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/southport-liverpool.html">Southport  (Liverpool)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/speke-liverpool.html">Speke  (Liverpool)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/st-helens-liverpool.html">St Helens  (Liverpool)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/upton.html">Upton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/wallasey.html">Wallasey</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Mid Glamorgan</h2>
-      <ul>
-        <li><a href="/test-centres/bridgend.html">Bridgend</a> — provisional loop</li>
-        <li><a href="/test-centres/llantrisant.html">Llantrisant</a> — provisional loop</li>
-        <li><a href="/test-centres/merthyr-tydfil.html">Merthyr Tydfil</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bridgend.html">Bridgend</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/llantrisant.html">Llantrisant</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/merthyr-tydfil.html">Merthyr Tydfil</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Morayshire</h2>
-      <ul>
-        <li><a href="/test-centres/elgin.html">Elgin</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/elgin.html">Elgin</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-n">
 <h2>Norfolk</h2>
-      <ul>
-        <li><a href="/test-centres/kings-lynn.html">Kings Lynn</a> — provisional loop</li>
-        <li><a href="/test-centres/norwich-jupiter-road.html">Norwich (Jupiter Road)</a> — provisional loop</li>
-        <li><a href="/test-centres/norwich-peachman-way.html">Norwich (Peachman Way)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/kings-lynn.html">Kings Lynn</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/norwich-jupiter-road.html">Norwich (Jupiter Road)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/norwich-peachman-way.html">Norwich (Peachman Way)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>North Yorkshire</h2>
-      <ul>
-        <li><a href="/test-centres/bridlington.html">Bridlington</a> — provisional loop</li>
-        <li><a href="/test-centres/knaresborough.html">Knaresborough</a> — provisional loop</li>
-        <li><a href="/test-centres/malton.html">Malton</a> — provisional loop</li>
-        <li><a href="/test-centres/middlesbrough.html">Middlesbrough</a> — provisional loop</li>
-        <li><a href="/test-centres/northallerton.html">Northallerton</a> — provisional loop</li>
-        <li><a href="/test-centres/scarborough.html">Scarborough</a> — provisional loop</li>
-        <li><a href="/test-centres/skipton.html">Skipton</a> — provisional loop</li>
-        <li><a href="/test-centres/whitby.html">Whitby</a> — provisional loop</li>
-        <li><a href="/test-centres/york.html">York</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bridlington.html">Bridlington</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/knaresborough.html">Knaresborough</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/malton.html">Malton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/middlesbrough.html">Middlesbrough</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/northallerton.html">Northallerton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/scarborough.html">Scarborough</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/skipton.html">Skipton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/whitby.html">Whitby</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/york.html">York</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Northamptonshire</h2>
-      <ul>
-        <li><a href="/test-centres/kettering.html">Kettering</a> — provisional loop</li>
-        <li><a href="/test-centres/northampton.html">Northampton</a> — provisional loop</li>
-        <li><a href="/test-centres/wellingborough.html">Wellingborough</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/kettering.html">Kettering</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/northampton.html">Northampton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/wellingborough.html">Wellingborough</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Northumberland</h2>
-      <ul>
-        <li><a href="/test-centres/alnwick.html">Alnwick</a> — provisional loop</li>
-        <li><a href="/test-centres/berwick-on-tweed.html">Berwick-On-Tweed</a> — provisional loop</li>
-        <li><a href="/test-centres/blyth.html">Blyth</a> — provisional loop</li>
-        <li><a href="/test-centres/hexham.html">Hexham</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/alnwick.html">Alnwick</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/berwick-on-tweed.html">Berwick-On-Tweed</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/blyth.html">Blyth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/hexham.html">Hexham</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Nottinghamshire</h2>
-      <ul>
-        <li><a href="/test-centres/ashfield.html">Ashfield</a> — provisional loop</li>
-        <li><a href="/test-centres/nottingham-chilwell.html">Nottingham (Chilwell)</a> — provisional loop</li>
-        <li><a href="/test-centres/nottingham-colwick.html">Nottingham (Colwick )</a> — provisional loop</li>
-        <li><a href="/test-centres/watnall.html">Watnall</a> — provisional loop</li>
-        <li><a href="/test-centres/worksop.html">Worksop</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/ashfield.html">Ashfield</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/nottingham-chilwell.html">Nottingham (Chilwell)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/nottingham-colwick.html">Nottingham (Colwick )</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/watnall.html">Watnall</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/worksop.html">Worksop</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-o">
 <h2>Orkney</h2>
-      <ul>
-        <li><a href="/test-centres/orkney.html">Orkney</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/orkney.html">Orkney</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Oxfordshire</h2>
-      <ul>
-        <li><a href="/test-centres/banbury.html">Banbury</a> — provisional loop</li>
-        <li><a href="/test-centres/oxford-cowley.html">Oxford (Cowley)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/banbury.html">Banbury</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/oxford-cowley.html">Oxford (Cowley)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-p">
 <h2>Perth and Kinross</h2>
-      <ul>
-        <li><a href="/test-centres/aberfeldy.html">Aberfeldy</a> — provisional loop</li>
-        <li><a href="/test-centres/crieff.html">Crieff</a> — provisional loop</li>
-        <li><a href="/test-centres/perth-arran-road.html">Perth (Arran Road)</a> — provisional loop</li>
-        <li><a href="/test-centres/pitlochry.html">Pitlochry</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/aberfeldy.html">Aberfeldy</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/crieff.html">Crieff</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/perth-arran-road.html">Perth (Arran Road)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/pitlochry.html">Pitlochry</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Powys</h2>
-      <ul>
-        <li><a href="/test-centres/brecon.html">Brecon</a> — provisional loop</li>
-        <li><a href="/test-centres/newtown.html">Newtown</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/brecon.html">Brecon</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/newtown.html">Newtown</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-r">
 <h2>Renfrewshire</h2>
-      <ul>
-        <li><a href="/test-centres/greenock.html">Greenock</a> — provisional loop</li>
-        <li><a href="/test-centres/paisley.html">Paisley</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/greenock.html">Greenock</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/paisley.html">Paisley</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Roxburgh</h2>
-      <ul>
-        <li><a href="/test-centres/hawick.html">Hawick</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/hawick.html">Hawick</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-s">
 <h2>Shetland</h2>
-      <ul>
-        <li><a href="/test-centres/lerwick.html">Lerwick</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/lerwick.html">Lerwick</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Shropshire</h2>
-      <ul>
-        <li><a href="/test-centres/oswestry.html">Oswestry</a> — provisional loop</li>
-        <li><a href="/test-centres/shrewsbury.html">Shrewsbury</a> — provisional loop</li>
-        <li><a href="/test-centres/telford.html">Telford</a> — provisional loop</li>
-        <li><a href="/test-centres/whitchurch.html">Whitchurch</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/oswestry.html">Oswestry</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/shrewsbury.html">Shrewsbury</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/telford.html">Telford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/whitchurch.html">Whitchurch</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Somerset</h2>
-      <ul>
-        <li><a href="/test-centres/taunton.html">Taunton</a> — provisional loop</li>
-        <li><a href="/test-centres/weston-super-mare.html">Weston-super-Mare</a> — provisional loop</li>
-        <li><a href="/test-centres/yeovil.html">Yeovil</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/taunton.html">Taunton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/weston-super-mare.html">Weston-super-Mare</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/yeovil.html">Yeovil</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>South Glamorgan</h2>
-      <ul>
-        <li><a href="/test-centres/barry.html">Barry</a> — provisional loop</li>
-        <li><a href="/test-centres/cardiff-llanishen.html">Cardiff (Llanishen)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/barry.html">Barry</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/cardiff-llanishen.html">Cardiff (Llanishen)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>South Yorkshire</h2>
-      <ul>
-        <li><a href="/test-centres/barnsley.html">Barnsley</a> — provisional loop</li>
-        <li><a href="/test-centres/doncaster.html">Doncaster</a> — provisional loop</li>
-        <li><a href="/test-centres/rotherham.html">Rotherham</a> — provisional loop</li>
-        <li><a href="/test-centres/sheffield-handsworth.html">Sheffield (Handsworth)</a> — provisional loop</li>
-        <li><a href="/test-centres/sheffield-middlewood-road.html">Sheffield (Middlewood Road)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/barnsley.html">Barnsley</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/doncaster.html">Doncaster</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/rotherham.html">Rotherham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sheffield-handsworth.html">Sheffield (Handsworth)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sheffield-middlewood-road.html">Sheffield (Middlewood Road)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Staffordshire</h2>
-      <ul>
-        <li><a href="/test-centres/burton-on-trent.html">Burton on Trent</a> — provisional loop</li>
-        <li><a href="/test-centres/lichfield.html">Lichfield</a> — hand-picked loops</li>
-        <li><a href="/test-centres/stafford.html">Stafford</a> — provisional loop</li>
-        <li><a href="/test-centres/stoke-on-trent-cobridge.html">Stoke on Trent (Cobridge)</a> — provisional loop</li>
-        <li><a href="/test-centres/stoke-on-trent-newcastle-under-lyme.html">Stoke on Trent (Newcastle under Lyme)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/burton-on-trent.html">Burton on Trent</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/lichfield.html">Lichfield</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/stafford.html">Stafford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/stoke-on-trent-cobridge.html">Stoke on Trent (Cobridge)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/stoke-on-trent-newcastle-under-lyme.html">Stoke on Trent (Newcastle under Lyme)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Stirling and Falkirk</h2>
-      <ul>
-        <li><a href="/test-centres/stirling.html">Stirling</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/stirling.html">Stirling</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Stirlingshire</h2>
-      <ul>
-        <li><a href="/test-centres/grangemouth.html">Grangemouth</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/grangemouth.html">Grangemouth</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Suffolk</h2>
-      <ul>
-        <li><a href="/test-centres/bury-st-edmunds.html">Bury St Edmunds</a> — provisional loop</li>
-        <li><a href="/test-centres/ipswich.html">Ipswich</a> — provisional loop</li>
-        <li><a href="/test-centres/lowestoft-mobbs-way.html">Lowestoft(Mobbs Way)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bury-st-edmunds.html">Bury St Edmunds</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/ipswich.html">Ipswich</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lowestoft-mobbs-way.html">Lowestoft(Mobbs Way)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Surrey</h2>
-      <ul>
-        <li><a href="/test-centres/chertsey-london.html">Chertsey (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/guildford.html">Guildford</a> — provisional loop</li>
-        <li><a href="/test-centres/mitcham-london.html">Mitcham (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/morden-london.html">Morden (London)</a> — provisional loop</li>
-        <li><a href="/test-centres/redhill-aerodrome.html">Redhill Aerodrome</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/chertsey-london.html">Chertsey (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/guildford.html">Guildford</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/mitcham-london.html">Mitcham (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/morden-london.html">Morden (London)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/redhill-aerodrome.html">Redhill Aerodrome</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Sutherland</h2>
-      <ul>
-        <li><a href="/test-centres/golspie.html">Golspie</a> — provisional loop</li>
-        <li><a href="/test-centres/lairg.html">Lairg</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/golspie.html">Golspie</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lairg.html">Lairg</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-t">
 <h2>Tweeddale</h2>
-      <ul>
-        <li><a href="/test-centres/peebles.html">Peebles</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/peebles.html">Peebles</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Tyne and Wear</h2>
-      <ul>
-        <li><a href="/test-centres/elswick.html">Elswick</a> — provisional loop</li>
-        <li><a href="/test-centres/gateshead.html">Gateshead</a> — provisional loop</li>
-        <li><a href="/test-centres/gosforth.html">Gosforth</a> — provisional loop</li>
-        <li><a href="/test-centres/south-shields.html">South Shields</a> — provisional loop</li>
-        <li><a href="/test-centres/sunderland.html">Sunderland</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/elswick.html">Elswick</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/gateshead.html">Gateshead</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/gosforth.html">Gosforth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/south-shields.html">South Shields</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/sunderland.html">Sunderland</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county" id="az-w">
 <h2>Warwickshire</h2>
-      <ul>
-        <li><a href="/test-centres/nuneaton.html">Nuneaton</a> — provisional loop</li>
-        <li><a href="/test-centres/rugby.html">Rugby</a> — provisional loop</li>
-        <li><a href="/test-centres/warwick.html">Warwick</a> — hand-picked loops</li>
-        <li><a href="/test-centres/warwick-wedgenock-house.html">Warwick (Wedgenock House)</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/nuneaton.html">Nuneaton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/rugby.html">Rugby</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/warwick.html">Warwick</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/warwick-wedgenock-house.html">Warwick (Wedgenock House)</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>West Glamorgan</h2>
-      <ul>
-        <li><a href="/test-centres/swansea.html">Swansea</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/swansea.html">Swansea</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>West Lothian</h2>
-      <ul>
-        <li><a href="/test-centres/livingston.html">Livingston</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/livingston.html">Livingston</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>West Midlands</h2>
-      <ul>
-        <li><a href="/test-centres/garretts-green.html">Birmingham (Garretts Green)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/kings-heath.html">Birmingham (Kings Heath)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/kingstanding.html">Birmingham (Kingstanding)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/shirley.html">Birmingham (Shirley)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/south-yardley.html">Birmingham (South Yardley)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/coventry.html">Coventry</a> — hand-picked loops</li>
-        <li><a href="/test-centres/dudley.html">Dudley</a> — provisional loop</li>
-        <li><a href="/test-centres/featherstone.html">Featherstone</a> — provisional loop</li>
-        <li><a href="/test-centres/featherstone.html">Featherstone (Wolverhampton)</a> — hand-picked loops</li>
-        <li><a href="/test-centres/sutton-coldfield.html">Sutton Coldfield</a> — hand-picked loops</li>
-        <li><a href="/test-centres/wednesbury.html">Wednesbury</a> — hand-picked loops</li>
-        <li><a href="/test-centres/wolverhampton.html">Wolverhampton</a> — hand-picked loops</li>
-      </ul>
+<ul>
+<li class="picked"><a href="/test-centres/garretts-green.html">Birmingham (Garretts Green)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/kings-heath.html">Birmingham (Kings Heath)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/kingstanding.html">Birmingham (Kingstanding)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/shirley.html">Birmingham (Shirley)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/south-yardley.html">Birmingham (South Yardley)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/coventry.html">Coventry</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/dudley.html">Dudley</a> <span class="tag">provisional loop</span></li>
+<li class="picked"><a href="/test-centres/featherstone.html">Featherstone (Wolverhampton)</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/sutton-coldfield.html">Sutton Coldfield</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/wednesbury.html">Wednesbury</a> <span class="tag">hand-picked loops</span></li>
+<li class="picked"><a href="/test-centres/wolverhampton.html">Wolverhampton</a> <span class="tag">hand-picked loops</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>West Sussex</h2>
-      <ul>
-        <li><a href="/test-centres/burgess-hill.html">Burgess Hill</a> — provisional loop</li>
-        <li><a href="/test-centres/chichester.html">Chichester</a> — provisional loop</li>
-        <li><a href="/test-centres/crawley.html">Crawley</a> — provisional loop</li>
-        <li><a href="/test-centres/lancing.html">Lancing</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/burgess-hill.html">Burgess Hill</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/chichester.html">Chichester</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/crawley.html">Crawley</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/lancing.html">Lancing</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>West Yorkshire</h2>
-      <ul>
-        <li><a href="/test-centres/bradford-heaton.html">Bradford (Heaton)</a> — provisional loop</li>
-        <li><a href="/test-centres/bradford-thornbury.html">Bradford (Thornbury)</a> — provisional loop</li>
-        <li><a href="/test-centres/halifax.html">Halifax</a> — provisional loop</li>
-        <li><a href="/test-centres/heckmondwike.html">Heckmondwike</a> — provisional loop</li>
-        <li><a href="/test-centres/horsforth.html">Horsforth</a> — provisional loop</li>
-        <li><a href="/test-centres/huddersfield.html">Huddersfield</a> — provisional loop</li>
-        <li><a href="/test-centres/leeds.html">Leeds</a> — provisional loop</li>
-        <li><a href="/test-centres/pontefract.html">Pontefract</a> — provisional loop</li>
-        <li><a href="/test-centres/steeton.html">Steeton</a> — provisional loop</li>
-        <li><a href="/test-centres/wakefield.html">Wakefield</a> — provisional loop</li>
-        <li><a href="/test-centres/walton-lgv.html">Walton LGV</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/bradford-heaton.html">Bradford (Heaton)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/bradford-thornbury.html">Bradford (Thornbury)</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/halifax.html">Halifax</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/heckmondwike.html">Heckmondwike</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/horsforth.html">Horsforth</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/huddersfield.html">Huddersfield</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/leeds.html">Leeds</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/pontefract.html">Pontefract</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/steeton.html">Steeton</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/wakefield.html">Wakefield</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/walton-lgv.html">Walton LGV</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Western Isles</h2>
-      <ul>
-        <li><a href="/test-centres/barra.html">Barra</a> — provisional loop</li>
-        <li><a href="/test-centres/benbecula-island.html">Benbecula Island</a> — provisional loop</li>
-        <li><a href="/test-centres/south-uist.html">South Uist</a> — provisional loop</li>
-        <li><a href="/test-centres/stornoway.html">Stornoway</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/barra.html">Barra</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/benbecula-island.html">Benbecula Island</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/south-uist.html">South Uist</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/stornoway.html">Stornoway</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Wiltshire</h2>
-      <ul>
-        <li><a href="/test-centres/chippenham.html">Chippenham</a> — provisional loop</li>
-        <li><a href="/test-centres/salisbury.html">Salisbury</a> — provisional loop</li>
-        <li><a href="/test-centres/swindon.html">Swindon</a> — provisional loop</li>
-        <li><a href="/test-centres/trowbridge.html">Trowbridge</a> — provisional loop</li>
-        <li><a href="/test-centres/westbury.html">Westbury</a> — provisional loop</li>
-      </ul>
+<ul>
+<li><a href="/test-centres/chippenham.html">Chippenham</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/salisbury.html">Salisbury</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/swindon.html">Swindon</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/trowbridge.html">Trowbridge</a> <span class="tag">provisional loop</span></li>
+<li><a href="/test-centres/westbury.html">Westbury</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+<section class="county">
 <h2>Worcestershire</h2>
-      <ul>
-        <li><a href="/test-centres/redditch.html">Redditch</a> — hand-picked loops</li>
-        <li><a href="/test-centres/worcester.html">Worcester</a> — provisional loop</li>
-      </ul>
-
-<p><a class="btn-play" data-cta="centres-index" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+<ul>
+<li class="picked"><a href="/test-centres/redditch.html">Redditch</a> <span class="tag">hand-picked loops</span></li>
+<li><a href="/test-centres/worcester.html">Worcester</a> <span class="tag">provisional loop</span></li>
+</ul>
+</section>
+</div>
+<p class="cta-row"><a class="btn-play" data-cta="centres-index" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
   <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
 </a></p>
-
-<p><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
-
-</article>
+<p class="fineprint"><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
 </div>
+</article>
 </main>
 
 <footer class="footer">
@@ -697,7 +901,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>
@@ -707,7 +911,7 @@ document.documentElement.classList.remove('no-js');
           <li><a href="/terms.html">Terms of Service</a></li>
           <li><a href="/delete-account.html">Delete your account</a></li>
           <li><a href="/support.html">Support</a></li>
-          <li><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
+          <li class="js-only"><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
         </ul>
       </div>
 

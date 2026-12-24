@@ -26,6 +26,9 @@ import math
 import re
 from pathlib import Path
 
+import build_centre_pages
+import restyle_pages
+
 REPO = Path(__file__).resolve().parent.parent
 ALL_CENTRES = Path(r"C:\Users\s\dev\dts-main\assets\data\all_centres.json")
 DVSA_CSV = Path(r"C:\Users\s\dev\dvsa-feed\practical-2026-09-19.csv")
@@ -41,12 +44,15 @@ FOOTER_LINE = (
     "Not affiliated with, or endorsed by, the DVSA."
 )
 
-HEAD_TEMPLATE = (REPO / "test-centres" / "coventry.html").read_text(encoding="utf-8")
-# Split the coventry.html page into head/body/tail wrapper so we can drop in new <article> content
-_HEAD, _REST = HEAD_TEMPLATE.split("<article class=\"prose\">\n", 1)
-_ARTICLE_BODY, _TAIL = _REST.split("\n</article>", 1)
-WRAP_HEAD = _HEAD + "<article class=\"prose\">\n"
-WRAP_TAIL = "\n</article>" + _TAIL
+# The plain page wrapper; restyle_pages.py gives every page the shared design.
+_HEAD, _TAIL = (
+    build_centre_pages.HEAD_TEMPLATE.replace("{base}", BASE_URL)
+    .replace("{play}", PLAY_URL)
+    .replace("{{", "{")
+    .replace("}}", "}")
+    .split("{body}")
+)
+WRAP_HEAD, WRAP_TAIL = _HEAD, _TAIL
 
 
 def haversine_miles(lat1, lng1, lat2, lng2):
@@ -144,7 +150,6 @@ def region_for(county):
 def update_index(featured_entries, generated_centres):
     """Rewrite test-centres/index.html to list every centre, grouped by region."""
     idx_path = OUT_DIR / "index.html"
-    text = idx_path.read_text(encoding="utf-8")
 
     by_area: dict[str, list[tuple[str, str, str]]] = {}
     for area, slug, label, count in featured_entries:
@@ -161,32 +166,26 @@ def update_index(featured_entries, generated_centres):
         )
         sections.append(f"<h2>{html.escape(area)}</h2>\n      <ul>\n{lis}\n      </ul>")
 
-    total_centres = sum(len(v) for v in by_area.values())
-
-    new_h1_p = (
+    intro = (
         "<h1>Driving test centres — practice routes</h1>\n"
         "<p>The test-centre list covers Great Britain. "
         "Pick yours in the app and build a provisional practice loop from wherever you are; the featured centres below "
         "have hand-picked loops. All loops are provisional practice routes.</p>"
     )
-
-    # Replace the old <h1>...</h1><p>...</p> intro
-    text = re.sub(
-        r"<h1>Driving test centres.*?</p>",
-        new_h1_p,
-        text,
-        count=1,
-        flags=re.S,
+    button = (
+        f'<p><a class="btn-play" data-cta="centres-index" href="{PLAY_URL}" target="_blank" rel="noopener">\n'
+        '  <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">\n'
+        "</a></p>"
     )
-    # Replace everything between the intro paragraph and the Play button paragraph with new sections
-    text = re.sub(
-        r"(</p>\n)\n<h2>.*?(?=\n<p><a class=\"btn-play\")",
-        r"\1\n" + "\n".join(sections) + "\n",
-        text,
-        count=1,
-        flags=re.S,
-    )
-    idx_path.write_text(text, encoding="utf-8")
+    body = "\n\n".join([intro, "\n".join(sections), button, f"<p><em>{FOOTER_LINE}</em></p>"])
+    title = "Test centres – Driving Test Simulator"
+    description = "Every test centre in the Driving Test Simulator list, grouped by area. Free on Android."
+    head = make_head(title, description, f"{BASE_URL}/test-centres/")
+    # keep the committed title and description if the index already exists
+    if idx_path.exists():
+        old = idx_path.read_text(encoding="utf-8")
+        head = old.split("<body", 1)[0] + "<body" + head.split("<body", 1)[1]
+    idx_path.write_text(head + body + WRAP_TAIL, encoding="utf-8")
 
 
 def update_sitemap(new_slugs):
@@ -251,7 +250,9 @@ def main():
         generated.append(c)
 
     update_index(FEATURED, all_centres)
-    update_sitemap([c["id"] for c in generated])
+    featured = {slug for _, slug, _, _ in FEATURED}
+    update_sitemap([c["id"] for c in all_centres if c["id"] not in featured])
+    restyle_pages.main([])
 
     print(f"Generated {len(generated)} new centre pages (skipped {len(all_centres) - len(generated)} already existing).")
     print(f"Total centre pages on disk: {len(list(OUT_DIR.glob('*.html'))) - 1}")

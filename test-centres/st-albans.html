@@ -33,14 +33,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-centre">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -58,7 +59,7 @@ document.documentElement.classList.remove('no-js');
         <li><a href="/#instructors">Instructors</a></li>
         <li><a href="/#how">How it works</a></li>
         <li><a href="/#faq">FAQ</a></li>
-        <li><a href="/test-centres/">Test centres</a></li>
+        <li><a href="/test-centres/" aria-current="true">Test centres</a></li>
       </ul>
     </nav>
 
@@ -72,32 +73,50 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
+<article class="centre">
+<div class="pagehead">
 <div class="wrap">
-<article class="prose">
+<div class="sign board">
 <h1>Practise for your test at St Albans</h1>
 <p>Driving Test Simulator covers St Albans driving test centre in St Albans (AL1 3JX). Pick it in the app, then build a provisional practice loop from wherever you are, from map data — not the DVSA&#x27;s own test routes. All loops are provisional practice routes. Drive it with a supervising, licensed driver, following turn-by-turn directions, and log faults on a DL25-style sheet.</p>
-
+</div>
+<div class="board-phone">
+<div class="phone">
+<picture>
+<source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-640.webp 640w, /assets/img/shots/fault-marking-960.webp 960w" sizes="200px">
+<img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" decoding="async" alt="The app’s DL25-style practice marking sheet: a timer, a fault search box and rows of driving, serious and dangerous fault buttons.">
+</picture>
+</div>
+</div>
+</div>
+<div class="roadside" aria-hidden="true"><span class="road"></span></div>
+</div>
+<div class="wrap centre-grid">
+<div class="centre-main">
 <h2>What you can practise here</h2>
-<ul>
-  <li>The junctions and roundabouts on the roads around the centre</li>
-  <li>Manoeuvres: parallel park, bay park, pull up on the right</li>
-  <li>Show me / Tell me questions</li>
+<ul class="ruled">
+<li>The junctions and roundabouts on the roads around the centre</li>
+<li>Manoeuvres: parallel park, bay park, pull up on the right</li>
+<li>Show me / Tell me questions</li>
 </ul>
-
-<h2>Nearest other centres</h2>
-      <ul>
-        <li><a href="/test-centres/watford.html">Watford</a> — 6.1 miles</li>
-        <li><a href="/test-centres/borehamwood-london.html">Borehamwood (London)</a> — 8.2 miles</li>
-        <li><a href="/test-centres/luton.html">Luton</a> — 9.4 miles</li>
-      </ul>
-
-<p><a class="btn-play" data-cta="centre" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+<p class="cta-row"><a class="btn-play" data-cta="centre" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
   <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
 </a></p>
-
-<p><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
-</article>
 </div>
+<aside class="centre-side" aria-labelledby="near-h">
+<div class="sign dirsign">
+<h2 id="near-h">Nearest other centres</h2>
+<ul>
+<li><a href="/test-centres/watford.html"><span>Watford</span> <span class="miles tnum">6.1 miles</span></a></li>
+<li><a href="/test-centres/borehamwood-london.html"><span>Borehamwood (London)</span> <span class="miles tnum">8.2 miles</span></a></li>
+<li><a href="/test-centres/luton.html"><span>Luton</span> <span class="miles tnum">9.4 miles</span></a></li>
+</ul>
+</div>
+<p class="note">Distances are straight-line.</p>
+</aside>
+<p class="fineprint"><em>Practice loops are provisional and not the routes examiners use. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</em></p>
+</div>
+</article>
 </main>
 
 <footer class="footer">
@@ -110,7 +129,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>
@@ -120,7 +139,7 @@ document.documentElement.classList.remove('no-js');
           <li><a href="/terms.html">Terms of Service</a></li>
           <li><a href="/delete-account.html">Delete your account</a></li>
           <li><a href="/support.html">Support</a></li>
-          <li><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
+          <li class="js-only"><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
         </ul>
       </div>
 

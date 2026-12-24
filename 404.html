@@ -19,14 +19,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-404">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -58,19 +59,26 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
-  <section class="wrap error-page" aria-labelledby="e-h">
-    <div>
-      <p class="error-code" aria-hidden="true">404</p>
-      <h1 id="e-h">That road doesn't go anywhere.</h1>
-      <p>The page you were after isn't here — it may have moved, or the link may have a typo in it. Everything still works from the home page.</p>
-      <div class="cta-row">
-        <a class="btn" href="/">Back to the home page</a>
-        <a class="btn-play" data-cta="404" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+<section class="wrap lost" aria-labelledby="e-h">
+<div class="sign deadsign">
+<svg class="deadend" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+<path class="stem" d="M120 214V70"/>
+<path class="bar" d="M62 58H178"/>
+<path class="way" pathLength="1" d="M120 214V92"/>
+</svg>
+</div>
+<div class="lost-text">
+<p class="error-code tnum" aria-hidden="true">404</p>
+<h1 id="e-h">That road doesn't go anywhere.</h1>
+<p>The page you were after isn't here — it may have moved, or the link may have a typo in it. Everything still works from the home page.</p>
+<div class="cta-row">
+<a class="btn" href="/">Back to the home page</a>
+<a class="btn-play" data-cta="404" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
           <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
         </a>
-      </div>
-    </div>
-  </section>
+</div>
+</div>
+</section>
 </main>
 
 <footer class="footer">
@@ -83,7 +91,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>
@@ -93,7 +101,7 @@ document.documentElement.classList.remove('no-js');
           <li><a href="/terms.html">Terms of Service</a></li>
           <li><a href="/delete-account.html">Delete your account</a></li>
           <li><a href="/support.html">Support</a></li>
-          <li><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
+          <li class="js-only"><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
         </ul>
       </div>
 

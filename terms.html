@@ -33,14 +33,15 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1D70B8">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;700&amp;display=swap">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
-<body>
+<body class="page page-terms">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -72,12 +73,17 @@ document.documentElement.classList.remove('no-js');
 </header>
 
 <main id="main">
+<article class="prose doc">
+<div class="pagehead">
 <div class="wrap">
-<article class="prose">
-
+<div class="sign board">
 <h1>Terms of Service</h1>
 <p><em class="updated">Last updated: 8 August 2026</em></p>
-
+</div>
+</div>
+<div class="roadside" aria-hidden="true"><span class="road"></span></div>
+</div>
+<div class="wrap doc-column">
 <div class="notice"><strong>Draft, pending a solicitor's review before this is relied on for anything beyond ordinary use.</strong> The content is genuine and intended to be accurate, but has not yet had a formal legal check-through — the same standing caveat this project's privacy policy carried before it went live.</div>
 
 <h2>Who we are</h2>
@@ -118,9 +124,8 @@ document.documentElement.classList.remove('no-js');
 
 <h2>Contact</h2>
 <p>info@rds-hub-ltd.co.uk</p>
-
-</article>
 </div>
+</article>
 </main>
 
 <footer class="footer">
@@ -133,7 +138,7 @@ document.documentElement.classList.remove('no-js');
           </span>
           Driving Test<br>Simulator
         </span>
-        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results, and we are not affiliated with or endorsed by the DVSA.</p>
+        <p class="foot-blurb">A training aid for learner drivers and instructors. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
       </div>
 
       <div>
@@ -143,7 +148,7 @@ document.documentElement.classList.remove('no-js');
           <li><a href="/terms.html">Terms of Service</a></li>
           <li><a href="/delete-account.html">Delete your account</a></li>
           <li><a href="/support.html">Support</a></li>
-          <li><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
+          <li class="js-only"><button type="button" class="linklike" data-consent-settings>Cookie settings</button></li>
         </ul>
       </div>
 
