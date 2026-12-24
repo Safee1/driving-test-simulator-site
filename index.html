@@ -36,11 +36,13 @@ document.documentElement.classList.remove('no-js');
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0B2E59">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101316" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
 
 <script type="application/ld+json">
 {
@@ -87,7 +89,9 @@ document.documentElement.classList.remove('no-js');
 }
 </script>
 </head>
-<body>
+<body class="home">
+<!-- One car, drawn once. Seen from above, nose to the right. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="car" viewBox="0 0 104 54"><path fill="#0A0D10" d="M16 2h14v50H16zM74 2h14v50H74z"/><path fill="#E09A00" d="M66 0h6l3 6H64zM66 54h6l3-6H64z"/><path fill="#FFB81C" d="M12 5h72c12 0 18 9 18 22s-6 22-18 22H12C5 49 2 40 2 27S5 5 12 5z"/><path fill="#15191D" d="M60 9c9 1 15 2 18 4 2 9 2 19 0 28-3 2-9 3-18 4 3-12 3-24 0-36zM24 11c-5 0-8 1-10 3-1 8-1 18 0 26 2 2 5 3 10 3-2-11-2-21 0-32zM28 8h26l-3 3H29zM28 46h26l-3-3H29z"/><path fill="#FFC94F" d="M27 13h30c2 9 2 19 0 28H27c-2-9-2-19 0-28z"/><path fill="#fff" d="M34 19h16v16H34z"/><path fill="#FFF6D8" d="M94 9c4 2 6 6 7 10l-6-1zM94 45c4-2 6-6 7-10l-6 1z"/><path fill="#B3261E" d="M3 13l3-5v9H3zM3 41l3 5v-9H3z"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -120,217 +124,301 @@ document.documentElement.classList.remove('no-js');
 
 <main id="main">
 
-  <!-- ================= Hero ================= -->
+  <!-- ================= Hero: the map sign ================= -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-h">Your driving test, rehearsed.</h1>
-          <p class="hero-sub">Drive provisional practice loops around test centres with spoken sat-nav, then get marked on a sheet with <span class="nb">DL25-style</span> fault categories. See what to work on next, while there’s still time to practise it.</p>
-
-          <div class="cta-row">
-            <a class="btn-play" data-cta="hero" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
-              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-            </a>
-            <a class="btn btn--ghost" href="#how">See how it works</a>
+    <!-- art:scene --><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<path class="sc-stars" d="M483 165h0M211 379h0M811 255h0M317 56h0M136 20h0M822 291h0M592 40h0M454 276h0M1099 194h0M566 98h0M217 144h0M439 23h0M1312 143h0M556 109h0M337 168h0M593 331h0M1498 200h0M177 320h0M691 353h0M794 269h0M509 101h0M506 252h0M573 55h0M1121 163h0M14 159h0M1172 370h0M638 270h0M399 221h0M867 316h0M590 230h0M924 92h0M477 166h0M531 32h0M166 33h0M947 330h0M574 275h0M1094 341h0M965 368h0M702 84h0M1379 110h0M136 221h0M415 335h0M1295 235h0M565 104h0M728 233h0M1529 311h0"/>
+<g class="sc-far"><path d="M-80 600V470C90 392 210 396 360 452S640 500 800 474 1090 372 1270 398 1530 470 1680 440V600z"/></g>
+<g class="sc-mid"><path d="M-80 620V540C80 486 260 476 430 520S700 560 860 548 1180 470 1340 480 1560 520 1680 500V620z"/><path class="sc-field" d="M1010 556C1130 500 1240 482 1340 486L1290 560zM120 560C160 516 250 494 330 502L420 560z"/></g>
+<path class="sc-hedge" d="M-60 576V558q18.7-11.9 37.5 0q17.1-10.6 34.2 0q20.8-15.4 41.5 0q15.6-12.6 31.3 0q9.8-13 19.7 0q18.1-15.9 36.1 0q20.5-8.8 41 0q14.4-12.7 28.8 0q9.3-10.6 18.6 0q11.4-7.2 22.7 0q9.8-13.7 19.7 0q10.8-8.5 21.6 0q14.5-14.7 28.9 0q10.1-10.5 20.3 0q16.7-14.8 33.4 0q20.5-14.6 40.9 0q12.9-10.2 25.8 0q14-14.8 28 0q22.4-7.5 44.8 0q11.5-8.3 22.9 0q12.3-10.8 24.5 0q17.2-8.6 34.5 0q9.1-10.2 18.1 0q14.2-11.7 28.3 0q22.3-12.9 44.7 0q16.2-12.2 32.4 0V576zM-62.6 569v-21.1h5.3v21.1zM-82.2 536.3a15.8 15.8 0 0 1 11.6-15.8a13.7 13.7 0 0 1 22.2 0a15.8 15.8 0 0 1 10.6 16.9a11.6 11.6 0 0 1-10.6 15.8h-24.3a11.6 11.6 0 0 1-9.5-16.9zM-41.2 569q-3.9-45.6 10.4-74.8q14.3 29.3 10.4 74.8zM20.8 569q-2.2-25.3 5.8-41.6q8 16.3 5.8 41.6zM79.5 569v-18.8h4.7v18.8zM62.2 539.9a14.1 14.1 0 0 1 10.3-14.1a12.2 12.2 0 0 1 19.7 0a14.1 14.1 0 0 1 9.4 15a10.3 10.3 0 0 1-9.4 14.1h-21.6a10.3 10.3 0 0 1-8.5-15zM142.8 569q-5-58.7 13.4-96.4q18.4 37.7 13.4 96.4zM235.1 569v-27.1h6.8v27.1zM210 527a20.3 20.3 0 0 1 14.9-20.3a17.6 17.6 0 0 1 28.4 0a20.3 20.3 0 0 1 13.5 21.7a14.9 14.9 0 0 1-13.5 20.3h-31.2a14.9 14.9 0 0 1-12.2-21.7zM294.1 569q-2.3-26.3 6-43.3q8.3 16.9 6 43.3zM335.2 569v-23.5h5.9v23.5zM313.5 532.5a17.6 17.6 0 0 1 12.9-17.6a15.3 15.3 0 0 1 24.7 0a17.6 17.6 0 0 1 11.8 18.8a12.9 12.9 0 0 1-11.8 17.6h-27a12.9 12.9 0 0 1-10.6-18.8zM437.8 569v-19.3h4.8v19.3zM420 539.1a14.4 14.4 0 0 1 10.6-14.4a12.5 12.5 0 0 1 20.2 0a14.4 14.4 0 0 1 9.6 15.4a10.6 10.6 0 0 1-9.6 14.4h-22.2a10.6 10.6 0 0 1-8.7-15.4zM492 569v-30.5h7.6v30.5zM463.8 521.7a22.9 22.9 0 0 1 16.8-22.9a19.8 19.8 0 0 1 32 0a22.9 22.9 0 0 1 15.3 24.4a16.8 16.8 0 0 1-15.3 22.9h-35.1a16.8 16.8 0 0 1-13.7-24.4zM573.4 569v-24.9h6.2v24.9zM550.3 530.3a18.7 18.7 0 0 1 13.7-18.7a16.2 16.2 0 0 1 26.2 0a18.7 18.7 0 0 1 12.5 20a13.7 13.7 0 0 1-12.5 18.7h-28.7a13.7 13.7 0 0 1-11.2-20zM910 576V558q16.3-8.2 32.5 0q15-9.9 30 0q19.8-7 39.6 0q16.7-7.8 33.4 0q18.7-6.4 37.5 0q12.9-9.4 25.7 0q17.9-6.5 35.8 0q15.4-8.1 30.9 0q12.9-10.8 25.9 0q22.4-10.8 44.8 0q22.4-7.7 44.8 0q21.9-9.6 43.9 0q11.6-13.5 23.3 0q21.8-6.1 43.5 0q12.8-13.7 25.5 0q13.8-8.4 27.6 0q9.1-6.4 18.2 0q17.7-15.8 35.3 0q23-11 46 0q9.3-9.2 18.7 0q20-14.3 40 0q18-8.3 35.9 0q16.4-10.8 32.8 0V576zM906.9 569v-24.6h6.2v24.6zM884.2 530.9a18.5 18.5 0 0 1 13.5-18.5a16 16 0 0 1 25.8 0a18.5 18.5 0 0 1 12.3 19.7a13.5 13.5 0 0 1-12.3 18.5h-28.3a13.5 13.5 0 0 1-11.1-19.7zM945.6 569v-13.9h3.5v13.9zM932.8 547.5a10.4 10.4 0 0 1 7.6-10.4a9 9 0 0 1 14.5 0a10.4 10.4 0 0 1 6.9 11.1a7.6 7.6 0 0 1-6.9 10.4h-15.9a7.6 7.6 0 0 1-6.2-11.1zM982 569v-29.6h7.4v29.6zM954.6 523.1a22.2 22.2 0 0 1 16.3-22.2a19.3 19.3 0 0 1 31.1 0a22.2 22.2 0 0 1 14.8 23.7a16.3 16.3 0 0 1-14.8 22.2h-34.1a16.3 16.3 0 0 1-13.3-23.7zM1052.7 569q-2.5-29.7 6.8-48.8q9.3 19.1 6.8 48.8zM1126.6 569v-29.5h7.4v29.5zM1099.3 523.2a22.2 22.2 0 0 1 16.2-22.2a19.2 19.2 0 0 1 31 0a22.2 22.2 0 0 1 14.8 23.6a16.2 16.2 0 0 1-14.8 22.2h-34a16.2 16.2 0 0 1-13.3-23.6zM1212.1 569v-14h3.5v14zM1199.1 547.3a10.5 10.5 0 0 1 7.7-10.5a9.1 9.1 0 0 1 14.7 0a10.5 10.5 0 0 1 7 11.2a7.7 7.7 0 0 1-7 10.5h-16.1a7.7 7.7 0 0 1-6.3-11.2zM1285.9 569q-2.4-28.4 6.5-46.6q8.9 18.2 6.5 46.6zM1318.6 569v-28h7v28zM1292.7 525.6a21 21 0 0 1 15.4-21a18.2 18.2 0 0 1 29.4 0a21 21 0 0 1 14 22.4a15.4 15.4 0 0 1-14 21h-32.2a15.4 15.4 0 0 1-12.6-22.4zM1392.1 569v-23.3h5.8v23.3zM1370.5 532.9a17.5 17.5 0 0 1 12.8-17.5a15.2 15.2 0 0 1 24.5 0a17.5 17.5 0 0 1 11.7 18.7a12.8 12.8 0 0 1-11.7 17.5h-26.8a12.8 12.8 0 0 1-10.5-18.7zM1480.2 569v-36.3h9.1v36.3zM1446.7 512.8a27.2 27.2 0 0 1 19.9-27.2a23.6 23.6 0 0 1 38.1 0a27.2 27.2 0 0 1 18.1 29a19.9 19.9 0 0 1-18.1 27.2h-41.7a19.9 19.9 0 0 1-16.3-29zM1542.9 569q-4.4-51.8 11.8-85.1q16.3 33.3 11.8 85.1zM1602.1 569v-22h5.5v22zM1581.7 534.9a16.5 16.5 0 0 1 12.1-16.5a14.3 14.3 0 0 1 23.1 0a16.5 16.5 0 0 1 11 17.6a12.1 12.1 0 0 1-11 16.5h-25.3a12.1 12.1 0 0 1-9.9-17.6z"/>
+<path class="sc-verge" d="M-80 566H1680V920H-80z"/>
+<g class="sc-ground" transform="translate(800 558)">
+<path class="sc-road" d="M-6 0H6L640 350H-640z"/>
+<path class="sc-beam" d="M-4 6H4L420 350H-420z"/>
+<path class="sc-edge" d="M-5.4 0H-5L-566 350H-588zM5 0H5.4L588 350H566z"/>
+<g class="sc-run"><path class="sc-dash" d="M-0 1.2L0 1.2 0 1.6 -0 1.6zM-0 1.8L0 1.8 0 2.3 -0 2.3zM-0 2.7L0 2.7 0.1 3.5 -0.1 3.5zM-0.1 4L0.1 4 0.1 5.3 -0.1 5.3zM-0.1 6.1L0.1 6.1 0.1 7.9 -0.1 7.9zM-0.2 9.1L0.2 9.1 0.2 11.8 -0.2 11.8zM-0.2 13.7L0.2 13.7 0.3 17.8 -0.3 17.8zM-0.3 20.5L0.3 20.5 0.5 26.7 -0.5 26.7zM-0.5 30.8L0.5 30.8 0.7 40 -0.7 40zM-0.8 46.1L0.8 46.1 1 60 -1 60zM-1.2 69.2L1.2 69.2 1.5 90 -1.5 90zM-1.8 103.8L1.8 103.8 2.3 134.9 -2.3 134.9zM-2.6 155.7L2.6 155.7 3.4 202.4 -3.4 202.4zM-4 233.5L4 233.5 5.2 303.6 -5.2 303.6zM-6 350.3L6 350.3 7.7 455.4 -7.7 455.4zM-8.9 525.5L8.9 525.5 11.6 683.1 -11.6 683.1zM-13.4 788.2L13.4 788.2 17.4 1024.7 -17.4 1024.7z"/><g class="sc-stud"><ellipse cx="0" cy="12.8" rx="0.2" ry="0.1"/><ellipse cx="0" cy="19.1" rx="0.3" ry="0.1"/><ellipse cx="0" cy="28.7" rx="0.4" ry="0.2"/><ellipse cx="0" cy="43.1" rx="0.6" ry="0.3"/><ellipse cx="0" cy="64.6" rx="0.9" ry="0.5"/><ellipse cx="0" cy="96.9" rx="1.4" ry="0.7"/><ellipse cx="0" cy="145.3" rx="2" ry="1.1"/><ellipse cx="0" cy="218" rx="3.1" ry="1.7"/><ellipse cx="0" cy="327" rx="4.6" ry="2.5"/><ellipse cx="0" cy="490.4" rx="6.9" ry="3.8"/><ellipse cx="0" cy="735.7" rx="10.3" ry="5.7"/><ellipse cx="0" cy="1103.5" rx="15.4" ry="8.5"/></g><path class="sc-post" d="M-19 9.1v-3.1h0.6v3.1zM18.4 9.1v-3.1h0.6v3.1zM-28.5 13.7v-4.6h1v4.6zM27.5 13.7v-4.6h1v4.6zM-42.7 20.5v-7h1.4v7zM41.3 20.5v-7h1.4v7zM-64.1 30.8v-10.5h2.2v10.5zM62 30.8v-10.5h2.2v10.5zM-96.2 46.1v-15.7h3.2v15.7zM93 46.1v-15.7h3.2v15.7zM-144.3 69.2v-23.5h4.8v23.5zM139.4 69.2v-23.5h4.8v23.5zM-216.4 103.8v-35.3h7.3v35.3zM209.2 103.8v-35.3h7.3v35.3zM-324.6 155.7v-52.9h10.9v52.9zM313.7 155.7v-52.9h10.9v52.9zM-486.9 233.5v-79.4h16.3v79.4zM470.6 233.5v-79.4h16.3v79.4zM-730.4 350.3v-119.1h24.5v119.1zM705.9 350.3v-119.1h24.5v119.1zM-1095.6 525.5v-178.7h36.8v178.7zM1058.8 525.5v-178.7h36.8v178.7z"/><path class="sc-refl" d="M-19 6.4h0.6v0.6h-0.6zM18.4 6.4h0.6v0.6h-0.6zM-28.5 9.7h1v0.9h-1zM27.5 9.7h1v0.9h-1zM-42.7 14.5h1.4v1.4h-1.4zM41.3 14.5h1.4v1.4h-1.4zM-64.1 21.8h2.2v2.1h-2.2zM62 21.8h2.2v2.1h-2.2zM-96.2 32.6h3.2v3.1h-3.2zM93 32.6h3.2v3.1h-3.2zM-144.3 49h4.8v4.7h-4.8zM139.4 49h4.8v4.7h-4.8zM-216.4 73.4h7.3v7.1h-7.3zM209.2 73.4h7.3v7.1h-7.3zM-324.6 110.2h10.9v10.6h-10.9zM313.7 110.2h10.9v10.6h-10.9zM-486.9 165.3h16.3v15.9h-16.3zM470.6 165.3h16.3v15.9h-16.3zM-730.4 247.9h24.5v23.8h-24.5zM705.9 247.9h24.5v23.8h-24.5zM-1095.6 371.8h36.8v35.7h-36.8zM1058.8 371.8h36.8v35.7h-36.8z"/></g>
+</g></svg><!-- /art:scene -->
+    <div class="wrap hero-stage">
+      <div class="mapsign-rig">
+        <div class="sign mapsign">
+          <div class="mapsign-copy">
+            <h1 id="hero-h">Your driving test, rehearsed.</h1>
+            <p class="hero-sub">Drive provisional practice loops around test centres with spoken sat-nav, then get marked on a sheet with <span class="nb">DL25-style</span> fault categories. See what to work on next, while there’s still time to practise it.</p>
+            <div class="cta-row">
+              <a class="btn-play" data-cta="hero" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+                <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+              </a>
+              <p class="hero-trust">Free on Android.<br>iPhone coming soon.</p>
+            </div>
+            <p class="hero-legal">Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.</p>
           </div>
-          <p class="hero-trust">Free on Android. iPhone coming soon.</p>
+
+          <div class="junction-map">
+            <svg viewBox="0 0 600 560" aria-hidden="true" focusable="false">
+              <path class="jm-road" d="M300 560V385A105 105 0 0 1 195 280 105 105 0 0 1 300 175 105 105 0 0 1 405 280 105 105 0 0 1 380.4 347.5M195 280H60M300 175V40M405 280H540"/>
+              <path class="jm-route r1" pathLength="1" d="M300 560V385A105 105 0 0 1 195 280H60"/>
+              <path class="jm-route r2" pathLength="1" d="M300 560V385A105 105 0 0 1 195 280 105 105 0 0 1 300 175V40"/>
+              <path class="jm-route r3" pathLength="1" d="M300 560V385A105 105 0 0 1 195 280 105 105 0 0 1 300 175 105 105 0 0 1 405 280H540"/>
+              <g class="jm-car"><use href="#car" x="-39" y="-20.25" width="78" height="40.5"/><path class="plate" transform="translate(-39 -20.25) scale(.75)" d="M46.5 23H37.5V31"/></g>
+            </svg>
+            <nav aria-label="Page exits">
+              <a class="exit exit-1" href="#learners"><b>1st exit</b>Learners</a>
+              <a class="exit exit-2" href="#how"><b>2nd exit</b>How it works</a>
+              <a class="exit exit-3" href="#instructors"><b>3rd exit</b>Instructors</a>
+            </nav>
+          </div>
+          <span class="headlight" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="phone hero-phone">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 1000px) 236px, 58vw">
+          <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" fetchpriority="high" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= The drive: how it works, then the voice coach ================= -->
+  <div class="drive">
+    <div class="road" aria-hidden="true"></div>
+    <div class="car-track" aria-hidden="true"><svg class="car" viewBox="0 0 54 104" focusable="false"><g transform="translate(54) rotate(90)"><use href="#car" width="104" height="54"/><path class="plate" d="M37.5 31H46.5V23"/></g></svg></div>
+
+    <section class="how" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="lanes how-head">
+          <h2 id="how-h">Pick a loop, <span class="nb">drive it,</span> see the sheet</h2>
+          <p class="lead">You drive with your supervising driver or instructor. The app handles directions and the record.</p>
         </div>
 
-        <div class="hero-phones">
-          <svg class="hero-map" viewBox="0 0 1000 860" aria-hidden="true" focusable="false">
-            <g class="road">
-              <path d="M-1500 820H-40C120 800 275 682 219 561A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
-              <circle cx="500" cy="430" r="310"/>
-              <path d="M500 740v420"/>
-              <path class="north" d="M500 120V-300M219 299C120 210 60 180-60 170H-1500"/>
-            </g>
-            <g class="lane">
-              <path d="M500 772v400M812 420C880 428 940 425 1040 425H1700M-1500 820H-40C80 806 190 730 212 640"/>
-              <path class="north" d="M500 88V-300M190 280C110 210 50 180-60 170H-1500"/>
-            </g>
-            <path class="route" pathLength="1" d="M-1500 820H-40C120 800 275 682 219 561A310 310 0 0 1 500 120A310 310 0 0 1 781 299C831 408 910 425 1040 425H1700"/>
-          </svg>
-          <div class="phone phone--front">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 900px) 21vw, 56vw">
-              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" fetchpriority="high" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
-            </picture>
+        <ol class="steps">
+          <li class="step lanes">
+            <div class="step-copy">
+              <div>
+                <h3 class="flag"><span>Pick a loop</span></h3>
+                <p>Choose a test centre and open a practice loop, or build one from wherever you are. Every loop is marked provisional in the app.</p>
+              </div>
+            </div>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 1000px) 300px, 60vw">
+                <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice loop drawn in blue on a map, running south from Wednesbury towards West Bromwich.">
+              </picture>
+            </div>
+          </li>
+
+          <li class="step lanes">
+            <div class="step-copy">
+              <div>
+                <h3 class="flag"><span>Drive with spoken directions</span></h3>
+                <p>Sat-nav guides you turn by turn. On a practice drive the voice coach helps too. On a mock test it stays quiet.</p>
+              </div>
+            </div>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 1000px) 300px, 60vw">
+                <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice drive on screen: an instruction card says 680 yards, at the roundabout turn left, 1st exit onto Westminster Road, traffic lights ahead, above a map of the junction.">
+              </picture>
+            </div>
+          </li>
+
+          <li class="step lanes">
+            <div class="step-copy">
+              <div>
+                <h3 class="flag"><span>Get marked, see what to fix</span></h3>
+                <p>Your instructor or supervisor marks faults on the DL25-style sheet. You finish with a practice result, a fault breakdown and a PDF.</p>
+              </div>
+            </div>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 1000px) 300px, 60vw">
+                <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Rows from the DL25-style practice sheet: angle start, normal stop, hill start and manoeuvres, each with driving, serious and dangerous fault buttons.">
+              </picture>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="coach on-verge" id="coach" aria-labelledby="coach-h">
+      <div class="wrap">
+        <div class="lanes coach-head">
+          <h2 id="coach-h">Hear the roundabout before you reach it</h2>
+          <p class="lead">On practice drives, the voice coach talks you through each approach in four short prompts.</p>
+        </div>
+        <ol class="cues">
+          <li class="cue"><b>Heads-up</b><q>In 380 yards, take the 2nd exit onto Dudley Street.</q></li>
+          <li class="cue"><b>Get ready</b><q>In 200 yards, take the 2nd exit. Mirrors, then no signal yet.</q></li>
+          <li class="cue"><b>Position</b><q>Left lane, no signal yet. Signal left after the exit before.</q></li>
+          <li class="cue"><b>At the junction</b><q>Give way now.</q></li>
+        </ol>
+      </div>
+      <div class="giveway">
+        <svg class="rbt" viewBox="0 0 520 640" aria-hidden="true" focusable="false">
+          <path class="rb-road" d="M-2000 296H2520V404H-2000z"/><path class="rb-road rb-wide" d="M186 0H334V120H186zM206 560H314V660H206z"/><path class="rb-road rb-slim" d="M224 0H296C296 70 334 80 334 140H186C186 80 224 70 224 0zM206 570C206 620 224 630 224 690H296C296 630 314 620 314 570z"/>
+          <circle class="rb-road" cx="260" cy="350" r="240"/>
+          <path class="rb-edge rb-wide" d="M195.3 0V104Q192 138 152 152M324.7 0V104Q328 138 368 152"/><path class="rb-edge rb-slim" d="M228 0C228 72 190 74 176 136M292 0C292 72 330 74 344 136"/>
+          <circle class="rb-lane" cx="260" cy="350" r="168"/>
+          <circle class="rb-kerb" cx="260" cy="350" r="98"/>
+          <circle class="rb-isle" cx="260" cy="350" r="88"/>
+          <path class="rb-flow" d="M322 226a139 139 0 0 1 55 50m3-22-2 25-25-3M136 412a139 139 0 0 1-15-73m-13 18 14-21 19 16"/>
+          <path class="rb-give" d="M262 96H326M262 110H330"/>
+          <path class="rb-dash" d="M-2000 350H16M504 350H2520"/>
+        </svg>
+        <div class="wrap giveway-text">
+          <p class="coach-note">Example prompts from the app’s Coaching screen, for a roundabout at 30 mph. Always follow the road, signs and signals in front of you over anything the app says.</p>
+          <div class="read-aloud" id="read-aloud"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= Marking sheet demo ================= -->
+  <section class="section sheet-demo on-asphalt" id="sheet" aria-labelledby="sheet-h">
+    <div class="wrap sheet-grid">
+      <div class="sheet-intro">
+        <h2 id="sheet-h">Try the marking sheet</h2>
+        <p class="lead js-only">Tap a box to add a mark. This is a demo of the DL25-style sheet, not the full one.</p>
+        <div class="phone">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="260px">
+            <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The DL25-style practice marking sheet with a running timer, a running fault tally, a fault search box and rows of driving, serious and dangerous buttons for eyesight, starts and stops, and manoeuvres.">
+          </picture>
+        </div>
+      </div>
+
+      <div class="clipboard js-only">
+        <div class="paper">
+          <table id="marks">
+            <caption class="visually-hidden">Demo marking sheet. Each button adds or removes a mark.</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Driving</th><th scope="col">Serious</th><th scope="col"><span class="long">Dangerous</span><span class="short" aria-hidden="true">Danger</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="sheet-tools">
+            <button type="button" class="btn btn--ghost" id="marks-undo" disabled>Undo</button>
+            <button type="button" class="btn btn--ghost" id="marks-clear" disabled>Clear sheet</button>
           </div>
-          <div class="phone phone--back" aria-hidden="true">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 900px) 18vw, 49vw">
-              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" decoding="async" alt="">
-            </picture>
+          <div class="strip">
+            <p class="strip-result" id="marks-result" aria-live="polite">No marks yet.</p>
+            <dl class="strip-totals tnum">
+              <div><dt>Driving</dt><dd id="t-d">0</dd></div>
+              <div><dt>Serious</dt><dd id="t-s">0</dd></div>
+              <div><dt>Dangerous</dt><dd id="t-x">0</dd></div>
+            </dl>
+            <p class="strip-note">Practice results are not official driving test results.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= How it works ================= -->
-  <section class="section" id="how" aria-labelledby="how-h">
+  <!-- ================= The screens ================= -->
+  <section class="section gallery" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
-      <div class="head">
-        <h2 id="how-h">Pick a loop, <span class="nb">drive it,</span> see the sheet</h2>
-        <p>You drive with your supervising driver or instructor. The app handles directions and the record.</p>
-      </div>
-
-      <ol class="steps">
-        <li class="step">
-          <div class="crop" style="--y:43.2%">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
-              <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice loop drawn in blue on a map, running south from Wednesbury towards West Bromwich.">
-            </picture>
-          </div>
-          <div class="step-body">
-            <span class="step-n" aria-hidden="true">1</span>
-            <h3>Pick a loop</h3>
-            <p>Choose a test centre and open a practice loop, or build one from wherever you are. Every loop is marked provisional in the app.</p>
-          </div>
-        </li>
-
-        <li class="step">
-          <div class="crop" style="--y:7%">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
-              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="A practice drive on screen: an instruction card says 680 yards, at the roundabout turn left, 1st exit onto Westminster Road, traffic lights ahead, above a map of the junction.">
-            </picture>
-          </div>
-          <div class="step-body">
-            <span class="step-n" aria-hidden="true">2</span>
-            <h3>Drive with spoken directions</h3>
-            <p>Sat-nav guides you turn by turn. On a practice drive the voice coach helps too. On a mock test it stays quiet.</p>
-          </div>
-        </li>
-
-        <li class="step">
-          <div class="crop" style="--y:57%">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 800px) 360px, (min-width: 600px) 300px, 92vw">
-              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Rows from the DL25-style practice sheet: angle start, normal stop, hill start and manoeuvres, each with driving, serious and dangerous fault buttons.">
-            </picture>
-          </div>
-          <div class="step-body">
-            <span class="step-n" aria-hidden="true">3</span>
-            <h3>Get marked, see what to fix</h3>
-            <p>Your instructor or supervisor marks faults on the DL25-style sheet. You finish with a practice result, a fault breakdown and a PDF.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= Voice coach ================= -->
-  <section class="approach on-navy" id="coach" aria-labelledby="coach-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="coach-h">Hear the roundabout before you reach it</h2>
-        <p>On practice drives, the voice coach talks you through each approach in four short prompts.</p>
-      </div>
-      <ol class="cues">
-        <li class="cue"><b>Heads-up</b><q>In 380 yards, take the 2nd exit onto Dudley Street.</q></li>
-        <li class="cue"><b>Get ready</b><q>In 200 yards, take the 2nd exit. Mirrors, then no signal yet.</q></li>
-        <li class="cue"><b>Position</b><q>Left lane, no signal yet. Signal left after the exit before.</q></li>
-        <li class="cue"><b>At the junction</b><q>Give way now.</q></li>
-      </ol>
-      <p class="approach-note">Example prompts from the app’s Coaching screen, for a roundabout at 30 mph. Always follow the road, signs and signals in front of you over anything the app says.</p>
-    </div>
-  </section>
-
-  <!-- ================= Gallery ================= -->
-  <section class="section" id="gallery" aria-labelledby="gallery-h">
-    <div class="wrap">
-      <div class="head">
+      <div class="gallery-head">
         <h2 id="gallery-h">The screens you’ll use</h2>
-        <p>Captured from the app itself.</p>
+        <p class="lead">Captured from the app itself.</p>
       </div>
-    </div>
-    <div class="gallery" role="region" aria-label="App screenshots" tabindex="0">
-      <figure>
-        <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
-            </picture>
+
+      <div class="cockpit" role="radiogroup" aria-label="Which drive to show">
+        <input type="radio" name="drive-view" id="view-practice" checked>
+        <label for="view-practice">Practice drive</label>
+        <input type="radio" name="drive-view" id="view-mock">
+        <label for="view-mock">Mock test drive</label>
+
+        <div class="windscreen">
+          <!-- art:windscreen --><svg class="ws-scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<path class="sc-far" d="M0 420V290C120 236 260 240 400 282S700 300 860 260 1090 230 1200 262V420z"/>
+<path class="sc-mid" d="M0 420V338C160 300 300 320 440 344S760 340 900 316 1100 304 1200 320V420z"/>
+<path class="sc-hedge" d="M-20 372V354q10.7-15.3 21.5 0q15.3-11.5 30.7 0q13.8-10.8 27.6 0q11.6-6.4 23.2 0q21.1-8.3 42.2 0q19.9-8.1 39.8 0q22.6-14.9 45.1 0q19.6-13.6 39.1 0q17.1-13.3 34.3 0q10.7-10.8 21.4 0q20.6-8 41.2 0q21.9-14.9 43.8 0q14.7-9.7 29.5 0q15.3-9.9 30.6 0q22.9-9.9 45.9 0q9.4-6.9 18.8 0q19.1-15.9 38.1 0V372zM-22.7 365v-21.3h5.3v21.3zM-42.3 332a16 16 0 0 1 11.7-16a13.8 13.8 0 0 1 22.3 0a16 16 0 0 1 10.6 17a11.7 11.7 0 0 1-10.6 16h-24.5a11.7 11.7 0 0 1-9.6-17zM85 365v-32.4h8.1v32.4zM55 314.8a24.3 24.3 0 0 1 17.8-24.3a21.1 21.1 0 0 1 34 0a24.3 24.3 0 0 1 16.2 25.9a17.8 17.8 0 0 1-16.2 24.3h-37.3a17.8 17.8 0 0 1-14.6-25.9zM118.6 365q-4.2-48.8 11.1-80.1q15.3 31.4 11.1 80.1zM196.7 365q-3.5-41 9.4-67.4q12.9 26.4 9.4 67.4zM372.4 365v-17.1h4.3v17.1zM356.6 338.5a12.8 12.8 0 0 1 9.4-12.8a11.1 11.1 0 0 1 17.9 0a12.8 12.8 0 0 1 8.5 13.7a9.4 9.4 0 0 1-8.5 12.8h-19.7a9.4 9.4 0 0 1-7.7-13.7zM381 365q-7-81.3 18.6-133.6q25.6 52.3 18.6 133.6zM680 372V354q18.5-7.2 37.1 0q9.8-15.8 19.6 0q13-8.1 26 0q21.6-13.5 43.1 0q10.7-9.2 21.4 0q12.4-8.7 24.8 0q9.1-11.2 18.2 0q13.3-9.9 26.5 0q11.6-7.1 23.2 0q9.5-14.7 18.9 0q19.5-11.6 38.9 0q10.7-7.5 21.5 0q10.7-9.2 21.4 0q9.8-8.8 19.6 0q11.8-7.9 23.7 0q18.2-10.6 36.3 0q15.6-9.6 31.3 0q16.5-13.9 33.1 0q13.3-6.7 26.6 0q15.7-9.8 31.5 0q19.9-7.1 39.9 0V372zM675.7 365v-34.3h8.6v34.3zM644 311.9a25.7 25.7 0 0 1 18.8-25.7a22.3 22.3 0 0 1 36 0a25.7 25.7 0 0 1 17.1 27.4a18.8 18.8 0 0 1-17.1 25.7h-39.4a18.8 18.8 0 0 1-15.4-27.4zM846.8 365v-22h5.5v22zM826.4 330.9a16.5 16.5 0 0 1 12.1-16.5a14.3 14.3 0 0 1 23.1 0a16.5 16.5 0 0 1 11 17.6a12.1 12.1 0 0 1-11 16.5h-25.3a12.1 12.1 0 0 1-9.9-17.6zM891.8 365v-46.9h11.7v46.9zM848.4 292.3a35.2 35.2 0 0 1 25.8-35.2a30.5 30.5 0 0 1 49.3 0a35.2 35.2 0 0 1 23.5 37.5a25.8 25.8 0 0 1-23.5 35.2h-54a25.8 25.8 0 0 1-21.1-37.5zM1034.8 365v-36.3h9.1v36.3zM1001.2 308.7a27.3 27.3 0 0 1 20-27.3a23.6 23.6 0 0 1 38.2 0a27.3 27.3 0 0 1 18.2 29.1a20 20 0 0 1-18.2 27.3h-41.8a20 20 0 0 1-16.4-29.1zM1116.4 365v-17.7h4.4v17.7zM1100 337.6a13.3 13.3 0 0 1 9.7-13.3a11.5 11.5 0 0 1 18.6 0a13.3 13.3 0 0 1 8.8 14.1a9.7 9.7 0 0 1-8.8 13.3h-20.3a9.7 9.7 0 0 1-8-14.1z"/>
+<path class="sc-verge" d="M0 362H1200V640H0z"/>
+<g transform="translate(600 354)"><path class="sc-road" d="M-5 0H5L560 290H-560z"/><path class="sc-beam" d="M-4 6H4L360 290H-360z"/><path class="sc-edge" d="M-4.6 0H-4.2L-496 290H-514zM4.2 0H4.6L514 290H496z"/>
+<g class="ws-run"><path class="sc-dash" d="M-0 1.2L0 1.2 0 1.6 -0 1.6zM-0 1.8L0 1.8 0 2.3 -0 2.3zM-0 2.7L0 2.7 0.1 3.5 -0.1 3.5zM-0.1 4L0.1 4 0.1 5.3 -0.1 5.3zM-0.1 6.1L0.1 6.1 0.1 7.9 -0.1 7.9zM-0.2 9.1L0.2 9.1 0.2 11.8 -0.2 11.8zM-0.2 13.7L0.2 13.7 0.3 17.8 -0.3 17.8zM-0.3 20.5L0.3 20.5 0.5 26.7 -0.5 26.7zM-0.5 30.8L0.5 30.8 0.7 40 -0.7 40zM-0.8 46.1L0.8 46.1 1 60 -1 60zM-1.2 69.2L1.2 69.2 1.5 90 -1.5 90zM-1.8 103.8L1.8 103.8 2.3 134.9 -2.3 134.9zM-2.6 155.7L2.6 155.7 3.4 202.4 -3.4 202.4zM-4 233.5L4 233.5 5.2 303.6 -5.2 303.6zM-6 350.3L6 350.3 7.7 455.4 -7.7 455.4zM-8.9 525.5L8.9 525.5 11.6 683.1 -11.6 683.1z"/><g class="sc-stud"><ellipse cx="0" cy="12.8" rx="0.2" ry="0.1"/><ellipse cx="0" cy="19.1" rx="0.3" ry="0.1"/><ellipse cx="0" cy="28.7" rx="0.4" ry="0.2"/><ellipse cx="0" cy="43.1" rx="0.6" ry="0.3"/><ellipse cx="0" cy="64.6" rx="0.9" ry="0.5"/><ellipse cx="0" cy="96.9" rx="1.4" ry="0.7"/><ellipse cx="0" cy="145.3" rx="2" ry="1.1"/><ellipse cx="0" cy="218" rx="3.1" ry="1.7"/><ellipse cx="0" cy="327" rx="4.6" ry="2.5"/><ellipse cx="0" cy="490.4" rx="6.9" ry="3.8"/><ellipse cx="0" cy="735.7" rx="10.3" ry="5.7"/></g><path class="sc-post" d="M-19 9.1v-3.1h0.6v3.1zM18.4 9.1v-3.1h0.6v3.1zM-28.5 13.7v-4.6h1v4.6zM27.5 13.7v-4.6h1v4.6zM-42.7 20.5v-7h1.4v7zM41.3 20.5v-7h1.4v7zM-64.1 30.8v-10.5h2.2v10.5zM62 30.8v-10.5h2.2v10.5zM-96.2 46.1v-15.7h3.2v15.7zM93 46.1v-15.7h3.2v15.7zM-144.3 69.2v-23.5h4.8v23.5zM139.4 69.2v-23.5h4.8v23.5zM-216.4 103.8v-35.3h7.3v35.3zM209.2 103.8v-35.3h7.3v35.3zM-324.6 155.7v-52.9h10.9v52.9zM313.7 155.7v-52.9h10.9v52.9zM-486.9 233.5v-79.4h16.3v79.4zM470.6 233.5v-79.4h16.3v79.4zM-730.4 350.3v-119.1h24.5v119.1zM705.9 350.3v-119.1h24.5v119.1z"/><path class="sc-refl" d="M-19 6.4h0.6v0.6h-0.6zM18.4 6.4h0.6v0.6h-0.6zM-28.5 9.7h1v0.9h-1zM27.5 9.7h1v0.9h-1zM-42.7 14.5h1.4v1.4h-1.4zM41.3 14.5h1.4v1.4h-1.4zM-64.1 21.8h2.2v2.1h-2.2zM62 21.8h2.2v2.1h-2.2zM-96.2 32.6h3.2v3.1h-3.2zM93 32.6h3.2v3.1h-3.2zM-144.3 49h4.8v4.7h-4.8zM139.4 49h4.8v4.7h-4.8zM-216.4 73.4h7.3v7.1h-7.3zM209.2 73.4h7.3v7.1h-7.3zM-324.6 110.2h10.9v10.6h-10.9zM313.7 110.2h10.9v10.6h-10.9zM-486.9 165.3h16.3v15.9h-16.3zM470.6 165.3h16.3v15.9h-16.3zM-730.4 247.9h24.5v23.8h-24.5zM705.9 247.9h24.5v23.8h-24.5z"/></g></g></svg><!-- /art:windscreen -->
+          <div class="phone">
+            <div class="screens">
+              <picture class="scr-a">
+                <source type="image/webp" srcset="/assets/img/shots/practice-nav-480.webp 480w, /assets/img/shots/practice-nav-960.webp 960w" sizes="(min-width: 700px) 290px, 230px">
+                <img src="/assets/img/shots/practice-nav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The app guiding a practice drive: a black instruction card reads &quot;680 yards — At the roundabout, turn left, 1st exit onto Westminster Road&quot; with a traffic lights ahead warning, over a map with the route drawn, a distance bar, a 30 mph speed pill and a red Finish practice button. A banner says &quot;Practice — no marking on this screen&quot;.">
+              </picture>
+              <picture class="scr-b">
+                <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 700px) 290px, 230px">
+                <img src="/assets/img/shots/satnav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Turn-by-turn guidance at a roundabout: a card reads &quot;Now — At the roundabout, turn right, 3rd exit onto Westminster Road&quot; above a map showing the route through the roundabout, with a 30 mph speed pill and a red Finish mock button.">
+              </picture>
+            </div>
+          </div>
+          <span class="wiper" aria-hidden="true"></span>
         </div>
-        <figcaption><b>Practice drive</b>Directions, warnings ahead and speed limits from map data.</figcaption>
-      </figure>
-      <figure>
+        <p class="cap cap-a"><b>Practice drive</b> Directions, warnings ahead and speed limits from map data.</p>
+        <p class="cap cap-b"><b>Mock test drive</b> The same directions, with the coaching left out.</p>
+        <svg class="wheel" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="178"/><path d="M200 168V30M172 216 52 285M228 216l120 69"/><circle class="hub" cx="200" cy="200" r="44"/></svg>
+      </div>
+
+      <figure class="coaching">
         <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/satnav-480.webp 480w, /assets/img/shots/satnav-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/satnav-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="Turn-by-turn guidance at a roundabout: a card reads &quot;Now — At the roundabout, turn right, 3rd exit onto Westminster Road&quot; above a map showing the route through the roundabout, with a 30 mph speed pill and a red Finish mock button.">
-            </picture>
-        </div>
-        <figcaption><b>Mock test drive</b>The same directions, with the coaching left out.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The DL25-style practice marking sheet with a live timer, a running fault tally, a fault search box and rows of driving, serious and dangerous buttons for eyesight, starts and stops, and manoeuvres.">
-            </picture>
-        </div>
-        <figcaption><b>Fault marking</b>Driving, serious and dangerous faults on a DL25-style sheet.</figcaption>
-      </figure>
-      <figure>
-        <div class="phone">
-            <picture>
-              <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 1180px) 257px, (min-width: 600px) 248px, 66vw">
-              <img src="/assets/img/shots/coaching-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Coaching settings screen, with sliders for prompt timing and slow-down reminders, a &quot;What you'll hear&quot; panel showing the heads-up, get ready, position and at-the-junction lines for a roundabout, and a switch to explain distances in football pitches.">
-            </picture>
+          <picture>
+            <source type="image/webp" srcset="/assets/img/shots/coaching-480.webp 480w, /assets/img/shots/coaching-960.webp 960w" sizes="(min-width: 700px) 280px, 62vw">
+            <img src="/assets/img/shots/coaching-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The Coaching settings screen, with sliders for prompt timing and slow-down reminders, a &quot;What you'll hear&quot; panel showing the heads-up, get ready, position and at-the-junction lines for a roundabout, and a switch to explain distances in football pitches.">
+          </picture>
         </div>
         <figcaption><b>Coaching</b>Set how early the voice coach prompts you, and read what you’ll hear.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ================= Learners / instructors ================= -->
-  <div class="split">
-    <section class="side side--learn" id="learners" aria-labelledby="learners-h">
-      <h2 id="learners-h">For learners</h2>
-      <p>DL25-style practice on provisional loops around test centres.</p>
-      <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5Z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><div><b>Coached or quiet, your choice</b>Practise with the voice coach, then switch to a mock test and drive without it.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Faults pinned to the map</b>Open a fault in your report to see where on the drive it happened.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></svg><div><b>A PDF to keep</b>Save your practice report, or send it to whoever is teaching you.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v4a4.5 4.5 0 0 1-9 0Z"/><path d="M16.5 5.4h2.6a2.4 2.4 0 0 1 0 4.8h-.7M7.5 5.4H4.9a2.4 2.4 0 0 0 0 4.8h.7"/><path d="M12 12.5V16m-3 4h6l-.6-4h-4.8Z"/></svg><div><b>A friends leaderboard, if you want one</b>Off by default. Friends you accept see a summary only: route, date, outcome and score.</div></li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn-play" data-cta="learners" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
-              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-            </a>
-      </div>
-    </section>
+  <!-- ================= Get in lane ================= -->
+  <div class="lanes-scene">
+    <div class="gantry" aria-hidden="true"></div>
+    <div class="wrap gantry-signs">
+      <section class="sign sign--white side" id="learners" aria-labelledby="learners-h">
+        <h2 id="learners-h">For learners</h2>
+        <p>DL25-style practice on provisional loops around test centres.</p>
+        <ul class="rows">
+          <li><b>Coached or quiet, your choice</b>Practise with the voice coach, then switch to a mock test and drive without it.</li>
+          <li><b>Faults pinned to the map</b>Open a fault in your report to see where on the drive it happened.</li>
+          <li><b>A PDF to keep</b>Save your practice report, or send it to whoever is teaching you.</li>
+          <li><b>A friends leaderboard, if you want one</b>Off by default. Friends you accept see a summary only: route, date, outcome and score.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-play" data-cta="learners" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+            <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+          </a>
+        </div>
+      </section>
 
-    <section class="side side--teach on-navy" id="instructors" aria-labelledby="instructors-h">
-      <h2 id="instructors-h">For instructors</h2>
-      <p>Add a student, run the drive, share the report.</p>
-      <ul class="ticks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7.5A1.5 1.5 0 0 0 6 5.5v14A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 16.5 4H15"/><rect x="9" y="2.6" width="6" height="3.2" rx="1"/><path d="m9.6 13 1.9 1.9 3.6-3.9"/></svg><div><b>Mark mock tests as they happen</b>Record faults on the DL25-style sheet. Marking works without signal and syncs when you’re back on.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M2.8 19.5c.5-3.3 2.8-5.2 5.7-5.2s5.2 1.9 5.7 5.2"/><path d="M18 8v6M15 11h6"/></svg><div><b>Link your students</b>Their reports and lesson history stay with them.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 2.5 9 12 13.5 21.5 9Z"/><path d="M6.5 11.2v4.6c1.4 1.4 3.3 2.1 5.5 2.1s4.1-.7 5.5-2.1v-4.6M21.5 9v5.4"/></svg><div><b>ADI Part 3 practice marking</b>For trainer development, alongside learner mock tests.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></svg><div><b>Sign up inside the app</b>Choose an instructor account and enter your PRN. A person reviews each instructor account.</div></li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn-play" data-cta="instructors" data-instructor-cta="instructors" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
-              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-            </a>
-        <span>Questions? <a href="mailto:info@rds-hub-ltd.co.uk?subject=Instructor%20enquiry" data-instructor-cta="instructor-email">Email us</a></span>
-      </div>
-    </section>
+      <section class="sign side" id="instructors" aria-labelledby="instructors-h">
+        <h2 id="instructors-h">For instructors</h2>
+        <p>Add a student, run the drive, share the report.</p>
+        <ul class="rows">
+          <li><b>Mark mock tests as they happen</b>Record faults on the DL25-style sheet. Marking works without signal and syncs when you’re back on.</li>
+          <li><b>Link your students</b>Their reports and lesson history stay with them.</li>
+          <li><b>ADI Part 3 practice marking</b>For trainer development, alongside learner mock tests.</li>
+          <li><b>Sign up inside the app</b>Choose an instructor account and enter your PRN. A person reviews each instructor account.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-play" data-cta="instructors" data-instructor-cta="instructors" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+            <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+          </a>
+          <span>Questions? <a href="mailto:info@rds-hub-ltd.co.uk?subject=Instructor%20enquiry" data-instructor-cta="instructor-email">Email us</a></span>
+        </div>
+      </section>
+    </div>
+    <svg class="split-road" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+      <path class="sp-road" d="M250 0H620L800 190 980 0H1350L1180 420H420z"/>
+      <path class="sp-edge" d="M262 0 432 420M1338 0 1168 420M612 0 800 200 988 0"/>
+      <path class="sp-dash" d="M800 250V290M800 322V366M800 398V440"/>
+      <g class="sp-arrow"><path pathLength="1" d="M640 400C636 310 600 240 548 166"/><path pathLength="1" d="M534 226 542 156 606 188"/></g>
+      <g class="sp-arrow"><path pathLength="1" d="M960 400C964 310 1000 240 1052 166"/><path pathLength="1" d="M1066 226 1058 156 994 188"/></g>
+    </svg>
   </div>
 
-  <!-- ================= Coverage ================= -->
-  <section class="section coverage" id="coverage" aria-labelledby="coverage-h">
+  <!-- ================= Cat's eyes ================= -->
+  <section class="section coverage on-asphalt" id="coverage" aria-labelledby="coverage-h">
     <div class="wrap coverage-grid">
-      <div>
-        <div class="head">
-          <h2 id="coverage-h">Find your test centre</h2>
-          <p>The list covers Great Britain, and you can build a provisional loop from wherever you are. These centres also have hand-picked loops.</p>
-        </div>
+      <div class="coverage-text">
+        <h2 id="coverage-h">Find your test centre</h2>
+        <p class="lead">The list covers Great Britain, and you can build a provisional loop from wherever you are. These centres also have hand-picked loops.</p>
+        <div class="search" data-centre-search></div>
         <div class="region">
           <h3>West Midlands</h3>
           <ul class="centres">
@@ -369,52 +457,61 @@ document.documentElement.classList.remove('no-js');
         </div>
         <div class="cta-row">
           <a class="btn" href="/test-centres/">See all test centres</a>
-          <a href="mailto:info@rds-hub-ltd.co.uk?subject=Test%20centre%20request">Ask for loops at your centre</a>
+          <a class="textlink" href="mailto:info@rds-hub-ltd.co.uk?subject=Test%20centre%20request">Ask for loops at your centre</a>
         </div>
       </div>
+      <div class="eyes-map">
+        <!-- art:eyes --><svg class="eyes" viewBox="0 0 352 655" aria-hidden="true" focusable="false"><g style="--b:0"><path d="M309.3 567.2h0m-21.4 0.6h0m-151.4 3.1h0m135.2 0.2h0m47.7 0.2h0m-103 0.4h0m16.3 0.9h0m-61.3 1.7h0m14.6 5.1h0m88.3-0.9h0m-46.3 1.5h0m3.2-0.1h0m68.4 3h0m-59.5 1.6h0m13.9 0.3h0m-17.2 2.6h0m30.3-0.8h0m22.4 2.4h0m-79.6 2.5h0m-17.2 1.6h0m40.8 0.1h0m-77.3 0.9h0m-28.4 5.2h0m25.6 5h0m-38.7 4.1h0m18.3 2.8h0m-37.7 11.2h0m-36.6 18.7h0"/></g><g style="--b:1"><path d="M136.6 491.3h0m117 2h0m-68.7 0.8h0m48.9-0.4h0m-10.8 4.6h0m30.5-0.5h0m-6.6 3h0m56.6 0.3h0m-20 0.9h0m-80.7 1.2h0m59.3 4h0m-145.7 3.7h0m67.2 1.1h0m48.4 0.4h0m88.9 1.8h0m-68 2.2h0m18.4 0.9h0m-111 2.9h0m96.5 1.1h0m14.7 0.1h0m-64.7 0.4h0m57.3 1.5h0m20.4 1h0m26.6-0.6h0m-182.3 0.9h0m70.6 1.4h0m-25.6 1h0m10.5 0.2h0m65.1-0.5h0m69.6 1.4h0m-51.9 2.7h0m-31 1.6h0m-74.3 0.4h0m132.5-0.3h0m-188.1 1.8h0m27.8 0.5h0m144 0.6h0m-12 0.6h0m3.8 1.4h0m2.4-0.2h0m-130 1.6h0m109.7 0h0m18.2 0.6h0m19 0h0m-24.3 0.8h0m5.6 0.1h0m4.3-0.4h0m1.2-0.4h0m19.2 1.8h0m-119.9 0.5h0m39.7-0.3h0m52.3 1.5h0m36.2 0.1h0m-41.1 0.4h0m3.7 1h0m-104.5 0h0m6.1 0.2h0m17.6 0.3h0m79.9-0.4h0m-111.1 1.1h0m105.7 0.1h0m-67.7 1.9h0m12 0.4h0m63-0.1h0m24 0.1h0m-46.1 1.3h0m33.7-0.6h0m-88.5 1.5h0m72.5-0.3h0m16.8 0.8h0m3.6 0h0m-118.5 1.2h0m69.4 0.2h0m27.1 0.7h0m7.5 0.1h0m2.8-0.2h0m2.7-0.2h0m0.6 0.3h0m3.7 0.6h0m20.6 0.7h0m19.7 0.1h0m-143.4 1.2h0m26.8 1.7h0m49.8 2.3h0m7.3 0.9h0m26.2-0.7h0m11.8 0.7h0m19.6-0.9h0m-114.1 1.3h0m37.4 0.5h0m33.7 1.7h0"/><path class="hand" d="M217 487.6h0m10.3 0.6h0m-11.6 0.5h0m-2.7 2.9h0m2.2 0.1h0m-4.3 5.8h0m12 1.2h0m57.8 38.3h0m-1.6 1h0m0.5 3.2h0m3 1h0m3.8 0.2h0m-4.9 1h0m2.9 2.5h0m-0.7 1.1h0"/></g><g style="--b:2"><path d="M212.8 412.2h0m-20.4 1h0m28.1 0.4h0m12.8 0.9h0m-8.4 0.5h0m-50.8 2.3h0m13.4-0.7h0m28.9 0.4h0m-11.8 2.1h0m-5.5 0.9h0m57.2 0.1h0m18.5 1.1h0m-80.5 0.9h0m32.1 0.6h0m14.5 0.8h0m-49.4 0.7h0m11.6-0.1h0m-2.4 1.9h0m-24.1 3.4h0m7.2-0.8h0m22.5 0.5h0m25.1 0.4h0m-26.7 0.7h0m-31.5 0.7h0m15.7 0.5h0m9-0.6h0m2.2-0.3h0m26 0.5h0m-55.3 2.2h0m11.4 1h0m49-0.3h0m48.1 0.3h0m-101.1 0.9h0m-20.9 2h0m81-0.5h0m-47.6 3.8h0m14.2 0.1h0m7.1 0.3h0m17 0.6h0m-93.5 1.6h0m121.9 0.8h0m-77.9 2.5h0m110.6 1.2h0m-54.5 1h0m-42 2.1h0m-19.9 2.5h0m28.8 0.5h0m-0.8 2.6h0m33.4-0.6h0m-49.7 2.5h0m92.3-0.3h0m-36.3 0.8h0m-88.1 2.9h0m75.6 0.4h0m6.7-0.2h0m22.7 0.2h0m-133.7 1.3h0m48.2 2.2h0m31.9 1.8h0m16.2 1.1h0m16 0.9h0m10.7 0.6h0m-64.2 1.4h0m110 0h0m-100.5 1.6h0m48.2 3.4h0m82.3 0.2h0m3.2 1.5h0m-87.6 3.1h0m32.1 0.9h0m-40.1 2.1h0m-67.8 1.2h0m63.7-0.7h0m-23 1.3h0m134.6 1h0"/><path class="hand" d="M214.9 475.1h0m-9.1 2.7h0m-0.3 4.5h0m3.1 0.4h0m4.3 0.7h0m1.7-0.2h0"/></g><g style="--b:3"><path d="M227.7 337.5h0m-105.2 0.9h0m82.7-0.9h0m16.2 0.8h0m-0.4 0.3h0m-79.4 1.5h0m87.4 0.6h0m-125.2 1h0m72.1 0.5h0m46.7 9h0m14.3 4.2h0m-82.5 2.5h0m82.9 3.8h0m-11.1 3.1h0m31.3 2.2h0m-28.7 8.6h0m-45.3 1.7h0m81.2 4.4h0m-13.5 5.9h0m-85.4 1.3h0m106 2h0m-94.2 2.9h0m50.8 2.1h0m13.8 0.8h0m-33.9 2.1h0m24.3 1.9h0m-21.9 1.3h0m-37.7 3.6h0m28.4 0.4h0m20.8-0.4h0m-5.6 1.9h0m2.7 0.6h0m7-0.5h0m-43.4 2.7h0m84.1-0.4h0"/></g><g style="--b:4"><path d="M102 262.1h0m67.8 5.9h0m-28.3 1.4h0m17.5 2.2h0m-69.4 2.2h0m58.8 1.5h0m-40.8 2.6h0m11.7 0h0m-6.7 0.9h0m59.3 0.6h0m10.6-0.5h0m-50.1 1.7h0m61.9 0.4h0m-30.8 1h0m-35.9 0.6h0m28 0.2h0m-28.4 1.3h0m8.2 0.3h0m4.4-0.4h0m-17 1.4h0m-20.2 0.4h0m-47 3.3h0m141.3 0.2h0m-63.6 0.4h0m4.6 0.1h0m70.6 0.4h0m-148.8 0.4h0m88.5 5.6h0m19.2 0.4h0m13.7 2.6h0m-64 0.7h0m-17.3 1.5h0m18.6 5.7h0m11.8 1.8h0m52 0.9h0m-98.6 0.8h0m135.6 0.7h0m-109.7 10.2h0m116.9 7h0m-73 3.3h0m69.3 1.7h0"/></g><g style="--b:5"><path d="M131.9 186.7h0m84.1 0.1h0m-194.2 0.8h0m159.5 1.7h0m-118.6 1.7h0m90.3 5.4h0m42.5 2h0m-116.1 0.8h0m-5.9 2.5h0m132.2 3.2h0m-181.7 1.8h0m113.5 4.6h0m67.8-0.6h0m-32.5 2.6h0m-97.2 2.3h0m-57.8 3.1h0m83.1 8h0m47.8 7h0m44.3-0.1h0m-14.9 3.8h0m-34.1 1.5h0m43.7 4.1h0m-116.1 2h0m-30.1 1h0m132.5 1.3h0m-86 4h0m70.3-0.3h0m-13.6 2.9h0"/></g><g style="--b:6"><path d="M155.5 120.5h0m15.6 8.4h0m-115 14.6h0m69.5 11.1h0m14.3 3h0m-40.9 4.5h0m-18.9 9.7h0m49.9 2.8h0m78.9 0h0m-33.7 1h0m15.6 0.4h0m-27.7 0.9h0"/></g><g style="--b:7"><path d="M238.8 26.9h0m-63.6 70.2h0"/></g><circle class="eye-ring" r="11" cx="-50" cy="-50"/></svg><!-- /art:eyes -->
+        <p class="eyes-key">Each stud is a listed test centre. <span><i></i>Amber: also has hand-picked loops.</span></p>
+      </div>
+    </div>
+  </section>
 
-      <aside class="honest" id="honest" aria-labelledby="honest-h">
+  <!-- ================= The honest bit ================= -->
+  <section class="honest" id="honest" aria-labelledby="honest-h">
+    <div class="wrap">
+      <div class="honest-board">
+        <div class="honest-text">
+          <h2 id="honest-h">The honest bit</h2>
+          <p>Loops are desk-checked, not road-driven. They’re built from community-reported route sheets and map data, and nobody from us has driven them on the road. The app says so on every one.</p>
+          <p>On the day, the examiner picks the route. Treat these as rehearsal ground, and always drive the road in front of you rather than the screen.</p>
+          <p>The app doesn’t replace lessons and never supervises you. You still need a legal supervising driver and a properly insured car. Practice results don’t predict or guarantee anything about your real test.</p>
+        </div>
         <div class="honest-shot">
           <picture>
-            <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 960px) 450px, 92vw">
+            <source type="image/webp" srcset="/assets/img/shots/route-detail-480.webp 480w, /assets/img/shots/route-detail-960.webp 960w" sizes="(min-width: 960px) 440px, 88vw">
             <img src="/assets/img/shots/route-detail-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="The notice at the top of a practice loop in the app: &quot;Desk-reviewed, not road-driven — compared with map data and a simulated drive, but no one has driven it on the road. Follow the directions with care and obey the road.&quot;">
           </picture>
         </div>
-        <div class="honest-text">
-        <h2 id="honest-h">The honest bit</h2>
-        <p>Loops are desk-checked, not road-driven. They’re built from community-reported route sheets and map data, and nobody from us has driven them on the road. The app says so on every one.</p>
-        <p>On the day, the examiner picks the route. Treat these as rehearsal ground, and always drive the road in front of you rather than the screen.</p>
-        <p>The app doesn’t replace lessons and never supervises you. You still need a legal supervising driver and a properly insured car. Practice results don’t predict or guarantee anything about your real test.</p>
-        </div>
-      </aside>
+      </div>
     </div>
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="section section--cream" id="faq" aria-labelledby="faq-h">
+  <section class="section faq-section" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-layout">
       <div class="head">
         <h2 id="faq-h">Questions, answered straight</h2>
-        <p>What to know before you install it.</p>
+        <p class="lead">What to know before you install it.</p>
       </div>
 
       <div class="faq">
         <details>
-          <summary>Is it free?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Is it free?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>Yes, it’s free on Android, for learners and instructors.</p>
           </div>
         </details>
 
         <details>
-          <summary>Is this a DVSA app?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Is this a DVSA app?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>No. Driving Test Simulator is a training aid made by RDS HUB LTD. It is not affiliated with or endorsed by the DVSA, the marking sheet is a DL25-style sheet rather than the DVSA's own, and a "Passed" or "Did not pass" in the app is a practice result — it has no bearing on your real test.</p>
           </div>
         </details>
 
         <details>
-          <summary>Do I need an instructor to use it?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Do I need an instructor to use it?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>No, but you do need someone legally able to supervise you. If you hold a provisional licence that means a supervising driver who is at least 21, has held a full licence for the same category for three years or more, and is insured for the car you're in.</p>
             <p>An instructor can mark your mock test for you, and if one has linked with you, your reports and lesson history follow you.</p>
@@ -422,21 +519,21 @@ document.documentElement.classList.remove('no-js');
         </details>
 
         <details>
-          <summary>Can I get it on iPhone?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Can I get it on iPhone?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>Not yet. It’s on Android now, with iPhone coming soon.</p>
           </div>
         </details>
 
         <details>
-          <summary>Does it need signal?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Does it need signal?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>Marking works without signal. A drive you record in a dead spot is stored on the device and syncs to your account once you're back on — so a marked mock test out in the sticks isn't lost. Building a new practice loop, re-routing and loading map pictures do need a data connection.</p>
           </div>
         </details>
 
         <details>
-          <summary>Are these the actual routes I'll be tested on?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>Are these the actual routes I'll be tested on?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>No. Some are built from community-reported route sheets and others are designed around the test centre from map data. All are desk-checked and driven in simulation, not driven on the road by us, and the app marks every route as provisional until it has been.</p>
             <p>On test day the examiner chooses the route, so treat these as rehearsal ground rather than a script. Roads and layouts change too, so drive what's actually in front of you.</p>
@@ -444,7 +541,7 @@ document.documentElement.classList.remove('no-js');
         </details>
 
         <details>
-          <summary>How do I delete my account?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+          <summary>How do I delete my account?<svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 28V15a6 6 0 0 1 6-6h11M20 3l6.5 6L20 15"/></svg></summary>
           <div class="answer">
             <p>In the app, open your profile and tap Delete account. If you can't get into the app, use the <a href="/delete-account.html">account deletion page</a> and email us from the address you signed up with. Either way it's done within 30 days.</p>
           </div>
@@ -453,29 +550,22 @@ document.documentElement.classList.remove('no-js');
     </div>
   </section>
 
-  <!-- ================= Final CTA ================= -->
-  <section class="final on-navy" aria-labelledby="final-h">
-    <div class="wrap">
-      <div class="final-art" aria-hidden="true">
-        <svg viewBox="0 0 900 460" focusable="false">
-          <path class="road" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
-          <path class="lane" d="M-1500 520H60C240 520 250 300 430 300H640C800 300 790 90 940 90H2400"/>
-          <path class="route" d="M-1500 535H60C255 535 265 315 430 315H640C815 315 805 105 940 105H2400"/>
-        </svg>
-        <div class="phone">
-          <picture>
-            <source type="image/webp" srcset="/assets/img/shots/fault-marking-480.webp 480w, /assets/img/shots/fault-marking-960.webp 960w" sizes="300px">
-            <img src="/assets/img/shots/fault-marking-480.png" width="480" height="1040" loading="lazy" decoding="async" alt="">
-          </picture>
+  <!-- ================= Bay park ================= -->
+  <section class="bay on-asphalt" aria-labelledby="final-h">
+    <div class="wrap bay-grid">
+      <div class="bay-text">
+        <h2 id="final-h">Ready for your next practice drive?</h2>
+        <p class="lead">Free on Android. iPhone coming soon.</p>
+        <div class="cta-row">
+          <a class="btn-play" data-cta="final" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
+            <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+          </a>
         </div>
       </div>
-      <h2 id="final-h">Ready for your next practice drive?</h2>
-      <p>Free on Android. iPhone coming soon.</p>
-      <div class="cta-row">
-            <a class="btn-play" data-cta="final" href="https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack" target="_blank" rel="noopener">
-              <img src="/assets/img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-            </a>
-      </div>
+      <svg class="bays" viewBox="0 0 640 600" aria-hidden="true" focusable="false">
+        <path d="M45 40H2005M45 40V350M205 40V350M365 40V350M525 40V350M685 40V350M845 40V350M1005 40V350M1165 40V350M1325 40V350"/>
+        <g class="bay-car"><use href="#car" x="-104" y="-54" width="208" height="108"/><path class="plate" transform="translate(-104 -54) scale(2)" d="M37.5 31H46.5V23"/></g>
+      </svg>
     </div>
   </section>
 
@@ -532,5 +622,6 @@ document.documentElement.classList.remove('no-js');
 </aside>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/home.js" defer></script>
 </body>
 </html>
