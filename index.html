@@ -13,7 +13,7 @@ document.documentElement.classList.remove('no-js');
 </script>
 
 <title>Driving Test Simulator – Free Mock Driving Test App (UK)</title>
-<meta name="description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
+<meta name="description" content="Rehearse your UK driving test: provisional practice loops around test centres, spoken sat-nav and marking on a DL25-style sheet. Free on Android.">
 <link rel="canonical" href="https://driving-test-simulator.co.uk/">
 
 <meta property="og:type" content="website">
@@ -21,14 +21,14 @@ document.documentElement.classList.remove('no-js');
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://driving-test-simulator.co.uk/">
 <meta property="og:title" content="Driving Test Simulator – Free Mock Driving Test App (UK)">
-<meta property="og:description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
+<meta property="og:description" content="Rehearse your UK driving test: provisional practice loops around test centres, spoken sat-nav and marking on a DL25-style sheet. Free on Android.">
 <meta property="og:image" content="https://driving-test-simulator.co.uk/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Your driving test, rehearsed. Free mock driving tests on Android, shown next to the app guiding a practice drive at a roundabout.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Driving Test Simulator – Free Mock Driving Test App (UK)">
-<meta name="twitter:description" content="Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Free on Android.">
+<meta name="twitter:description" content="Rehearse your UK driving test: provisional practice loops around test centres, spoken sat-nav and marking on a DL25-style sheet. Free on Android.">
 <meta name="twitter:image" content="https://driving-test-simulator.co.uk/assets/img/og-image.png">
 <meta name="twitter:image:alt" content="Your driving test, rehearsed. Free mock driving tests on Android.">
 
@@ -49,13 +49,15 @@ document.documentElement.classList.remove('no-js');
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareApplication",
+      "@type": "MobileApplication",
       "@id": "https://driving-test-simulator.co.uk/#app",
       "name": "Driving Test Simulator",
       "operatingSystem": "Android",
       "applicationCategory": "EducationalApplication",
       "description": "Rehearse your UK driving test: drive provisional practice loops around test centres with sat-nav and a voice coach, then get marked on a DL25-style sheet. Practice results are not official driving test results. Not affiliated with, or endorsed by, the DVSA.",
       "url": "https://driving-test-simulator.co.uk/",
+      "image": "https://driving-test-simulator.co.uk/icon-512.png",
+      "inLanguage": "en-GB",
       "installUrl": "https://play.google.com/store/apps/details?id=uk.co.drivingtestsimulator.passtrack",
       "isAccessibleForFree": true,
       "screenshot": [
@@ -67,7 +69,16 @@ document.documentElement.classList.remove('no-js');
         "price": "0",
         "priceCurrency": "GBP"
       },
-      "author": { "@id": "https://driving-test-simulator.co.uk/#org" }
+      "author": { "@id": "https://driving-test-simulator.co.uk/#org" },
+      "publisher": { "@id": "https://driving-test-simulator.co.uk/#org" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://driving-test-simulator.co.uk/#website",
+      "name": "Driving Test Simulator",
+      "url": "https://driving-test-simulator.co.uk/",
+      "inLanguage": "en-GB",
+      "publisher": { "@id": "https://driving-test-simulator.co.uk/#org" }
     },
     {
       "@type": "Organization",
@@ -88,6 +99,72 @@ document.documentElement.classList.remove('no-js');
   ]
 }
 </script>
+<!-- seo:faq -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, it’s free on Android, for learners and instructors."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this a DVSA app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Driving Test Simulator is a training aid made by RDS HUB LTD. It is not affiliated with or endorsed by the DVSA, the marking sheet is a DL25-style sheet rather than the DVSA's own, and a \"Passed\" or \"Did not pass\" in the app is a practice result — it has no bearing on your real test."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need an instructor to use it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, but you do need someone legally able to supervise you. If you hold a provisional licence that means a supervising driver who is at least 21, has held a full licence for the same category for three years or more, and is insured for the car you're in. An instructor can mark your mock test for you, and if one has linked with you, your reports and lesson history follow you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get it on iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. It’s on Android now, with iPhone coming soon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it need signal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Marking works without signal. A drive you record in a dead spot is stored on the device and syncs to your account once you're back on — so a marked mock test out in the sticks isn't lost. Building a new practice loop, re-routing and loading map pictures do need a data connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are these the actual routes I'll be tested on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Some are built from community-reported route sheets and others are designed around the test centre from map data. All are desk-checked and driven in simulation, not driven on the road by us, and the app marks every route as provisional until it has been. On test day the examiner chooses the route, so treat these as rehearsal ground rather than a script. Roads and layouts change too, so drive what's actually in front of you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I delete my account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the app, open your profile and tap Delete account. If you can't get into the app, use the account deletion page and email us from the address you signed up with. Either way it's done within 30 days."
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo:faq -->
 </head>
 <body class="home">
 <!-- One car, drawn once. Seen from above, nose to the right. -->
