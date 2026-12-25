@@ -22,6 +22,8 @@ If GOV.UK changes, update the guide, its date and this file.
 
 ## driving-test-manoeuvres.html
 
+- Top 10 reasons for failing the driving test in Great Britain: https://www.gov.uk/government/publications/top-10-reasons-for-failing-the-driving-test/top-10-reasons-for-failing-the-driving-test-in-great-britain
+- Driving test: using your own car: https://www.gov.uk/driving-test/using-your-own-car
 - Driving test: what happens during the test: https://www.gov.uk/driving-test/what-happens-during-test
 - Examiner guidance: car driving test: https://www.gov.uk/guidance/guidance-for-driving-examiners-carrying-out-driving-tests-dt1/1-car-driving-test
 - Understanding your driving test result: car: https://www.gov.uk/guidance/understanding-your-driving-test-result/car-driving-test
@@ -41,6 +43,8 @@ If GOV.UK changes, update the guide, its date and this file.
 
 ## driving-test-faults-explained.html
 
+- Examiner guidance: car driving test: https://www.gov.uk/guidance/guidance-for-driving-examiners-carrying-out-driving-tests-dt1/1-car-driving-test
+- Driving test: what happens during the test: https://www.gov.uk/driving-test/what-happens-during-test
 - Driving test: faults and your result: https://www.gov.uk/driving-test/driving-test-faults-result
 - Examiner guidance: assessment and marking: https://www.gov.uk/guidance/guidance-for-driving-examiners-carrying-out-driving-tests-dt1/11-guide-to-assessment-and-marking
 - Understanding your driving test result: car: https://www.gov.uk/guidance/understanding-your-driving-test-result/car-driving-test
