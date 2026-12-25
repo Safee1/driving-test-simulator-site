@@ -407,6 +407,7 @@ a.brand-lockup:hover .mark svg { transform: rotate(120deg); }
 }
 .footer-grid { display: grid; gap: clamp(28px, 4vw, 48px); padding-bottom: 40px; }
 @media (min-width: 760px) { .footer-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 760px) { .footer-grid:has(> :nth-child(4)) { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); } }
 .footer h2 { font-size: 1.15rem; line-height: 1.2; letter-spacing: -.01em; font-weight: 700; color: #fff; margin-bottom: 12px; }
 .footer ul { list-style: none; padding: 0; display: grid; gap: 2px; }
 .footer :is(a, button.linklike) {

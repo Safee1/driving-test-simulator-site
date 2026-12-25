@@ -284,3 +284,29 @@
   .deadend .stem, .deadend .bar { stroke: CanvasText; }
 }
 .page-index .board h1 { max-width: 18ch; }
+
+/* --------------------------------------------------------------------------
+   Learner guides
+   -------------------------------------------------------------------------- */
+
+.page-guide .board h1, .page-guides .board h1 { max-width: 20ch; font-size: clamp(2.1rem, 4.6vw, 3.75rem); }
+.page-guide .doc-column { padding-bottom: var(--s7); }
+.qa > li { padding-left: 6px; }
+.doc-column .qa { gap: 22px; }
+.doc-column .qa h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.35; letter-spacing: -.01em; }
+.doc-column .qa p { margin: 0; }
+.doc-column .ticks { list-style: none; padding-left: 0; }
+.ticks li { position: relative; padding-left: 38px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .22em; width: 22px; height: 22px; border: 2px solid var(--link); border-radius: 5px; }
+.guide-table { margin-bottom: var(--s5); overflow-x: auto; }
+.guide-table table { width: 100%; border-collapse: collapse; border-top: 3px solid var(--ink); }
+.guide-table :is(th, td) { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--control); text-align: left; vertical-align: top; line-height: 1.45; }
+.guide-table td { color: var(--ink-2); }
+.doc-column .guide-cta { margin-top: var(--s7); }
+.doc-column .guide-cta h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.guide-foot { display: grid; gap: var(--s6); max-width: calc(68ch + 2 * var(--pad)); padding-bottom: var(--s8); }
+.doc-column .guide-list { list-style: none; padding: 0; gap: 0; border-top: 3px solid var(--ink); }
+.guide-list li { padding-block: 16px; border-bottom: 1px solid var(--control); }
+.guide-list a { display: inline-block; padding-block: 4px; font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
+.doc-column .guide-list p { margin: 4px 0 0; }
+.page-guides .doc-column .guide-cta + p { margin-block: var(--s5) var(--s6); }
