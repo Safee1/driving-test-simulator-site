@@ -49,6 +49,9 @@ assets/home.css, .js    Home page only
 assets/pages.css        Every other page
 assets/site.js          Consent banner, consent-gated analytics, centre search
 test-centres/           One page per centre, plus the index
+guides/                 Learner guides, edited by hand. Facts and dates: guides/_sources.md.
+                        Header, footer and cookie box are copies of index.html's; restyle_pages.py
+                        does not touch this folder, so copy changes across.
 assets/fonts/           Self-hosted Bricolage Grotesque + Manrope (OFL), loaded by site.css
 assets/img/             Generated images — do not hand-edit
 tools/restyle_pages.py  Gives every page except index.html the shared design
